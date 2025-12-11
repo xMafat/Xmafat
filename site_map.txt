@@ -1,0 +1,120 @@
+Public
+│
+├── /                → Landing page (About + Join + Support)
+├── /membership      → Registration
+├── /login           → Login
+├── /support         → Support/donations
+│
+Members (after login)
+│
+├── /app/home        → Member homepage
+├── /app/events      → Events
+├── /app/gallery     → Gallery
+├── /app/news        → Posts & updates
+└── /app/profile     → Profile
+│
+Admin
+│
+└── /admin           → CMS-like controls
+# Xmafat Website Sitemap
+
+## Public Area (No Login Required)
+- /
+  - Hero section
+  - Foundation description
+  - About Xmafat
+  - Join Us (CTA → /membership)
+  - Join Our Supporters (CTA → /support)
+  - Contact + Footer
+
+- /membership
+  - Eligibility text
+  - Minimal registration form
+  - Email verification flow
+  - Success screen
+
+- /login
+  - Email + password / magic link
+  - Forgot password flow
+
+- /support
+  - Support the foundation
+  - Donation options
+  - Sponsorship info
+  - Contact form for collaborations
+
+- /privacy
+- /terms
+- /contact
+
+---
+
+## Members Area (Login Required)
+
+/app
+- /app/home
+  - Welcome message
+  - Latest updates (events/news)
+  - Quick shortcuts (Events / Gallery / News)
+  - Notifications
+
+- /app/events
+  - Upcoming events
+  - Event details
+  - RSVP
+  - Past events archive
+
+- /app/gallery
+  - Photos and video gallery
+  - Event albums
+  - Media archive
+
+- /app/news
+  - Announcements
+  - Informative posts
+  - Filters & search
+
+- /app/profile
+  - View/update member profile
+  - Notification settings
+  - Membership status
+
+---
+
+## Admin Area (Restricted Access)
+
+/admin
+- /admin/dashboard
+  - Overall stats
+  - Pending memberships list
+
+- /admin/members
+  - Approve / Reject applicants
+  - Manage member profiles
+
+- /admin/events
+  - Create event
+  - Edit/delete events
+  - Manage RSVPs
+
+- /admin/news
+  - Create/edit posts
+  - Manage categories/tags
+
+- /admin/gallery
+  - Upload photos/videos
+  - Organize albums
+
+- /admin/support
+  - View supporters/donors
+  - Manage sponsorships
+
+- /admin/settings
+  - Foundation settings
+  - Admin user management
+
+---
+
+## System Pages (Utility)
+- /404
+- /500

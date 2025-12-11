@@ -1,0 +1,47 @@
+9. PROJECT RULES FOR CURSOR (DEVELOPER AI RULES)
+9.1 General Engineering Rules
+Use Next.js 15 + React 19 with App Router only.
+All text defaults to Hebrew RTL, except code comments which remain English.
+Use TypeScript everywhere.
+Never invent API routes or DB schemas—always derive from this PRD.
+Prioritize simplicity, maintainability, and minimal configuration.
+All content should be stored in DB or admin-managed resources (no hardcoded text except temporary placeholders).
+
+
+9.2 Frontend Rules
+Use server components by default; use client components only when required (forms, interactive UI).
+Use TailwindCSS for styling.
+Include RTL configuration in Tailwind.
+All forms must handle validation both client & server side.
+Use React Query or SWR for data fetching in the admin panel.
+Use standard Next.js routing, no custom routing libraries.
+
+
+9.3 Backend Rules
+Use PostgreSQL with Prisma ORM.
+All database operations must go through Prisma.
+Protect all admin routes with RBAC.
+Implement rate-limiting for all public forms.
+Email sending must use Resend via serverless API route.
+Use Zod for request validation.
+9.4 Admin Console Rules
+Build the admin panel under /admin/* with its own layout.
+Only authenticated admins should access /admin/*.
+Implement CRUD for:
+Members
+Events
+Posts
+Galleries
+Admin UI should be ultra-simple: tables + forms.
+Include CSV export where required.
+9.5 Deployment Rules
+Deployment target: Vercel.
+Environment variables must be defined in .env.local.example template.
+Every feature must support zero-maintenance operation.
+9.6 Code Quality Rules
+Use ESLint + Prettier.
+No dead code.
+All components must be typed.
+Use functional components only.
+Keep files under 200 lines when possible.
+Modularize reusable components.

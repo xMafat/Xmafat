@@ -1,0 +1,164 @@
+1. Product Overview
+1.1 Summary
+The Xmafat Foundation website is the official digital platform for MAFAT veterans and active alumni. It will provide information about the foundation’s mission, activities, events, and membership, and will serve as a communication and management hub for the organization.
+1.2 Goals
+Provide a modern, accessible, Hebrew-focused website for public use
+Enable MAFAT veterans to register as members
+Provide an easy-to-operate admin system for non-technical staff
+Allow event publishing and member registration for events
+Allow direct communication with registered members (emails)
+Centralize content publishing (news, posts, gallery)
+Build with low-maintenance cloud infrastructure (Vercel-first)
+1.3 Non-Goals
+No complex internal collaboration tools
+No advanced payment or billing system at MVP
+No mobile app
+2. Target Users
+2.1 Public Visitors
+MAFAT veterans exploring eligibility
+People reading news, events, and updates
+2.2 Registered Members
+Individuals validated as veterans
+Can edit profile and register for events
+2.3 Admin Users (Internal Staff)
+Manage content, events, members, communications
+Require extremely simple UI with minimal tech knowledge
+3. Product Scope
+3.1 Public Website Features
+3.1.1 Home Page
+Hero section with mission statement in Hebrew
+Short description of the foundation
+CTA: “Join the Association”
+Highlights of recent events
+Latest news/posts
+Gallery preview
+
+
+3.1.2 About Page
+Full description of the foundation
+Mission, story, and objectives
+Eligibility criteria for membership
+3.1.3 Membership Page
+Clear eligibility text:
+"זכאים להצטרף לעמותה כל מי ששירת/ה ושוחרר/ה או פרש/ה ממסגרת מפא״ת לרבות אזרחים ששירתו במפא״ת למעלה מ־3 שנים"
+Registration form with fields:
+Full name
+Email + verification
+Phone number
+Years served in MAFAT
+Role / unit (open text)
+Upload proof of service (optional)
+
+
+Submission stored in DB with status = Pending
+3.1.4 Events Page
+List of upcoming events
+List of past events
+Event detail page
+Registration form per event
+Automatic email confirmation to registrant
+3.1.5 Posts / News
+List view, detail page
+Categories (optional future)
+3.1.6 Media Gallery
+Albums or grid view
+Admin-uploaded photos
+3.1.7 Contact Page
+Contact form
+Form submission emailed to admin inbox
+3.2 Member Portal
+3.2.1 Features
+Login (email/password or magic-link)
+Profile view & edit
+View registered events
+Email communication preferences
+3.3 Admin Console (Back Office)
+3.3.1 Dashboard
+Quick stats:
+of members (Pending / Approved)
+Upcoming events
+Last posts published
+3.3.2 Content Management
+Admins can:
+Create/edit/delete posts
+Upload images & manage galleries
+Create/update event pages
+Manage event registration form fields (basic)
+3.3.3 Member Management
+View all members
+Filter/search
+Change member status (Pending, Approved, Rejected)
+Export members list (CSV)
+View individual member profile
+Reset password (if applicable)
+3.3.4 Email Communication Module
+Admins can:
+Send email to a specific member
+Send email to a filtered group
+Send email to all members
+Use predefined templates
+View send-status (queued, sent, failed)
+3.3.5 Event Management
+Create/update/delete events
+Add event registration limits
+Export participant lists
+Track attendance (optional future)
+4. Functional & Technical Requirements
+4.1 Functional Requirements
+Full Hebrew + RTL support across the entire site
+Admin panel protected by RBAC
+Email service integration (Resend/SendGrid)
+Serverless architecture
+File uploads (images/videos/pdf)
+Database for members, events, posts, gallery
+Auto-generated sitemap and SEO metadata
+Mobile responsiveness (required)
+
+
+4.2 Technical Stack Requirements
+Frontend: Next.js 15 (React 19), App Router
+Backend: Serverless functions (API routes in Next.js)
+Auth: Auth0, Clerk, or NextAuth
+Database: PostgreSQL (Neon/Supabase)
+Storage: Cloudinary / Supabase Storage
+Email: Resend or SendGrid
+Hosting: Vercel
+Security:
+HTTPS enforced
+Input sanitization
+Rate-limiting
+Admin audit logs
+5. Success Metrics
+Primary KPIs
+Number of new registered members
+Event registration conversion rate
+Admin panel activity
+Newsletter open rate
+Secondary KPIs
+Website visitor engagement (page views, time on page)
+Bounce rate
+Mobile performance score
+6. Constraints & Assumptions
+Foundation has limited internal technical staff
+Hosting must be simple, low-maintenance
+Admin panel must accommodate non-technical admin users
+Email deliverability must be high (DKIM/SPF required)
+7. Risks
+Non-technical admin users may require simplified UI
+High spam attempts → solution: Turnstile / hCaptcha
+Member verification may require manual review
+Expanding to English might require future multilingual architecture
+8. Future Extensions (Not MVP)
+Online payments (donations / membership fees)
+Members-only community section
+WhatsApp or SMS notifications
+Job board / opportunities portal
+Full CRM integration
+Phase 2 – Enhancements (3–4 weeks)
+CRM dashboards
+
+
+Advanced email templates
+
+
+Members-only portal sections

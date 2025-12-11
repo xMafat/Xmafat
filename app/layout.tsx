@@ -1,0 +1,26 @@
+import type { Metadata } from 'next';
+import './globals.css';
+import { Navigation } from '@/components/ui/navigation';
+import { Footer } from '@/components/ui/footer';
+
+export const metadata: Metadata = {
+  title: 'Xmafat Foundation',
+  description: 'Official digital platform for MAFAT veterans and active alumni',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="he" dir="rtl">
+      <body className="min-h-screen flex flex-col">
+        <Navigation />
+        <main className="flex-grow">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
+
