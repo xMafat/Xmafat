@@ -39,5 +39,7 @@ next-env.d.ts
 # prisma
 /prisma/migrations
 
+# temporary files
+   .temp/
 
 /app/generated/prisma

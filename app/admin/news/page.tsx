@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { DeletePostButton } from '@/components/admin/delete-post-button';
 
 export default async function AdminNewsPage() {
   const posts = await prisma.post.findMany({
@@ -66,7 +67,7 @@ export default async function AdminNewsPage() {
                     >
                       עריכה
                     </Link>
-                    <button className="text-red-600 hover:text-red-900">מחיקה</button>
+                    <DeletePostButton postId={post.id} />
                   </td>
                 </tr>
               ))}

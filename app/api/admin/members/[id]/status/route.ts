@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { MemberStatus } from '@prisma/client';
+import { sendMemberApprovalEmail, sendMemberRejectionEmail } from '@/lib/email';
 
 export async function PATCH(
   req: NextRequest,
@@ -22,12 +23,30 @@ export async function PATCH(
       return NextResponse.json({ error: 'סטטוס לא תקין' }, { status: 400 });
     }
 
+    const member = await prisma.member.findUnique({
+      where: { id: params.id },
+    });
+
+    if (!member) {
+      return NextResponse.json({ error: 'חבר לא נמצא' }, { status: 404 });
+    }
+
     await prisma.member.update({
       where: { id: params.id },
       data: { status: status as MemberStatus },
     });
 
-    // TODO: Send email notification to member
+    // Send email notification to member
+    try {
+      if (status === 'APPROVED') {
+        await sendMemberApprovalEmail(member.email, member.fullName);
+      } else if (status === 'REJECTED') {
+        await sendMemberRejectionEmail(member.email, member.fullName);
+      }
+    } catch (error) {
+      console.error('Error sending email notification:', error);
+      // Don't fail the request if email fails
+    }
 
     return NextResponse.json({ message: 'סטטוס עודכן בהצלחה' });
   } catch (error) {

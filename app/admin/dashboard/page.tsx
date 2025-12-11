@@ -17,9 +17,25 @@ export default async function AdminDashboardPage() {
       },
     },
   });
-  const recentPosts = await prisma.post.count({
+  const recentPostsCount = await prisma.post.count({
     where: {
       isPublished: true,
+    },
+  });
+
+  // Get recent published posts
+  const recentPosts = await prisma.post.findMany({
+    where: {
+      isPublished: true,
+    },
+    take: 5,
+    orderBy: {
+      publishedAt: 'desc',
+    },
+    select: {
+      id: true,
+      title: true,
+      publishedAt: true,
     },
   });
 
@@ -33,75 +49,79 @@ export default async function AdminDashboardPage() {
   });
 
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold">דשבורד</h1>
+    <div className="space-y-8 animate-fade-in">
+      <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white mb-2">דשבורד</h1>
 
       {/* Statistics */}
       <div className="grid md:grid-cols-4 gap-6">
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-600 mb-2">סה"כ חברים</h2>
-          <p className="text-3xl font-bold">{totalMembers}</p>
+        <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 hover:scale-105 hover:border-electric-blue/30 transition-all duration-300 animate-slide-up">
+          <h2 className="text-body-mobile md:text-body font-medium text-silver-gray mb-2">סה"כ חברים</h2>
+          <p className="text-h3-mobile md:text-h3 font-bold text-white">{totalMembers}</p>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-600 mb-2">ממתינים לאישור</h2>
-          <p className="text-3xl font-bold text-yellow-600">{pendingMembers}</p>
+        <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 hover:scale-105 hover:border-electric-blue/30 transition-all duration-300 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+          <h2 className="text-body-mobile md:text-body font-medium text-silver-gray mb-2">ממתינים לאישור</h2>
+          <p className="text-h3-mobile md:text-h3 font-bold text-gold-accent">{pendingMembers}</p>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-600 mb-2">מאושרים</h2>
-          <p className="text-3xl font-bold text-green-600">{approvedMembers}</p>
+        <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 hover:scale-105 hover:border-electric-blue/30 transition-all duration-300 animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <h2 className="text-body-mobile md:text-body font-medium text-silver-gray mb-2">מאושרים</h2>
+          <p className="text-h3-mobile md:text-h3 font-bold text-electric-blue">{approvedMembers}</p>
         </div>
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-lg font-semibold text-gray-600 mb-2">אירועים קרובים</h2>
-          <p className="text-3xl font-bold">{upcomingEvents}</p>
+        <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 hover:scale-105 hover:border-electric-blue/30 transition-all duration-300 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+          <h2 className="text-body-mobile md:text-body font-medium text-silver-gray mb-2">אירועים קרובים</h2>
+          <p className="text-h3-mobile md:text-h3 font-bold text-white">{upcomingEvents}</p>
+        </div>
+        <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 hover:scale-105 hover:border-electric-blue/30 transition-all duration-300 animate-slide-up" style={{ animationDelay: '0.4s' }}>
+          <h2 className="text-body-mobile md:text-body font-medium text-silver-gray mb-2">פוסטים שפורסמו</h2>
+          <p className="text-h3-mobile md:text-h3 font-bold text-white">{recentPostsCount}</p>
         </div>
       </div>
 
       {/* Pending Members */}
-      <div className="bg-white rounded-lg shadow-md p-6">
+      <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 animate-slide-up" style={{ animationDelay: '0.5s' }}>
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-2xl font-bold">בקשות חברות ממתינות</h2>
+          <h2 className="text-h3-mobile md:text-h3 font-display font-bold text-white">בקשות חברות ממתינות</h2>
           <Link
             href="/admin/members"
-            className="text-blue-600 hover:underline"
+            className="text-electric-blue hover:text-electric-blue/80 transition-colors duration-300"
           >
             צפה בכל →
           </Link>
         </div>
         {pendingMembersList.length > 0 ? (
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
+            <table className="min-w-full divide-y divide-white/10">
+              <thead>
                 <tr>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
                     שם
                   </th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
                     אימייל
                   </th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
                     תאריך בקשה
                   </th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
                     פעולות
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="divide-y divide-white/10">
                 {pendingMembersList.map((member) => (
-                  <tr key={member.id}>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                  <tr key={member.id} className="hover:bg-white/5 transition-colors duration-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
                       {member.fullName}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-silver-gray">
                       {member.email}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-silver-gray">
                       {new Date(member.createdAt).toLocaleDateString('he-IL')}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                       <Link
                         href={`/admin/members/${member.id}`}
-                        className="text-blue-600 hover:text-blue-900"
+                        className="text-electric-blue hover:text-electric-blue/80 transition-colors duration-300"
                       >
                         צפה
                       </Link>
@@ -112,7 +132,49 @@ export default async function AdminDashboardPage() {
             </table>
           </div>
         ) : (
-          <p className="text-gray-600">אין בקשות ממתינות</p>
+          <p className="text-silver-gray">אין בקשות ממתינות</p>
+        )}
+      </div>
+
+      {/* Recent Posts */}
+      <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-6 animate-slide-up" style={{ animationDelay: '0.6s' }}>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-h3-mobile md:text-h3 font-display font-bold text-white">פוסטים אחרונים שפורסמו</h2>
+          <Link
+            href="/admin/news"
+            className="text-electric-blue hover:text-electric-blue/80 transition-colors duration-300"
+          >
+            צפה בכל →
+          </Link>
+        </div>
+        {recentPosts.length > 0 ? (
+          <div className="space-y-3">
+            {recentPosts.map((post) => (
+              <div key={post.id} className="flex justify-between items-center p-3 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 hover:border-electric-blue/30 transition-all duration-300">
+                <div>
+                  <Link
+                    href={`/admin/news/${post.id}`}
+                    className="text-body-mobile md:text-body font-medium text-white hover:text-electric-blue transition-colors duration-300"
+                  >
+                    {post.title}
+                  </Link>
+                  {post.publishedAt && (
+                    <p className="text-small text-silver-gray mt-1">
+                      פורסם: {new Date(post.publishedAt).toLocaleDateString('he-IL')}
+                    </p>
+                  )}
+                </div>
+                <Link
+                  href={`/admin/news/${post.id}`}
+                  className="text-electric-blue hover:text-electric-blue/80 text-sm transition-colors duration-300"
+                >
+                  עריכה →
+                </Link>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-silver-gray">אין פוסטים שפורסמו</p>
         )}
       </div>
     </div>

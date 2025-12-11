@@ -1,0 +1,232 @@
+XMAFAT Website – Full Design Specification
+1. Brand Identity
+1.1 Brand Concept
+The visual identity should combine:
+Modern technology aesthetics
+The heritage and professionalism of Israel's defense R&D community
+A premium, minimalist tone with a futuristic polish
+The brand expression should reflect trust, sophistication, innovation, and exclusivity.
+1.2 Brand Values
+Professionalism
+Legacy and continuity
+Community and connection
+Technological excellence
+Discretion and privacy
+
+
+1.3 Tone and Personality
+Mature, respectful, understated
+Confident but not loud
+Clean, structured, bold typography
+Modern with subtle futuristic cues
+
+
+2. Color System
+2.1 Primary Colors
+Deep Navy: #0A0F1F
+Slate Black: #111827
+White: #FFFFFF
+2.2 Secondary Colors
+Silver Gray: #D1D5DB
+Electric Blue: #3B82F6
+2.3 Accent/Highlight Options
+Gold Accent (optional): #EAB308
+ Use minimal gold only for occasional callouts or honorary elements.
+2.4 Usage Guidelines
+Backgrounds: Deep Navy or Slate Black for hero and members’ pages; White for forms and onboarding.
+Typography should preserve high contrast: white or silver on dark, deep navy on white.
+3. Typography
+3.1 Font Family
+Primary: Inter or Neue Haas Grotesk
+Secondary (optional, for titles): Space Grotesk or Sora
+3.2 Typography Scale
+H1: 56–72px
+H2: 36–48px
+H3: 28–32px
+Body Text: 18–20px
+Small Text: 14–16px
+3.3 Styling Principles
+Large, wide headings
+Strong contrast
+Ample line-height in body text
+Minimal decorative text
+4. Layout System
+4.1 Grid
+12-column responsive grid
+Min 110–140px horizontal padding on desktop
+24–32px padding on mobile
+4.2 Whitespace Strategy
+Generous vertical spacing between sections
+Clear separation using background color changes
+High readability, no clutter
+4.3 Section Structure
+Each major section should follow:
+Title
+Subtext
+Main content
+CTA if relevant
+Visual ornamentation or subtle background element
+5. Visual Components
+5.1 Hero Sections
+Full-screen height
+Dark background
+Subtle animated gradient or light sweep
+Large headline with strong visual hierarchy
+Floating abstract geometric shapes (very low opacity)
+Two CTAs
+5.2 Cards
+Glassmorphism styling:
+Semi-transparent
+Slight blur
+Soft inner shadow
+Hover: scale 1.02, light glow border
+5.3 Navigation Bar
+Sticky top
+Transparent on hero, solid on scroll
+Right-aligned actions (Login, Language Switch)
+Sleek hamburger menu for mobile
+5.4 Buttons
+Primary: Electric Blue background
+Secondary: Transparent with outlined border
+Rounded corners: 8px
+Hover states with soft glow and slight scale
+5.5 Media Elements
+High-quality photography
+Event gallery uses masonry grid
+Video modal for extended content
+6. Motion & Animation System
+6.1 Principles
+Motion should be smooth, subtle, and purposeful
+Avoid overwhelming the user
+40–120ms micro animations
+300–600ms scroll transitions
+6.2 Hero Animations
+Soft gradient motion
+Parallax layers
+Slight floating of elements
+6.3 Scroll Animations (GSAP or Framer Motion)
+Fade-in + slide-up for section blocks
+Slow parallax backgrounds
+Delayed reveal of cards
+6.4 Hover Interactions
+Minimal glow effects
+Smooth scale transitions
+Button ripple or lighting effect
+7. Page-By-Page Design Guidelines
+7.1 Landing Page (Public)
+Hero with animated background
+About section with diagonal or slanted separators
+Foundation mission block
+Join Us CTA block (glassmorphism)
+Support Our Mission block (darker background, premium tone)
+Footer with minimalistic layout
+7.2 Membership Registration
+Light background, full white
+Simple, clean form
+Progress indicator
+Validation with inline microanimations
+No unnecessary inputs or visual noise
+7.3 Support Page
+Strong opening message
+Donor tiers displayed in elegant cards
+Soft lighting effects
+Highlighted CTA
+7.4 Member Home (after login)
+Dark-themed dashboard
+Tiles for Events, News, Gallery
+Personalized greeting
+Smooth card hover animations
+
+
+7.5 Events
+Masonry layout
+Light hover animations
+Prominent RSVP button
+7.6 Gallery
+Dark grid background
+Lightbox with smooth transitions
+7.7 News
+Clean, card-based layout
+Filtering options
+Tag meta system
+7.8 Profile
+Minimal UI
+Editable fields
+High privacy emphasis
+7.9 Admin Area
+Utility-focused
+Dark or light mode based on role
+Minimal decorative elements
+Data tables with clean spacing
+
+
+8. Interaction System
+8.1 CTAs
+Always above the fold
+Clear and visually distinct
+8.2 Feedback
+Toast notifications
+Inline success/error messages
+Micro-icons indicating status
+8.3 Accessibility
+WCAG AA contrast levels
+Keyboard navigability
+Aria roles defined
+9. Technical Implementation Guidelines
+9.1 Framework
+Next.js 14 (App Router)
+Typescript
+9.2 Styling
+TailwindCSS with custom theme tokens
+CSS variables for color, spacing, radii
+9.3 Motion
+Framer Motion for UI animations
+GSAP ScrollTrigger for parallax and scroll effects
+9.4 Media Handling
+Optimize images with Next.js Image component
+Lazy loading on galleries
+Video compression and CDN delivery
+9.5 Security
+Secure authentication
+Sanitization and rate limiting
+HTTPS forced everywhere
+10. Component Library (Atomic)
+Atoms
+Typography tokens
+Buttons
+Icons
+Inputs
+Spacers
+Dividers
+Molecules
+Form blocks
+Cards (event, news, gallery)
+Navigation bar
+Footer
+Modal
+Organisms
+Hero section
+Slanted section blocks
+Gallery grid
+Event list
+News feed
+Dashboard layout
+Templates
+Public landing template
+Auth pages
+Members dashboard
+CMS admin pages
+11. Assets
+Required design assets
+High-quality background gradients
+Abstract geometric shapes
+Foundation symbol mark
+Photography for events, people, and atmosphere
+12. Deliverables for UI Designer / Developer
+Figma design file
+Component library in Tailwind tokens
+Animation storyboard
+Accessible typography scale
+Image assets in WebP format
+SVG icon set
+Motion prototypes

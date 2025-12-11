@@ -33,3 +33,41 @@ export const supportSchema = z.object({
 
 export type SupportFormData = z.infer<typeof supportSchema>;
 
+// Post schema for admin
+export const postSchema = z.object({
+  title: z.string().min(1, 'כותרת חובה').max(200, 'כותרת לא יכולה להיות יותר מ-200 תווים'),
+  content: z.string().min(1, 'תוכן חובה'),
+  excerpt: z.string().max(500, 'תקציר לא יכול להיות יותר מ-500 תווים').optional(),
+  imageUrl: z.string().url('כתובת תמונה לא תקינה').optional().or(z.literal('')),
+  category: z.string().max(100, 'קטגוריה לא יכולה להיות יותר מ-100 תווים').optional(),
+  tags: z.array(z.string()).optional(),
+  isPublished: z.boolean().optional(),
+  publishedAt: z.string().datetime().optional().or(z.literal('')),
+});
+
+export type PostFormData = z.infer<typeof postSchema>;
+
+// Event schema for admin
+export const eventSchema = z.object({
+  title: z.string().min(1, 'כותרת חובה').max(200, 'כותרת לא יכולה להיות יותר מ-200 תווים'),
+  description: z.string().optional(),
+  startDate: z.string().datetime('תאריך התחלה לא תקין'),
+  endDate: z.string().datetime('תאריך סיום לא תקין').optional().or(z.literal('')),
+  location: z.string().max(200, 'מיקום לא יכול להיות יותר מ-200 תווים').optional(),
+  maxRegistrations: z.number().int().positive('מספר רשומים מקסימלי חייב להיות מספר חיובי').optional(),
+  isPublic: z.boolean().optional(),
+  imageUrl: z.string().url('כתובת תמונה לא תקינה').optional().or(z.literal('')),
+});
+
+export type EventFormData = z.infer<typeof eventSchema>;
+
+// Gallery schema for admin
+export const gallerySchema = z.object({
+  title: z.string().min(1, 'כותרת חובה').max(200, 'כותרת לא יכולה להיות יותר מ-200 תווים'),
+  description: z.string().optional(),
+  coverImage: z.string().url('כתובת תמונה לא תקינה').optional().or(z.literal('')),
+  isPublic: z.boolean().optional(),
+});
+
+export type GalleryFormData = z.infer<typeof gallerySchema>;
+

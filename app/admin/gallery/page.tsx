@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { DeleteGalleryButton } from '@/components/admin/delete-gallery-button';
 
 export default async function AdminGalleryPage() {
   const galleries = await prisma.gallery.findMany({
@@ -46,7 +47,7 @@ export default async function AdminGalleryPage() {
                 >
                   עריכה
                 </Link>
-                <button className="text-red-600 hover:text-red-900 text-sm">מחיקה</button>
+                <DeleteGalleryButton galleryId={gallery.id} />
               </div>
             </div>
           </div>

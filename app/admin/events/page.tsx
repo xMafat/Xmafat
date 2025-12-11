@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { DeleteEventButton } from '@/components/admin/delete-event-button';
 
 export default async function AdminEventsPage() {
   const events = await prisma.event.findMany({
@@ -62,7 +63,7 @@ export default async function AdminEventsPage() {
                     >
                       עריכה
                     </Link>
-                    <button className="text-red-600 hover:text-red-900">מחיקה</button>
+                    <DeleteEventButton eventId={event.id} />
                   </td>
                 </tr>
               ))}
