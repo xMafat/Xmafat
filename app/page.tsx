@@ -1,119 +1,99 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import { Hero } from '@/components/ui/hero';
+import { Card } from '@/components/ui/card';
 
 export default async function Home() {
-  // Fetch recent events and posts for preview
   const recentEvents = await prisma.event.findMany({
-    where: {
-      startDate: {
-        gte: new Date(),
-      },
-    },
-    orderBy: {
-      startDate: 'asc',
-    },
+    where: { startDate: { gte: new Date() } },
+    orderBy: { startDate: 'asc' },
     take: 3,
   });
 
   const recentPosts = await prisma.post.findMany({
-    where: {
-      isPublished: true,
-    },
-    orderBy: {
-      publishedAt: 'desc',
-    },
+    where: { isPublished: true },
+    orderBy: { publishedAt: 'desc' },
     take: 3,
   });
 
   return (
-    <div className="min-h-screen" dir="rtl">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              עמותת Xmafat
-            </h1>
-            <p className="text-xl md:text-2xl mb-8">
-              בית לבוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח
-            </p>
-            <div className="flex justify-center gap-4">
-              <Link
-                href="/membership"
-                className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
-              >
-                הצטרף אלינו
-              </Link>
-              <Link
-                href="/support"
-                className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition"
-              >
-                תמוך בעמותה
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="min-h-screen bg-slate-black text-white" dir="rtl">
+      <Hero
+        title="עמותת Xmafat"
+        subtitle="בית לבוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח. קהילה מקצועית, חדשנית ומחברת."
+        primaryCta={{ label: 'הצטרף אלינו', href: '/membership' }}
+        secondaryCta={{ label: 'תמוך בעמותה', href: '/support' }}
+      />
 
-      {/* Foundation Description */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">אודות העמותה</h2>
-            <p className="text-lg text-gray-700 max-w-3xl mx-auto">
-              Xmafat היא עמותת בוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח של משרד הביטחון,
-              שנוסדה כדי לאחד, לחזק ולטפח את קהילת הדורות השונים של אנשי מערך הפיתוח הביטחוני בישראל.
+      {/* About Section */}
+      <section className="py-section bg-white text-slate-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-slide-up">
+          <div className="text-center space-y-4">
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אודות העמותה</h2>
+            <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
+              Xmafat היא עמותת בוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח של משרד הביטחון, שנוסדה כדי לאחד,
+              לחזק ולטפח את קהילת הדורות השונים של אנשי מערך הפיתוח הביטחוני בישראל.
             </p>
           </div>
         </div>
       </section>
 
-      {/* About Xmafat Section */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold mb-8 text-center">מטרות העמותה</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-4">קהילה וחיבור אנושי</h3>
-              <p className="text-gray-700">
-                יצירת רשת קהילתית חיה ומשמעותית של בוגרים, המשמרת קשרים, מזמנת מפגשים
-                ומקדמת שיתופי פעולה מקצועיים ואישיים.
+      {/* Goals Section */}
+      <section className="py-section bg-slate-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-4">
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">מטרות העמותה</h2>
+            <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">
+              חיזוק הקהילה, שימור הידע והרחבת התרומה לחברה.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
+            <Card>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">קהילה וחיבור אנושי</h3>
+              <p className="text-silver-gray text-body-mobile">
+                יצירת רשת קהילתית חיה ומשמעותית של בוגרים, המשמרת קשרים, מזמנת מפגשים ומקדמת שיתופי פעולה
+                מקצועיים ואישיים.
               </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-4">ידע, חדשנות ומורשת</h3>
-              <p className="text-gray-700">
-                העברת הידע והניסיון שנצברו במפא״ת לאורך השנים, חשיפת עדכונים מהעולם
-                הטכנולוגי-ביטחוני, ושימור תרבות הפיתוח.
+            </Card>
+            <Card>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">ידע, חדשנות ומורשת</h3>
+              <p className="text-silver-gray text-body-mobile">
+                העברת הידע והניסיון שנצברו במפא״ת לאורך השנים, חשיפת עדכונים מהעולם הטכנולוגי-ביטחוני, ושימור
+                תרבות הפיתוח.
               </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h3 className="text-xl font-bold mb-4">תמיכה ותרומה לחברה</h3>
-              <p className="text-gray-700">
-                עידוד פעילות חברתית, הרצאות ומפגשים, ליווי בוגרים במסלולי צמיחה חדשים,
-                ויצירת ערך לקהילה ולחברה הישראלית.
+            </Card>
+            <Card>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">תמיכה ותרומה לחברה</h3>
+              <p className="text-silver-gray text-body-mobile">
+                עידוד פעילות חברתית, הרצאות ומפגשים, ליווי בוגרים במסלולי צמיחה חדשים, ויצירת ערך לקהילה ולחברה
+                הישראלית.
               </p>
-            </div>
+            </Card>
           </div>
         </div>
       </section>
 
       {/* Recent Events Preview */}
       {recentEvents.length > 0 && (
-        <section className="py-16 bg-gray-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold mb-8 text-center">אירועים קרובים</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+        <section className="py-section bg-white text-slate-black">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center space-y-4">
+              <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אירועים קרובים</h2>
+              <p className="text-body-mobile md:text-body text-gray-700">
+                הצטרפו לאירועים הקרובים שלנו והישארו מעודכנים.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
               {recentEvents.map((event) => (
-                <div key={event.id} className="bg-white p-6 rounded-lg shadow-md">
-                  <h3 className="text-xl font-bold mb-2">{event.title}</h3>
-                  <p className="text-gray-600 mb-4">
+                <Card key={event.id} className="bg-white text-slate-black hover:border-electric-blue/20">
+                  <h3 className="text-h3-mobile md:text-h3 font-bold mb-2">{event.title}</h3>
+                  <p className="text-sm text-gray-600 mb-3">
                     {new Date(event.startDate).toLocaleDateString('he-IL')}
                   </p>
                   {event.description && (
-                    <p className="text-gray-700 line-clamp-3">{event.description}</p>
+                    <p className="text-gray-700 text-body-mobile line-clamp-3">{event.description}</p>
                   )}
-                </div>
+                </Card>
               ))}
             </div>
           </div>
@@ -122,17 +102,25 @@ export default async function Home() {
 
       {/* Recent News Preview */}
       {recentPosts.length > 0 && (
-        <section className="py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-bold mb-8 text-center">חדשות ועדכונים</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+        <section className="py-section bg-slate-black text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center space-y-4">
+              <h2 className="text-h2-mobile md:text-h2 font-display font-bold">חדשות ועדכונים</h2>
+              <p className="text-body-mobile md:text-body text-silver-gray">התעדכנו במאמרים והודעות אחרונות.</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
               {recentPosts.map((post) => (
-                <div key={post.id} className="bg-white p-6 rounded-lg shadow-md">
-                  <h3 className="text-xl font-bold mb-2">{post.title}</h3>
+                <Card key={post.id}>
+                  <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-2">{post.title}</h3>
                   {post.excerpt && (
-                    <p className="text-gray-700 line-clamp-3">{post.excerpt}</p>
+                    <p className="text-silver-gray text-body-mobile mb-3 line-clamp-3">{post.excerpt}</p>
                   )}
-                </div>
+                  {post.publishedAt && (
+                    <p className="text-sm text-silver-gray/80">
+                      {new Date(post.publishedAt).toLocaleDateString('he-IL')}
+                    </p>
+                  )}
+                </Card>
               ))}
             </div>
           </div>
@@ -140,13 +128,15 @@ export default async function Home() {
       )}
 
       {/* Contact Section */}
-      <section className="py-16 bg-blue-600 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-bold mb-4">רוצה ליצור קשר?</h2>
-          <p className="text-xl mb-8">אנחנו כאן לעזור ולענות על כל שאלה</p>
+      <section className="py-section bg-gradient-to-r from-deep-navy to-slate-black text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 animate-slide-up">
+          <h2 className="text-h2-mobile md:text-h2 font-display font-bold">רוצה ליצור קשר?</h2>
+          <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
+            אנחנו כאן לעזור ולענות על כל שאלה. נשמח לשמוע ממך.
+          </p>
           <Link
             href="/contact"
-            className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition inline-block"
+            className="inline-block px-8 py-3 rounded-button bg-electric-blue text-white font-semibold hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"
           >
             צור קשר
           </Link>

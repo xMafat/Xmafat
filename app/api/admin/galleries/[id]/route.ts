@@ -6,9 +6,10 @@ import { gallerySchema } from '@/lib/validation';
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session || session.user.role !== 'ADMIN') {
@@ -16,7 +17,7 @@ export async function GET(
     }
 
     const gallery = await prisma.gallery.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         images: {
           orderBy: {
@@ -61,7 +62,7 @@ export async function PATCH(
     const data = validationResult.data;
 
     const gallery = await prisma.gallery.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         title: data.title,
         description: data.description || null,
@@ -79,9 +80,10 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session || session.user.role !== 'ADMIN') {
@@ -89,7 +91,7 @@ export async function DELETE(
     }
 
     await prisma.gallery.delete({
-      where: { id: params.id },
+      where: { id },
     });
 
     return NextResponse.json({ message: 'גלריה נמחקה בהצלחה' });

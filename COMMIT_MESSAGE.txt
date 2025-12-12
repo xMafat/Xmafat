@@ -1,0 +1,8 @@
+feat: modernize UI and fix navigation active state
+
+- Fix navigation active state highlighting using usePathname
+- Modernize contact, support, and membership pages with dark theme
+- Add icons to form fields for better UX
+- Improve form borders visibility and validation feedback
+- Update README with recent features and improvements
+- Remove temporary documentation files (BUGS_FIXED.md, ADMIN_ACCESS.md, about.txt, site_map.txt)

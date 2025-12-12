@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Navigation } from '@/components/ui/navigation';
 import { Footer } from '@/components/ui/footer';
+import { Providers } from '@/components/providers';
 
 export const metadata: Metadata = {
   title: 'Xmafat Foundation',
@@ -16,9 +17,11 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <body className="min-h-screen flex flex-col">
-        <Navigation />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+        <Providers>
+          <Navigation />
+          <main className="flex-grow">{children}</main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

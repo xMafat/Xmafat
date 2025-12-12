@@ -2,9 +2,10 @@ import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 
-export default async function GalleryAlbumPage({ params }: { params: { albumId: string } }) {
+export default async function GalleryAlbumPage({ params }: { params: Promise<{ albumId: string }> }) {
+  const { albumId } = await params;
   const gallery = await prisma.gallery.findUnique({
-    where: { id: params.albumId },
+    where: { id: albumId },
     include: {
       images: {
         orderBy: {

@@ -5,9 +5,10 @@ import { prisma } from '@/lib/prisma';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session) {
@@ -26,7 +27,7 @@ export async function POST(
     }
 
     const event = await prisma.event.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: {
         registrations: true,
       },
@@ -40,7 +41,7 @@ export async function POST(
     const existingRegistration = await prisma.eventRegistration.findUnique({
       where: {
         eventId_memberId: {
-          eventId: params.id,
+          eventId: id,
           memberId: member.id,
         },
       },
@@ -64,7 +65,7 @@ export async function POST(
     // Create registration
     await prisma.eventRegistration.create({
       data: {
-        eventId: params.id,
+        eventId: id,
         memberId: member.id,
         status: 'registered',
       },

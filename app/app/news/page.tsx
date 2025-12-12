@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { Card } from '@/components/ui/card';
 
 export default async function MemberNewsPage() {
   const posts = await prisma.post.findMany({
@@ -13,30 +14,30 @@ export default async function MemberNewsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold">חדשות ועדכונים</h1>
+      <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">חדשות ועדכונים</h1>
 
       {posts.length > 0 ? (
-        <div className="space-y-6">
+        <div className="grid md:grid-cols-2 gap-6">
           {posts.map((post) => (
-            <Link
-              key={post.id}
-              href={`/app/news/${post.id}`}
-              className="block bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
-            >
-              <h2 className="text-2xl font-bold mb-2">{post.title}</h2>
-              {post.excerpt && (
-                <p className="text-gray-700 mb-4 line-clamp-3">{post.excerpt}</p>
-              )}
-              {post.publishedAt && (
-                <p className="text-sm text-gray-600">
-                  {new Date(post.publishedAt).toLocaleDateString('he-IL')}
-                </p>
-              )}
+            <Link key={post.id} href={`/app/news/${post.id}`} className="block group">
+              <Card className="h-full">
+                <h2 className="text-lg md:text-xl font-bold text-white mb-2 group-hover:text-electric-blue transition-colors duration-200">
+                  {post.title}
+                </h2>
+                {post.excerpt && (
+                  <p className="text-silver-gray text-sm mb-3 line-clamp-3">{post.excerpt}</p>
+                )}
+                {post.publishedAt && (
+                  <p className="text-xs text-silver-gray/80">
+                    {new Date(post.publishedAt).toLocaleDateString('he-IL')}
+                  </p>
+                )}
+              </Card>
             </Link>
           ))}
         </div>
       ) : (
-        <p className="text-gray-600">אין חדשות זמינות</p>
+        <p className="text-silver-gray">אין חדשות זמינות</p>
       )}
     </div>
   );

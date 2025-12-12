@@ -2,6 +2,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { ProfileForm } from '@/components/forms/profile-form';
+import { Card } from '@/components/ui/card';
 
 export default async function MemberProfilePage() {
   const session = await getServerSession(authOptions);
@@ -19,60 +20,60 @@ export default async function MemberProfilePage() {
 
   if (!member) {
     return (
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <p className="text-gray-600">לא נמצא מידע חבר</p>
-      </div>
+      <Card>
+        <p className="text-silver-gray">לא נמצא מידע חבר</p>
+      </Card>
     );
   }
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold">פרופיל אישי</h1>
+      <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">פרופיל אישי</h1>
 
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-2xl font-bold mb-6">פרטים אישיים</h2>
-        <div className="space-y-4 mb-6">
-          <div>
-            <strong>שם מלא:</strong> {member.fullName}
-          </div>
-          <div>
-            <strong>אימייל:</strong> {member.email}
-          </div>
-          <div>
-            <strong>סטטוס חברות:</strong>{' '}
-            {member.status === 'APPROVED'
-              ? 'מאושר'
-              : member.status === 'PENDING'
-              ? 'ממתין לאישור'
-              : 'נדחה'}
+      <Card className="space-y-6">
+        <div>
+          <h2 className="text-h3-mobile md:text-h3 font-bold text-white mb-4">פרטים אישיים</h2>
+          <div className="space-y-3 text-silver-gray text-body-mobile">
+            <div>
+              <strong className="text-white">שם מלא:</strong> {member.fullName}
+            </div>
+            <div>
+              <strong className="text-white">אימייל:</strong> {member.email}
+            </div>
+            <div>
+              <strong className="text-white">סטטוס חברות:</strong>{' '}
+              {member.status === 'APPROVED'
+                ? 'מאושר'
+                : member.status === 'PENDING'
+                ? 'ממתין לאישור'
+                : 'נדחה'}
+            </div>
           </div>
         </div>
 
         <ProfileForm member={member} />
-      </div>
+      </Card>
 
-      {/* Email Preferences */}
-      <div className="bg-white rounded-lg shadow-md p-8">
-        <h2 className="text-2xl font-bold mb-6">העדפות תקשורת</h2>
+      <Card>
+        <h2 className="text-h3-mobile md:text-h3 font-bold text-white mb-4">העדפות תקשורת</h2>
         {member.emailPreferences ? (
-          <div className="space-y-4">
+          <div className="space-y-3 text-silver-gray text-body-mobile">
             <div>
-              <strong>קבלת חדשות:</strong>{' '}
-              {member.emailPreferences.receiveNews ? 'כן' : 'לא'}
+              <strong className="text-white">קבלת חדשות:</strong> {member.emailPreferences.receiveNews ? 'כן' : 'לא'}
             </div>
             <div>
-              <strong>קבלת עדכוני אירועים:</strong>{' '}
+              <strong className="text-white">קבלת עדכוני אירועים:</strong>{' '}
               {member.emailPreferences.receiveEvents ? 'כן' : 'לא'}
             </div>
             <div>
-              <strong>קבלת עדכונים כלליים:</strong>{' '}
+              <strong className="text-white">קבלת עדכונים כלליים:</strong>{' '}
               {member.emailPreferences.receiveUpdates ? 'כן' : 'לא'}
             </div>
           </div>
         ) : (
-          <p className="text-gray-600">אין העדפות תקשורת מוגדרות</p>
+          <p className="text-silver-gray">אין העדפות תקשורת מוגדרות</p>
         )}
-      </div>
+      </Card>
     </div>
   );
 }

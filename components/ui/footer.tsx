@@ -2,43 +2,46 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="bg-gray-800 text-white" dir="rtl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <footer
+      className="bg-deep-navy text-silver-gray border-t border-white/10 shadow-glass backdrop-blur-glass"
+      dir="rtl"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <h3 className="text-lg font-bold mb-4">עמותת Xmafat</h3>
-            <p className="text-gray-300 text-sm">
+          <div className="space-y-3">
+            <h3 className="text-lg font-display font-bold text-white">עמותת Xmafat</h3>
+            <p className="text-sm text-silver-gray">
               עמותת בוגרי מפא״ת - מנהלת המחקר, הפיתוח והאמל״ח של משרד הביטחון
             </p>
           </div>
-          <div>
-            <h3 className="text-lg font-bold mb-4">קישורים</h3>
+          <div className="space-y-3">
+            <h3 className="text-lg font-display font-bold text-white">קישורים</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/privacy" className="text-gray-300 hover:text-white">
+                <Link href="/privacy" className="text-silver-gray hover:text-white transition-colors duration-200">
                   מדיניות פרטיות
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="text-gray-300 hover:text-white">
+                <Link href="/terms" className="text-silver-gray hover:text-white transition-colors duration-200">
                   תנאי שימוש
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-gray-300 hover:text-white">
+                <Link href="/contact" className="text-silver-gray hover:text-white transition-colors duration-200">
                   צור קשר
                 </Link>
               </li>
             </ul>
           </div>
-          <div>
-            <h3 className="text-lg font-bold mb-4">יצירת קשר</h3>
-            <p className="text-gray-300 text-sm">
+          <div className="space-y-3">
+            <h3 className="text-lg font-display font-bold text-white">יצירת קשר</h3>
+            <p className="text-sm text-silver-gray">
               לשאלות והצעות, אנא צרו קשר דרך עמוד צור קשר
             </p>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-gray-700 text-center text-sm text-gray-400">
+        <div className="pt-6 border-t border-white/10 text-center text-sm text-silver-gray">
           <p>© {new Date().getFullYear()} Xmafat Foundation. כל הזכויות שמורות.</p>
         </div>
       </div>

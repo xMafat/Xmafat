@@ -12,6 +12,7 @@ Official digital platform for MAFAT veterans and active alumni.
 - NextAuth.js for authentication
 - Resend for email
 - Cloudinary for file storage
+- Framer Motion for animations
 
 ## Getting Started
 
@@ -42,9 +43,31 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ## Project Structure
 
 - `/app` - Next.js App Router pages and layouts
+  - `/admin` - Admin console pages
+  - `/app` - Member area pages
+  - `/api` - API routes
 - `/components` - Reusable React components
+  - `/ui` - Base UI components (Button, Card, Input, etc.)
+  - `/admin` - Admin-specific components
+  - `/forms` - Form components
 - `/lib` - Utility functions and configurations
 - `/prisma` - Database schema and migrations
+
+## Features
+
+- **Public Pages**: Landing, Membership, Support, Contact
+- **Member Area**: Home, Events, Gallery, News, Profile
+- **Admin Console**: Dashboard, Members, Events, News, Gallery, Email management
+- **Authentication**: NextAuth.js with email and credentials providers
+- **Design System**: Modern dark theme with glassmorphism effects
+- **Responsive Design**: Mobile-first approach with RTL support
+
+## Recent Updates
+
+- Modernized contact, support, and membership pages with dark theme and icons
+- Fixed navigation active state highlighting
+- Improved form UX with visible borders and validation feedback
+- Enhanced accessibility and visual consistency across all pages
 
 ## Scripts
 

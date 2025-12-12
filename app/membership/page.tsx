@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { membershipSchema, type MembershipFormData } from '@/lib/validation';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 export default function MembershipPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -63,174 +65,235 @@ export default function MembershipPage() {
 
   if (submitStatus === 'success') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50" dir="rtl">
-        <div className="max-w-md w-full bg-white p-8 rounded-lg shadow-md text-center">
+      <div className="min-h-screen flex items-center justify-center bg-slate-black" dir="rtl">
+        <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 text-center space-y-6 animate-fade-in">
           <div className="mb-4">
-            <svg
-              className="mx-auto h-12 w-12 text-green-500"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 13l4 4L19 7"
-              />
-            </svg>
+            <div className="mx-auto w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center">
+              <svg
+                className="h-8 w-8 text-green-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M5 13l4 4L19 7"
+                />
+              </svg>
+            </div>
           </div>
-          <h2 className="text-2xl font-bold mb-4">ההרשמה התקבלה בהצלחה!</h2>
-          <p className="text-gray-700 mb-6">
+          <h2 className="text-2xl font-display font-bold text-white">ההרשמה התקבלה בהצלחה!</h2>
+          <p className="text-silver-gray text-body-mobile">
             בקשתך נשלחה ונבדקת. תקבל עדכון במייל ברגע שהבקשה תאושר.
           </p>
-          <Link
-            href="/"
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
-          >
-            חזרה לעמוד הבית
+          <Link href="/" className="inline-block">
+            <Button className="mt-4">חזרה לעמוד הבית</Button>
           </Link>
-        </div>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12" dir="rtl">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white shadow-md rounded-lg p-8">
-          <h1 className="text-3xl font-bold mb-6 text-center">הצטרפות לעמותה</h1>
+    <div className="min-h-screen bg-slate-black text-white py-section" dir="rtl">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div className="text-center space-y-3 animate-fade-in">
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">הצטרפות לעמותה</h1>
+          <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
+            הצטרף לקהילה המקצועית של בוגרי מפא״ת. מלא את הפרטים ונחזור אליך עם אישור חברות.
+          </p>
+        </div>
 
-          {/* Eligibility Text */}
-          <div className="bg-blue-50 border-r-4 border-blue-600 p-4 mb-8">
-            <p className="text-gray-800 font-semibold mb-2">זכאות להצטרפות:</p>
-            <p className="text-gray-700">
-              זכאים להצטרף לעמותה כל מי ששירת/ה ושוחרר/ה או פרש/ה ממסגרת מפא״ת לרבות אזרחים
-              ששירתו במפא״ת למעלה מ־3 שנים
-            </p>
+        <Card className="bg-white/5 border-white/10 p-8 space-y-8 animate-slide-up">
+          <div className="bg-electric-blue/20 border-r-4 border-electric-blue p-4 rounded-lg">
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-full bg-electric-blue/30 flex items-center justify-center text-electric-blue flex-shrink-0 mt-0.5">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-white font-semibold mb-2">זכאות להצטרפות:</p>
+                <p className="text-silver-gray text-body-mobile">
+                  זכאים להצטרף לעמותה כל מי ששירת/ה ושוחרר/ה או פרש/ה ממסגרת מפא״ת לרבות אזרחים ששירתו במפא״ת למעלה
+                  מ־3 שנים.
+                </p>
+              </div>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            {/* Full Name */}
-            <div>
-              <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-2">
-                שם מלא <span className="text-red-500">*</span>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="space-y-2">
+                <label htmlFor="fullName" className="text-sm font-semibold text-white flex items-center gap-1">
+                  שם מלא <span className="text-red-400">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="fullName"
+                    type="text"
+                    dir="rtl"
+                    {...register('fullName')}
+                    className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                    placeholder="הכנס שם מלא"
+                  />
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                  </span>
+                </div>
+                {errors.fullName && (
+                  <p className="text-sm text-red-400 flex items-center gap-1.5">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {errors.fullName.message}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
+                  כתובת אימייל <span className="text-red-400">*</span>
+                </label>
+                <div className="relative">
+                  <input
+                    id="email"
+                    type="email"
+                    dir="ltr"
+                    {...register('email')}
+                    className="w-full h-14 px-4 pl-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                    placeholder="your@email.com"
+                  />
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </span>
+                </div>
+                {errors.email && (
+                  <p className="text-sm text-red-400 flex items-center gap-1.5">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label htmlFor="optionalMessage" className="text-sm font-semibold text-white">
+                הודעה <span className="text-silver-gray font-normal">(אופציונלי)</span>
               </label>
-              <input
-                type="text"
-                id="fullName"
-                {...register('fullName')}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              <textarea
+                id="optionalMessage"
+                rows={3}
+                maxLength={500}
                 dir="rtl"
+                placeholder="הודעה קצרה (1-2 משפטים)"
+                {...register('optionalMessage')}
+                className="w-full min-h-[100px] px-4 py-4 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all resize-none"
               />
-              {errors.fullName && (
-                <p className="mt-1 text-sm text-red-600">{errors.fullName.message}</p>
+              {errors.optionalMessage && (
+                <p className="text-sm text-red-400 flex items-center gap-1.5">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {errors.optionalMessage.message}
+                </p>
               )}
             </div>
 
-            {/* Email */}
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                כתובת אימייל <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="email"
-                id="email"
-                {...register('email')}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                dir="ltr"
-              />
-              {errors.email && (
-                <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
-              )}
-            </div>
-
-            {/* Self-Declaration Checkbox */}
-            <div className="bg-gray-50 p-4 rounded-lg">
-              <label className="flex items-start">
+            <div className="bg-white/5 border border-white/20 rounded-xl p-4 space-y-2">
+              <label className="flex items-start gap-3 cursor-pointer">
                 <input
                   type="checkbox"
                   {...register('selfDeclarationConfirmed')}
-                  className="mt-1 ml-3 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  className="mt-1 h-5 w-5 text-electric-blue focus:ring-electric-blue/50 border-white/30 rounded bg-white/5 checked:bg-electric-blue checked:border-electric-blue"
                 />
-                <span className="text-sm text-gray-700">
-                  אני מאשר/ת כי שירתתי/שירתתי במפא״ת ושוחררתי/פרשתי ממסגרת מפא״ת, או ששירתתי
-                  במפא״ת למעלה מ-3 שנים כאזרח <span className="text-red-500">*</span>
+                <span className="text-sm text-white">
+                  אני מאשר/ת כי שירתתי/שירתתי במפא״ת ושוחררתי/פרשתי ממסגרת מפא״ת, או ששירתתי במפא״ת למעלה מ-3 שנים
+                  כאזרח <span className="text-red-400">*</span>
                 </span>
               </label>
               {errors.selfDeclarationConfirmed && (
-                <p className="mt-2 text-sm text-red-600">
+                <p className="text-sm text-red-400 flex items-center gap-1.5">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
                   {errors.selfDeclarationConfirmed.message}
                 </p>
               )}
             </div>
 
-            {/* Optional Message */}
-            <div>
-              <label htmlFor="optionalMessage" className="block text-sm font-medium text-gray-700 mb-2">
-                הודעה (אופציונלי)
+            <div className="space-y-2">
+              <label className="text-sm font-semibold text-white flex items-center gap-1">
+                אימות אנושי <span className="text-red-400">*</span>
               </label>
-              <textarea
-                id="optionalMessage"
-                {...register('optionalMessage')}
-                rows={3}
-                maxLength={500}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                dir="rtl"
-                placeholder="הודעה קצרה (1-2 משפטים)"
-              />
-              {errors.optionalMessage && (
-                <p className="mt-1 text-sm text-red-600">{errors.optionalMessage.message}</p>
-              )}
-            </div>
-
-            {/* CAPTCHA Placeholder */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                אימות אנושי <span className="text-red-500">*</span>
-              </label>
-              <div className="bg-gray-100 p-4 rounded-lg text-center">
-                <p className="text-sm text-gray-600 mb-2">CAPTCHA יוטמע כאן (Turnstile/hCaptcha)</p>
-                <input
-                  type="hidden"
-                  {...register('captchaToken')}
-                  value="placeholder-token"
-                />
+              <div className="bg-white/5 border border-white/20 rounded-xl p-6 text-center text-sm text-silver-gray">
+                <div className="flex flex-col items-center gap-2">
+                  <svg className="w-8 h-8 text-silver-gray/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <p>CAPTCHA יוטמע כאן (Turnstile/hCaptcha)</p>
+                </div>
+                <input type="hidden" {...register('captchaToken')} value="placeholder-token" />
               </div>
               {errors.captchaToken && (
-                <p className="mt-1 text-sm text-red-600">{errors.captchaToken.message}</p>
+                <p className="text-sm text-red-400 flex items-center gap-1.5">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {errors.captchaToken.message}
+                </p>
               )}
             </div>
 
-            {/* Privacy Policy Link */}
-            <div className="text-sm text-gray-600">
-              <p>
-                על ידי שליחת הטופס, אתה מסכים ל
-                <Link href="/privacy" className="text-blue-600 hover:underline">
-                  {' '}
-                  מדיניות הפרטיות{' '}
-                </Link>
-                שלנו. המידע שלך מוגן ומוצפן.
-              </p>
+            <div className="text-sm text-silver-gray flex flex-wrap items-center gap-1">
+              <span>על ידי שליחת הטופס, אתה מסכים ל</span>
+              <Link href="/privacy" className="text-electric-blue hover:underline font-medium">
+                מדיניות הפרטיות
+              </Link>
+              <span>שלנו. המידע שלך מוגן ומוצפן.</span>
             </div>
 
-            {/* Error Message */}
             {submitStatus === 'error' && (
-              <div className="bg-red-50 border-r-4 border-red-600 p-4 rounded">
-                <p className="text-red-800">{errorMessage}</p>
+              <div className="bg-red-500/20 border-r-4 border-red-500 p-4 rounded-lg text-red-100 text-sm flex items-center gap-2">
+                <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                {errorMessage}
               </div>
             )}
 
-            {/* Submit Button */}
-            <button
+            <Button
               type="submit"
               disabled={isSubmitting || !selfDeclarationConfirmed}
-              className="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition"
+              className="w-full h-14 text-base font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
-              {isSubmitting ? 'שולח...' : 'שלח בקשה'}
-            </button>
+              {isSubmitting ? (
+                <>
+                  <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  שולח...
+                </>
+              ) : (
+                <>
+                  <span>שלח בקשה</span>
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </>
+              )}
+            </Button>
           </form>
-        </div>
+        </Card>
       </div>
     </div>
   );

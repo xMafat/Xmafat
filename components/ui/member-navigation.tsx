@@ -10,68 +10,43 @@ export function MemberNavigation() {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <nav className="bg-white shadow-md" dir="rtl">
+    <nav
+      className="sticky top-0 z-40 bg-deep-navy/80 backdrop-blur-glass border-b border-white/10 shadow-glass"
+      dir="rtl"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
+        <div className="flex justify-between h-16 items-center">
           <div className="flex">
-            <Link href="/app/home" className="flex items-center px-2 py-2 text-xl font-bold">
+            <Link
+              href="/app/home"
+              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
+            >
               Xmafat
             </Link>
           </div>
-          <div className="flex items-center space-x-4 space-x-reverse">
-            <Link
-              href="/app/home"
-              className={`px-3 py-2 rounded-md text-sm font-medium ${
-                isActive('/app/home')
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              בית
-            </Link>
-            <Link
-              href="/app/events"
-              className={`px-3 py-2 rounded-md text-sm font-medium ${
-                isActive('/app/events')
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              אירועים
-            </Link>
-            <Link
-              href="/app/gallery"
-              className={`px-3 py-2 rounded-md text-sm font-medium ${
-                isActive('/app/gallery')
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              גלריה
-            </Link>
-            <Link
-              href="/app/news"
-              className={`px-3 py-2 rounded-md text-sm font-medium ${
-                isActive('/app/news')
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              חדשות
-            </Link>
-            <Link
-              href="/app/profile"
-              className={`px-3 py-2 rounded-md text-sm font-medium ${
-                isActive('/app/profile')
-                  ? 'bg-blue-600 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-              }`}
-            >
-              פרופיל
-            </Link>
+          <div className="flex items-center space-x-3 space-x-reverse">
+            {[
+              { href: '/app/home', label: 'בית' },
+              { href: '/app/events', label: 'אירועים' },
+              { href: '/app/gallery', label: 'גלריה' },
+              { href: '/app/news', label: 'חדשות' },
+              { href: '/app/profile', label: 'פרופיל' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
+                  isActive(item.href)
+                    ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
+                    : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-100"
+              className="px-3 py-2 rounded-button text-sm font-medium text-silver-gray border border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30 transition-all duration-300"
             >
               התנתק
             </button>

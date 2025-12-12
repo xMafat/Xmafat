@@ -2,6 +2,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
+import { Card } from '@/components/ui/card';
 
 export default async function MemberHomePage() {
   const session = await getServerSession(authOptions);
@@ -41,60 +42,56 @@ export default async function MemberHomePage() {
 
   return (
     <div className="space-y-8">
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h1 className="text-3xl font-bold mb-4">
+      <Card>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold mb-3">
           ברוך הבא, {member?.fullName || session.user.name || 'חבר/ה'}!
         </h1>
-        <p className="text-gray-700">
-          זהו האזור האישי שלך. כאן תוכל לראות עדכונים, להירשם לאירועים ולגשת לכל המידע
-          הרלוונטי.
+        <p className="text-silver-gray text-body-mobile">
+          זהו האזור האישי שלך. כאן תוכל לראות עדכונים, להירשם לאירועים ולגשת לכל המידע הרלוונטי.
         </p>
         {member?.status === 'PENDING' && (
-          <div className="mt-4 bg-yellow-50 border-r-4 border-yellow-600 p-4 rounded">
-            <p className="text-yellow-800">
-              בקשתך לחברות נמצאת בתהליך בדיקה. תקבל עדכון ברגע שהבקשה תאושר.
-            </p>
+          <div className="mt-4 bg-yellow-500/10 border border-yellow-500/40 rounded-lg p-4 text-yellow-100 text-sm">
+            בקשתך לחברות נמצאת בתהליך בדיקה. תקבל עדכון ברגע שהבקשה תאושר.
           </div>
         )}
-      </div>
+      </Card>
 
-      {/* Quick Shortcuts */}
       <div className="grid md:grid-cols-3 gap-6">
-        <Link
-          href="/app/events"
-          className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
-        >
-          <h2 className="text-2xl font-bold mb-2">אירועים</h2>
-          <p className="text-gray-700">צפה באירועים קרובים והירשם</p>
+        <Link href="/app/events" className="block">
+          <Card className="h-full">
+            <h2 className="text-h3-mobile md:text-h3 font-bold text-white mb-2">אירועים</h2>
+            <p className="text-silver-gray text-body-mobile">צפה באירועים קרובים והירשם</p>
+          </Card>
         </Link>
-        <Link
-          href="/app/gallery"
-          className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
-        >
-          <h2 className="text-2xl font-bold mb-2">גלריה</h2>
-          <p className="text-gray-700">צפה בתמונות ואלבומים</p>
+        <Link href="/app/gallery" className="block">
+          <Card className="h-full">
+            <h2 className="text-h3-mobile md:text-h3 font-bold text-white mb-2">גלריה</h2>
+            <p className="text-silver-gray text-body-mobile">צפה בתמונות ואלבומים</p>
+          </Card>
         </Link>
-        <Link
-          href="/app/news"
-          className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition"
-        >
-          <h2 className="text-2xl font-bold mb-2">חדשות</h2>
-          <p className="text-gray-700">עדכונים ופרסומים אחרונים</p>
+        <Link href="/app/news" className="block">
+          <Card className="h-full">
+            <h2 className="text-h3-mobile md:text-h3 font-bold text-white mb-2">חדשות</h2>
+            <p className="text-silver-gray text-body-mobile">עדכונים ופרסומים אחרונים</p>
+          </Card>
         </Link>
       </div>
 
-      {/* Latest Updates */}
       <div className="grid md:grid-cols-2 gap-6">
-        {/* Upcoming Events */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-bold mb-4">אירועים קרובים</h2>
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-h3-mobile md:text-h3 font-bold text-white">אירועים קרובים</h2>
+            <Link href="/app/events" className="text-sm text-electric-blue hover:underline">
+              צפה בכל האירועים →
+            </Link>
+          </div>
           {upcomingEvents.length > 0 ? (
             <ul className="space-y-4">
               {upcomingEvents.map((event) => (
-                <li key={event.id} className="border-b pb-4 last:border-b-0">
-                  <Link href={`/app/events/${event.id}`} className="hover:text-blue-600">
-                    <h3 className="font-semibold">{event.title}</h3>
-                    <p className="text-sm text-gray-600">
+                <li key={event.id} className="pb-3 border-b border-white/10 last:border-b-0">
+                  <Link href={`/app/events/${event.id}`} className="block hover:text-electric-blue">
+                    <h3 className="font-semibold text-white">{event.title}</h3>
+                    <p className="text-sm text-silver-gray">
                       {new Date(event.startDate).toLocaleDateString('he-IL')}
                     </p>
                   </Link>
@@ -102,27 +99,25 @@ export default async function MemberHomePage() {
               ))}
             </ul>
           ) : (
-            <p className="text-gray-600">אין אירועים קרובים</p>
+            <p className="text-silver-gray">אין אירועים קרובים</p>
           )}
-          <Link
-            href="/app/events"
-            className="mt-4 text-blue-600 hover:underline block"
-          >
-            צפה בכל האירועים →
-          </Link>
-        </div>
+        </Card>
 
-        {/* Recent News */}
-        <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-bold mb-4">חדשות אחרונות</h2>
+        <Card>
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-h3-mobile md:text-h3 font-bold text-white">חדשות אחרונות</h2>
+            <Link href="/app/news" className="text-sm text-electric-blue hover:underline">
+              צפה בכל החדשות →
+            </Link>
+          </div>
           {recentNews.length > 0 ? (
             <ul className="space-y-4">
               {recentNews.map((post) => (
-                <li key={post.id} className="border-b pb-4 last:border-b-0">
-                  <Link href={`/app/news/${post.id}`} className="hover:text-blue-600">
-                    <h3 className="font-semibold">{post.title}</h3>
+                <li key={post.id} className="pb-3 border-b border-white/10 last:border-b-0">
+                  <Link href={`/app/news/${post.id}`} className="block hover:text-electric-blue">
+                    <h3 className="font-semibold text-white">{post.title}</h3>
                     {post.publishedAt && (
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-silver-gray">
                         {new Date(post.publishedAt).toLocaleDateString('he-IL')}
                       </p>
                     )}
@@ -131,15 +126,9 @@ export default async function MemberHomePage() {
               ))}
             </ul>
           ) : (
-            <p className="text-gray-600">אין חדשות</p>
+            <p className="text-silver-gray">אין חדשות</p>
           )}
-          <Link
-            href="/app/news"
-            className="mt-4 text-blue-600 hover:underline block"
-          >
-            צפה בכל החדשות →
-          </Link>
-        </div>
+        </Card>
       </div>
     </div>
   );

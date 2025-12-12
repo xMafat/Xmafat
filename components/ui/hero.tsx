@@ -1,0 +1,47 @@
+import Link from 'next/link';
+
+interface HeroProps {
+  title: string;
+  subtitle?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+  children?: React.ReactNode;
+}
+
+export function Hero({ title, subtitle, primaryCta, secondaryCta, children }: HeroProps) {
+  return (
+    <section className="relative overflow-hidden bg-deep-navy text-white py-20 md:py-28" dir="rtl">
+      <div className="absolute inset-0 bg-gradient-to-r from-deep-navy via-slate-black to-deep-navy opacity-70" aria-hidden />
+      <div className="absolute -top-20 -right-16 w-96 h-96 bg-electric-blue/10 blur-3xl rounded-full" aria-hidden />
+      <div className="absolute -bottom-24 -left-24 w-[30rem] h-[30rem] bg-electric-blue/10 blur-3xl rounded-full" aria-hidden />
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6 text-center animate-fade-in">
+        <h1 className="text-h1-mobile md:text-h1 font-display font-bold leading-tight">{title}</h1>
+        {subtitle && <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">{subtitle}</p>}
+
+        {(primaryCta || secondaryCta) && (
+          <div className="flex justify-center gap-4 mt-6 flex-wrap">
+            {primaryCta && (
+              <Link
+                href={primaryCta.href}
+                className="px-6 py-3 rounded-button bg-electric-blue text-white font-semibold hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"
+              >
+                {primaryCta.label}
+              </Link>
+            )}
+            {secondaryCta && (
+              <Link
+                href={secondaryCta.href}
+                className="px-6 py-3 rounded-button border-2 border-electric-blue text-electric-blue font-semibold hover:bg-electric-blue/10 hover:scale-105 transition-all duration-300"
+              >
+                {secondaryCta.label}
+              </Link>
+            )}
+          </div>
+        )}
+
+        {children}
+      </div>
+    </section>
+  );
+}

@@ -7,9 +7,10 @@ import { sendMemberApprovalEmail, sendMemberRejectionEmail } from '@/lib/email';
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session || session.user.role !== 'ADMIN') {
@@ -24,7 +25,7 @@ export async function PATCH(
     }
 
     const member = await prisma.member.findUnique({
-      where: { id: params.id },
+      where: { id },
     });
 
     if (!member) {
@@ -32,7 +33,7 @@ export async function PATCH(
     }
 
     await prisma.member.update({
-      where: { id: params.id },
+      where: { id },
       data: { status: status as MemberStatus },
     });
 
