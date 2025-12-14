@@ -43,7 +43,7 @@ export default async function MemberDetailPage({
 
       <div className="bg-white rounded-lg shadow-md p-8">
         <div className="flex justify-between items-start mb-6">
-          <h1 className="text-3xl font-bold">פרטי חבר: {member.fullName}</h1>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">פרטי חבר: {member.fullName}</h1>
           <MemberStatusActions memberId={member.id} currentStatus={member.status} />
         </div>
 
@@ -119,33 +119,39 @@ export default async function MemberDetailPage({
               )}
             </dl>
 
-            {member.user && (
-              <>
-                <h2 className="text-xl font-semibold mb-4 mt-6">חשבון משתמש</h2>
-                <dl className="space-y-3">
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">ID משתמש</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{member.user.id}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">תאריך יצירת חשבון</dt>
-                    <dd className="mt-1 text-sm text-gray-900">
-                      {new Date(member.user.createdAt).toLocaleDateString('he-IL')}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">אימייל מאומת</dt>
-                    <dd className="mt-1 text-sm text-gray-900">
-                      {member.user.emailVerified
-                        ? new Date(member.user.emailVerified).toLocaleDateString('he-IL')
-                        : 'לא מאומת'}
-                    </dd>
-                  </div>
-                  <div className="mt-4">
-                    <PasswordResetButton userId={member.user.id} />
-                  </div>
-                </dl>
-              </>
+            <h2 className="text-xl font-semibold mb-4 mt-6">חשבון משתמש</h2>
+            {member.user ? (
+              <dl className="space-y-3">
+                <div>
+                  <dt className="text-sm font-medium text-gray-500">ID משתמש</dt>
+                  <dd className="mt-1 text-sm text-gray-900">{member.user.id}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-gray-500">תאריך יצירת חשבון</dt>
+                  <dd className="mt-1 text-sm text-gray-900">
+                    {new Date(member.user.createdAt).toLocaleDateString('he-IL')}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-medium text-gray-500">אימייל מאומת</dt>
+                  <dd className="mt-1 text-sm text-gray-900">
+                    {member.user.emailVerified
+                      ? new Date(member.user.emailVerified).toLocaleDateString('he-IL')
+                      : 'לא מאומת'}
+                  </dd>
+                </div>
+                <div className="mt-4">
+                  <PasswordResetButton memberId={member.id} />
+                </div>
+              </dl>
+            ) : (
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <p className="text-sm text-yellow-800">
+                  {member.status === 'PENDING'
+                    ? 'חשבון משתמש ייווצר אוטומטית כאשר הבקשה תאושר.'
+                    : 'חשבון משתמש לא קיים. אנא אשר את הבקשה כדי ליצור חשבון.'}
+                </p>
+              </div>
             )}
           </div>
         </div>

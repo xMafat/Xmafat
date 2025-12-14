@@ -7,9 +7,10 @@ import { sendEmail } from '@/lib/email';
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session || session.user.role !== 'ADMIN') {
@@ -18,7 +19,7 @@ export async function POST(
 
     // Find member and user
     const member = await prisma.member.findUnique({
-      where: { id: params.id },
+      where: { id },
       include: { user: true },
     });
 
@@ -48,11 +49,21 @@ export async function POST(
       </div>
     `;
 
-    await sendEmail(
+    const emailResult = await sendEmail(
       member.email,
       'איפוס סיסמה - Xmafat',
       emailHtml
     );
+
+    if (!emailResult.success) {
+      console.error('Error sending password reset email:', emailResult.error);
+      // Still return success since password was reset, but log the email failure
+      return NextResponse.json({
+        message: 'סיסמה אופסה, אך הייתה בעיה בשליחת האימייל',
+        newPassword, // Return for admin to see (optional, can be removed for security)
+        emailError: emailResult.error,
+      });
+    }
 
     return NextResponse.json({
       message: 'סיסמה אופסה ונשלחה לאימייל',

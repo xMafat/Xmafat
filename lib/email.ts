@@ -1,16 +1,32 @@
 import { Resend } from 'resend';
-import { prisma } from './prisma';
-import { EmailStatus } from '@prisma/client';
+import { prisma } from './prisma'; 
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+// Validate email configuration
+if (!process.env.RESEND_API_KEY) {
+  console.warn('WARNING: RESEND_API_KEY is not set. Email sending will fail.');
+}
 
 export async function sendEmail(
   to: string,
   subject: string,
   html: string,
   text?: string
-): Promise<{ success: boolean; messageId?: string; error?: string }> {
+): Promise<{ success: boolean; messageId?: string; error?: string; logId?: string }> {
+  let emailLogId: string | null = null;
+  
   try {
+    // Check if API key is configured
+    if (!process.env.RESEND_API_KEY) {
+      const errorMsg = 'RESEND_API_KEY is not configured';
+      console.error('[EMAIL]', errorMsg);
+      return { success: false, error: errorMsg };
+    }
+
+    const fromEmail = process.env.EMAIL_FROM || 'noreply@xmafat.org';
+    console.log('[EMAIL] Attempting to send email:', { to, subject, from: fromEmail });
+
     // Log email attempt
     const emailLog = await prisma.emailLog.create({
       data: {
@@ -19,9 +35,12 @@ export async function sendEmail(
         status: 'QUEUED',
       },
     });
+    emailLogId = emailLog.id;
+    console.log('[EMAIL] Email log created:', emailLog.id);
 
+    console.log('[EMAIL] Calling Resend API...');
     const { data, error } = await resend.emails.send({
-      from: process.env.EMAIL_FROM || 'noreply@xmafat.org',
+      from: fromEmail,
       to,
       subject,
       html,
@@ -29,16 +48,26 @@ export async function sendEmail(
     });
 
     if (error) {
+      const errorMsg = error.message || 'Unknown Resend API error';
+      console.error('[EMAIL] Resend API error:', errorMsg, error);
+      
       await prisma.emailLog.update({
         where: { id: emailLog.id },
         data: {
           status: 'FAILED',
-          error: error.message,
+          error: errorMsg,
         },
       });
-      return { success: false, error: error.message };
+      
+      return { 
+        success: false, 
+        error: errorMsg,
+        logId: emailLog.id,
+      };
     }
 
+    console.log('[EMAIL] Email sent successfully:', { messageId: data?.id, to });
+    
     await prisma.emailLog.update({
       where: { id: emailLog.id },
       data: {
@@ -47,27 +76,68 @@ export async function sendEmail(
       },
     });
 
-    return { success: true, messageId: data?.id };
+    return { 
+      success: true, 
+      messageId: data?.id,
+      logId: emailLog.id,
+    };
   } catch (error) {
-    console.error('Email sending error:', error);
+    const errorMsg = error instanceof Error ? error.message : 'Unknown error';
+    console.error('[EMAIL] Exception during email send:', errorMsg, error);
+    
+    // Try to update the email log if it was created
+    if (emailLogId) {
+      try {
+        await prisma.emailLog.update({
+          where: { id: emailLogId },
+          data: {
+            status: 'FAILED',
+            error: errorMsg,
+          },
+        });
+      } catch (logError) {
+        console.error('[EMAIL] Failed to update email log:', logError);
+      }
+    }
+    
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Unknown error',
+      error: errorMsg,
+      logId: emailLogId || undefined,
     };
   }
 }
 
-export async function sendMemberApprovalEmail(email: string, name: string) {
+export async function sendPasswordSetupEmail(email: string, name: string, token: string) {
+  const setupUrl = `${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/auth/setup-password?token=${token}&email=${encodeURIComponent(email)}`;
+  
   const html = `
-    <div dir="rtl">
-      <h1>ברוך הבא לעמותת Xmafat!</h1>
+    <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+      <h1 style="color: #0d59f2;">ברוך הבא לעמותת Xmafat!</h1>
       <p>שלום ${name},</p>
-      <p>בקשתך לחברות בעמותה אושרה! אתה יכול כעת להתחבר ולגשת לאזור החברים.</p>
-      <p><a href="${process.env.NEXTAUTH_URL}/login">התחבר כאן</a></p>
+      <p>בקשתך לחברות בעמותה אושרה! כדי להתחיל להשתמש בפלטפורמה, אנא הגדר את הסיסמה שלך.</p>
+      <p style="margin: 30px 0;">
+        <a href="${setupUrl}" style="background-color: #0d59f2; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; display: inline-block;">
+          הגדר סיסמה
+        </a>
+      </p>
+      <p style="color: #666; font-size: 14px;">
+        הקישור תקף ל-24 שעות בלבד.<br/>
+        אם הקישור לא עובד, העתק והדבק את הכתובת הבאה לדפדפן שלך:<br/>
+        <span style="word-break: break-all;">${setupUrl}</span>
+      </p>
+      <p style="margin-top: 30px; color: #666; font-size: 12px;">
+        אם לא ביקשת להצטרף לעמותה, אנא התעלם מאימייל זה.
+      </p>
     </div>
   `;
 
-  return sendEmail(email, 'בקשתך לחברות אושרה - Xmafat', html);
+  return sendEmail(email, 'הגדר את הסיסמה שלך - Xmafat', html);
+}
+
+export async function sendMemberApprovalEmail(email: string, name: string, token: string) {
+  // Use password setup email instead of simple approval email
+  return sendPasswordSetupEmail(email, name, token);
 }
 
 export async function sendMemberRejectionEmail(email: string, name: string) {

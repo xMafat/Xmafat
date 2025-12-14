@@ -24,10 +24,35 @@ export function MemberStatusActions({
       });
 
       if (response.ok) {
+        const data = await response.json();
+        
+        // Log email status for debugging
+        if (newStatus === 'APPROVED') {
+          if (data.emailSent) {
+            console.log('[APPROVAL] Email sent successfully:', {
+              messageId: data.emailMessageId,
+              logId: data.emailLogId,
+              log: data.emailLog,
+            });
+          } else {
+            console.error('[APPROVAL] Email failed:', {
+              error: data.emailError,
+              logId: data.emailLogId,
+              log: data.emailLog,
+            });
+            alert(`סטטוס עודכן, אך הייתה בעיה בשליחת האימייל: ${data.emailError || 'שגיאה לא ידועה'}`);
+          }
+        }
+        
         window.location.reload();
+      } else {
+        const errorData = await response.json();
+        console.error('Error updating status:', errorData);
+        alert(`שגיאה בעדכון הסטטוס: ${errorData.error || 'שגיאה לא ידועה'}`);
       }
     } catch (error) {
       console.error('Error updating status:', error);
+      alert('שגיאה בעדכון הסטטוס');
     } finally {
       setIsUpdating(false);
     }

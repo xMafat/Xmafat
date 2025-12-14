@@ -23,7 +23,7 @@ export default async function AdminSupportPage({
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">ניהול תמיכה</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">ניהול תמיכה</h1>
         <div className="flex gap-2">
           <a
             href="/admin/support"

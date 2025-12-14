@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-export function PasswordResetButton({ userId }: { userId: string }) {
+export function PasswordResetButton({ memberId }: { memberId: string }) {
   const [isResetting, setIsResetting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(
     null
@@ -17,7 +17,7 @@ export function PasswordResetButton({ userId }: { userId: string }) {
     setMessage(null);
 
     try {
-      const response = await fetch(`/api/admin/members/${userId}/reset-password`, {
+      const response = await fetch(`/api/admin/members/${memberId}/reset-password`, {
         method: 'POST',
       });
 

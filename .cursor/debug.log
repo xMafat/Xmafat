@@ -1,0 +1,36 @@
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":1},"timestamp":1765700557171}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":2},"timestamp":1765700557333}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":3},"timestamp":1765700557576}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":4},"timestamp":1765700557803}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":5},"timestamp":1765700558093}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":6},"timestamp":1765700558403}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":7},"timestamp":1765700558905}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":6},"timestamp":1765700560837}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":5},"timestamp":1765700561074}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":6},"timestamp":1765700561599}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":7},"timestamp":1765700561748}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":8},"timestamp":1765700561946}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"submit start","data":{"useMagicLink":false,"email":"imcadq@gmail.com"},"timestamp":1765700562670}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"credentials result","data":{"ok":false,"status":401,"error":"CredentialsSignin"},"timestamp":1765700563042}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":9},"timestamp":1765700567892}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":10},"timestamp":1765700568014}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":11},"timestamp":1765700568267}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":12},"timestamp":1765700568504}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":13},"timestamp":1765700568874}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":14},"timestamp":1765700569269}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":15},"timestamp":1765700569501}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"submit start","data":{"useMagicLink":false,"email":"imcadq@gmail.com"},"timestamp":1765700570150}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"credentials result","data":{"ok":false,"status":401,"error":"CredentialsSignin"},"timestamp":1765700570478}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":16},"timestamp":1765700573537}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":17},"timestamp":1765700573848}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":18},"timestamp":1765700574036}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":19},"timestamp":1765700574318}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":20},"timestamp":1765700574625}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":21},"timestamp":1765700575149}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":22},"timestamp":1765700575457}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":23},"timestamp":1765700576081}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":24},"timestamp":1765700576315}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":25},"timestamp":1765700576629}
+{"sessionId":"debug-session","runId":"pre-fix","hypothesisId":"H3","location":"app/login/page.tsx:passwordChange","message":"password input change","data":{"length":26},"timestamp":1765700576823}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"submit start","data":{"useMagicLink":false,"email":"imcadq@gmail.com"},"timestamp":1765700577882}
+{"sessionId":"debug-session","runId":"post-fix","hypothesisId":"H1","location":"app/login/page.tsx:handleSubmit","message":"credentials result","data":{"ok":false,"status":401,"error":"CredentialsSignin"},"timestamp":1765700578225}

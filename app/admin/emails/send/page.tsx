@@ -121,7 +121,7 @@ export default function SendEmailPage() {
   return (
     <div className="space-y-8" dir="rtl">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">שלח אימייל</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">שלח אימייל</h1>
         <Link
           href="/admin/emails"
           className="text-blue-600 hover:text-blue-900"

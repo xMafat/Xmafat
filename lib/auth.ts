@@ -45,6 +45,23 @@ export const authOptions: NextAuthOptions = {
             return null;
           }
 
+          // For MEMBER role, check if member status is APPROVED
+          if (user.role === 'MEMBER') {
+            const member = await prisma.member.findUnique({
+              where: { userId: user.id },
+            });
+
+            if (!member) {
+              console.log('[Auth] Member record not found for user:', credentials.email);
+              return null;
+            }
+
+            if (member.status !== 'APPROVED') {
+              console.log('[Auth] Member status not approved:', { email: credentials.email, status: member.status });
+              return null;
+            }
+          }
+
           console.log('[Auth] Login successful:', { email: user.email, role: user.role });
           return {
             id: user.id,

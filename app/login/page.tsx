@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -15,44 +15,6 @@ export default function LoginPage() {
   const [useMagicLink, setUseMagicLink] = useState(false);
   const router = useRouter();
   const { data: session, status } = useSession();
-
-  const handlePasswordChange = (value: string) => {
-    setPassword(value);
-    // #region agent log
-    fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId: 'debug-session',
-        runId: 'pre-fix',
-        hypothesisId: 'H3',
-        location: 'app/login/page.tsx:passwordChange',
-        message: 'password input change',
-        data: { length: value.length },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  };
-
-  const handleMagicToggle = (checked: boolean) => {
-    setUseMagicLink(checked);
-    // #region agent log
-    fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId: 'debug-session',
-        runId: 'pre-fix',
-        hypothesisId: 'H2',
-        location: 'app/login/page.tsx:magicToggle',
-        message: 'magic link toggle',
-        data: { checked },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  };
 
   // Redirect if already logged in
   useEffect(() => {
@@ -71,44 +33,12 @@ export default function LoginPage() {
     setError('');
 
     try {
-      // #region agent log
-      fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId: 'debug-session',
-          runId: 'post-fix',
-          hypothesisId: 'H1',
-          location: 'app/login/page.tsx:handleSubmit',
-          message: 'submit start',
-          data: { useMagicLink, email },
-          timestamp: Date.now(),
-        }),
-      }).catch(() => {});
-      // #endregion
-
       if (useMagicLink) {
         // Magic link login
         const result = await signIn('email', {
           email,
           redirect: false,
         });
-
-        // #region agent log
-        fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sessionId: 'debug-session',
-            runId: 'post-fix',
-            hypothesisId: 'H1',
-            location: 'app/login/page.tsx:handleSubmit',
-            message: 'magic link result',
-            data: { ok: result?.ok ?? null, status: result?.status ?? null, error: result?.error ?? null },
-            timestamp: Date.now(),
-          }),
-        }).catch(() => {});
-        // #endregion
 
         if (result?.error) {
           setError('שגיאה בשליחת קישור התחברות');
@@ -124,22 +54,6 @@ export default function LoginPage() {
           redirect: false,
           callbackUrl: '/admin/dashboard', // Default to admin dashboard
         });
-
-        // #region agent log
-        fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sessionId: 'debug-session',
-            runId: 'post-fix',
-            hypothesisId: 'H1',
-            location: 'app/login/page.tsx:handleSubmit',
-            message: 'credentials result',
-            data: { ok: result?.ok ?? null, status: result?.status ?? null, error: result?.error ?? null },
-            timestamp: Date.now(),
-          }),
-        }).catch(() => {});
-        // #endregion
 
         if (result?.error) {
           console.error('Login error:', result.error);
@@ -159,79 +73,118 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white py-section px-4" dir="rtl">
-      <div className="max-w-md w-full bg-white/80 backdrop-blur-glass border border-white/10 shadow-glass rounded-lg p-8 space-y-6 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center bg-slate-black py-section px-4" dir="rtl">
+      <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 space-y-6 animate-fade-in">
         <div className="text-center space-y-2">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-slate-black">התחברות</h1>
-          <p className="text-body-mobile text-gray-700">היכנס לאזור האישי שלך</p>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">התחברות</h1>
+          <p className="text-body-mobile text-silver-gray">היכנס לאזור האישי שלך</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-medium text-slate-black">
+            <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
               כתובת אימייל
             </label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              dir="ltr"
-              className="bg-white border-gray-300 text-slate-black placeholder-gray-400 focus:border-electric-blue"
-            />
+            <div className="relative">
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                dir="ltr"
+                className="w-full h-14 px-4 pl-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                placeholder="your@email.com"
+              />
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+            </div>
           </div>
 
           {!useMagicLink && (
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-medium text-slate-black">
+              <label htmlFor="password" className="text-sm font-semibold text-white flex items-center gap-1">
                 סיסמה
               </label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-            onChange={(e) => handlePasswordChange(e.target.value)}
-                required
-                className="bg-white border-gray-300 text-slate-black placeholder-gray-400 focus:border-electric-blue"
-              />
+              <div className="relative">
+                <input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  dir="rtl"
+                  className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                  placeholder="הכנס סיסמה"
+                />
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                </span>
+              </div>
               <Link href="/forgot-password" className="text-sm text-electric-blue hover:underline mt-1 block">
                 שכחת סיסמה?
               </Link>
             </div>
           )}
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <input
               type="checkbox"
               id="magicLink"
               checked={useMagicLink}
-              onChange={(e) => handleMagicToggle(e.target.checked)}
-              className="h-4 w-4 text-electric-blue focus:ring-electric-blue/50 border-gray-300 rounded ml-2"
+              onChange={(e) => setUseMagicLink(e.target.checked)}
+              className="h-5 w-5 text-electric-blue focus:ring-electric-blue/50 border-white/30 rounded bg-white/5 checked:bg-electric-blue checked:border-electric-blue cursor-pointer"
             />
-            <label htmlFor="magicLink" className="text-sm text-gray-800">
+            <label htmlFor="magicLink" className="text-sm text-white cursor-pointer">
               התחברות באמצעות קישור במייל
             </label>
           </div>
 
           {error && (
-            <div className="bg-red-50 border-r-4 border-red-500 p-4 rounded text-red-800 text-sm">
+            <div className="bg-red-500/20 border-r-4 border-red-500 p-4 rounded-lg text-red-100 text-sm flex items-center gap-2">
+              <svg className="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
               {error}
             </div>
           )}
 
-          <Button type="submit" disabled={isLoading} className="w-full disabled:opacity-50">
-            {isLoading ? 'מתחבר...' : 'התחבר'}
+          <Button
+            type="submit"
+            disabled={isLoading}
+            className="w-full h-14 text-base font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            {isLoading ? (
+              <>
+                <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+                מתחבר...
+              </>
+            ) : (
+              <>
+                <span>התחבר</span>
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                </svg>
+              </>
+            )}
           </Button>
         </form>
 
-        <div className="text-center text-sm text-gray-700">
+        <div className="text-center text-sm text-silver-gray">
           עדיין לא רשום?{' '}
-          <Link href="/membership" className="text-electric-blue hover:underline">
+          <Link href="/membership" className="text-electric-blue hover:underline font-medium">
             הירשם כאן
           </Link>
         </div>
-      </div>
+      </Card>
     </div>
   );
 }

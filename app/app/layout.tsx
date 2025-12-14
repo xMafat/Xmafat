@@ -2,6 +2,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { MemberNavigation } from '@/components/ui/member-navigation';
+import { prisma } from '@/lib/prisma';
 
 export default async function MemberLayout({
   children,
@@ -10,39 +11,19 @@ export default async function MemberLayout({
 }) {
   const session = await getServerSession(authOptions);
 
-  // #region agent log
-  await fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      sessionId: 'debug-session',
-      runId: 'pre-fix',
-      hypothesisId: 'H2',
-      location: 'app/app/layout.tsx:MemberLayout',
-      message: 'session check',
-      data: { hasSession: !!session, role: session?.user?.role ?? null },
-      timestamp: Date.now(),
-    }),
-  }).catch(() => {});
-  // #endregion
-
   if (!session || (session.user.role !== 'MEMBER' && session.user.role !== 'ADMIN')) {
-    // #region agent log
-    await fetch('http://127.0.0.1:7243/ingest/9fb7009c-5b97-4aad-8251-49ee87925707', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sessionId: 'debug-session',
-        runId: 'pre-fix',
-        hypothesisId: 'H2',
-        location: 'app/app/layout.tsx:MemberLayout',
-        message: 'redirect triggered',
-        data: { hasSession: !!session, role: session?.user?.role ?? null },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
     redirect('/login');
+  }
+
+  // For MEMBER role, verify member status is APPROVED
+  if (session.user.role === 'MEMBER') {
+    const member = await prisma.member.findUnique({
+      where: { userId: session.user.id },
+    });
+
+    if (!member || member.status !== 'APPROVED') {
+      redirect('/login?error=not-approved');
+    }
   }
 
   return (

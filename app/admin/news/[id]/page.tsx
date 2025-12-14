@@ -19,7 +19,7 @@ export default async function EditPostPage({
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">עריכת פוסט: {post.title}</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">עריכת פוסט: {post.title}</h1>
         <Link
           href="/admin/news"
           className="text-blue-600 hover:text-blue-900"

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { MemberStatusActions } from './member-status-actions';
 import { Member, User } from '@prisma/client';
+import { DeleteMemberButton } from './delete-member-button';
 
 interface MemberListProps {
   members: (Member & { user: User | null })[];
@@ -78,6 +79,11 @@ export function MemberList({ members }: MemberListProps) {
                       צפה
                     </Link>
                     <MemberStatusActions memberId={member.id} currentStatus={member.status} />
+                    <DeleteMemberButton 
+                      memberId={member.id} 
+                      memberName={member.fullName}
+                      memberStatus={member.status}
+                    />
                   </div>
                 </td>
               </tr>

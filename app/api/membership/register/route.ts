@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import { membershipSchema } from '@/lib/validation';
 import { prisma } from '@/lib/prisma';
-import bcrypt from 'bcryptjs';
 
 export async function POST(req: NextRequest) {
   try {
@@ -36,7 +35,7 @@ export async function POST(req: NextRequest) {
       console.warn('CAPTCHA verification not implemented');
     }
 
-    // Check if email already exists
+    // Check if email already exists in User table (approved member)
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });
@@ -60,21 +59,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Create user account (with temporary password that needs to be reset)
-    const tempPassword = await bcrypt.hash(Math.random().toString(36), 10);
-    const user = await prisma.user.create({
-      data: {
-        email,
-        name: fullName,
-        password: tempPassword,
-        role: 'MEMBER',
-      },
-    });
-
-    // Create member application
+    // Create member application (User account will be created upon approval)
     const member = await prisma.member.create({
       data: {
-        userId: user.id,
         fullName,
         email,
         selfDeclarationConfirmed,
@@ -97,8 +84,16 @@ export async function POST(req: NextRequest) {
     );
   } catch (error) {
     console.error('Membership registration error:', error);
+    
+    // Provide more detailed error information in development
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    const isDev = process.env.NODE_ENV === 'development';
+    
     return NextResponse.json(
-      { error: 'שגיאה בשרת. אנא נסה שוב מאוחר יותר.' },
+      { 
+        error: 'שגיאה בשרת. אנא נסה שוב מאוחר יותר.',
+        ...(isDev && { details: errorMessage })
+      },
       { status: 500 }
     );
   }
