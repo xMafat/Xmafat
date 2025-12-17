@@ -22,14 +22,6 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <div className="flex items-center">
-            <Link
-              href="/"
-              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
-            >
-              Xmafat Foundation
-            </Link>
-          </div>
           <div className="flex items-center space-x-3 space-x-reverse">
             <Link
               href="/"
@@ -90,6 +82,14 @@ export function Navigation() {
                 התחברות
               </Link>
             )}
+          </div>
+          <div className="flex items-center">
+            <Link
+              href="/"
+              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
+            >
+              Xmafat Foundation
+            </Link>
           </div>
         </div>
       </div>

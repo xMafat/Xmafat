@@ -174,4 +174,3 @@ export async function PATCH(
     return NextResponse.json({ error: 'שגיאה בשרת' }, { status: 500 });
   }
 }
-

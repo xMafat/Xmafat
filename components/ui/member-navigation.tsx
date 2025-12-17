@@ -16,14 +16,6 @@ export function MemberNavigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <div className="flex">
-            <Link
-              href="/app/home"
-              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
-            >
-              Xmafat
-            </Link>
-          </div>
           <div className="flex items-center space-x-3 space-x-reverse">
             {[
               { href: '/app/home', label: 'בית' },
@@ -50,6 +42,14 @@ export function MemberNavigation() {
             >
               התנתק
             </button>
+          </div>
+          <div className="flex">
+            <Link
+              href="/app/home"
+              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
+            >
+              Xmafat
+            </Link>
           </div>
         </div>
       </div>
