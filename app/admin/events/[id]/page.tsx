@@ -6,10 +6,16 @@ import { EventForm } from '@/components/admin/event-form';
 export default async function EditEventPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }> | { id: string };
 }) {
+  // Next.js can pass `params` as a Promise in some runtimes (e.g. Turbopack/RSC)
+  const resolvedParams = await Promise.resolve(params);
+  if (!resolvedParams?.id) {
+    notFound();
+  }
+
   const event = await prisma.event.findUnique({
-    where: { id: params.id },
+    where: { id: resolvedParams.id },
     include: {
       registrations: {
         include: {

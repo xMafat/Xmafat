@@ -51,37 +51,69 @@ export function PostForm({ initialData }: PostFormProps) {
 
   const isPublished = watch('isPublished');
   const imageUrl = watch('imageUrl');
+  const publishedAt = watch('publishedAt');
 
   const onSubmit = async (data: PostFormData) => {
     setIsSubmitting(true);
     setError('');
 
     try {
+      // #region agent log
+      fetch('/api/debug/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'components/admin/post-form.tsx:onSubmit',message:'submit start (valid)',data:{hasId:!!initialData?.id,isPublished:!!data.isPublished,publishedAtLen:(data.publishedAt||'').length,titleLen:(data.title||'').length,contentLen:(data.content||'').length},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'H_valid_submit'})}).catch(()=>{});
+      // #endregion agent log
       const url = initialData?.id
         ? `/api/admin/posts/${initialData.id}`
         : '/api/admin/posts';
       const method = initialData?.id ? 'PATCH' : 'POST';
+
+      // Convert datetime-local to ISO string so API + schema agree.
+      const payload = {
+        ...data,
+        publishedAt: data.isPublished
+          ? data.publishedAt
+            ? new Date(data.publishedAt).toISOString()
+            : new Date().toISOString()
+          : '',
+      };
 
       const response = await fetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
+
+      // #region agent log
+      fetch('/api/debug/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'components/admin/post-form.tsx:onSubmit',message:'submit response',data:{ok:response.ok,status:response.status,hasId:!!initialData?.id},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'H_api_response'})}).catch(()=>{});
+      // #endregion agent log
 
       if (!response.ok) {
         const result = await response.json();
+        // #region agent log
+        fetch('/api/debug/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'components/admin/post-form.tsx:onSubmit',message:'submit failed with server error',data:{status:response.status,hasError:!!result?.error},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'H_api_error'})}).catch(()=>{});
+        // #endregion agent log
         throw new Error(result.error || 'שגיאה בשמירת פוסט');
       }
 
       router.push('/admin/news');
       router.refresh();
     } catch (err) {
+      // #region agent log
+      fetch('/api/debug/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'components/admin/post-form.tsx:onSubmit',message:'submit threw exception',data:{errType:err instanceof Error?'Error':typeof err,errMsg:err instanceof Error?err.message:'non-error'},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'H_exception'})}).catch(()=>{});
+      // #endregion agent log
       setError(err instanceof Error ? err.message : 'שגיאה בשמירת פוסט');
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const onInvalid = (formErrors: any) => {
+    // react-hook-form blocks submit and focuses first invalid field
+    const keys = formErrors ? Object.keys(formErrors) : [];
+    // #region agent log
+    fetch('/api/debug/log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'components/admin/post-form.tsx:onInvalid',message:'submit blocked by validation',data:{errorKeys:keys,isPublished:!!isPublished,publishedAtLen:(publishedAt||'').length},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'H_validation_block'})}).catch(()=>{});
+    // #endregion agent log
   };
 
   const handleImageUpload = (url: string) => {
@@ -94,7 +126,7 @@ export function PostForm({ initialData }: PostFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" dir="rtl">
+    <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="space-y-6" dir="rtl">
       {error && (
         <div className="bg-red-500/20 border-r-4 border-red-500 p-4 rounded backdrop-blur-glass">
           <p className="text-red-300">{error}</p>
@@ -109,7 +141,7 @@ export function PostForm({ initialData }: PostFormProps) {
           type="text"
           id="title"
           {...register('title')}
-          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
+          className="w-full px-4 py-2 bg-white border border-gray-300 rounded-lg text-black placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
           dir="rtl"
         />
         {errors.title && (

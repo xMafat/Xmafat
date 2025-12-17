@@ -42,7 +42,14 @@ export const postSchema = z.object({
   category: z.string().max(100, 'קטגוריה לא יכולה להיות יותר מ-100 תווים').optional(),
   tags: z.array(z.string()).optional(),
   isPublished: z.boolean().optional(),
-  publishedAt: z.string().datetime().optional().or(z.literal('')),
+  // Accept both ISO datetimes (API) and datetime-local (admin UI), or empty string.
+  publishedAt: z
+    .union([
+      z.string().datetime(),
+      z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'תאריך פרסום לא תקין'),
+      z.literal(''),
+    ])
+    .optional(),
 });
 
 export type PostFormData = z.infer<typeof postSchema>;
@@ -51,8 +58,19 @@ export type PostFormData = z.infer<typeof postSchema>;
 export const eventSchema = z.object({
   title: z.string().min(1, 'כותרת חובה').max(200, 'כותרת לא יכולה להיות יותר מ-200 תווים'),
   description: z.string().optional(),
-  startDate: z.string().datetime('תאריך התחלה לא תקין'),
-  endDate: z.string().datetime('תאריך סיום לא תקין').optional().or(z.literal('')),
+  // Accept both ISO datetimes (API) and datetime-local (admin UI)
+  startDate: z.union([
+    z.string().datetime(),
+    z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'תאריך התחלה לא תקין'),
+  ]),
+  // Accept ISO, datetime-local, or empty string
+  endDate: z
+    .union([
+      z.string().datetime(),
+      z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/, 'תאריך סיום לא תקין'),
+      z.literal(''),
+    ])
+    .optional(),
   location: z.string().max(200, 'מיקום לא יכול להיות יותר מ-200 תווים').optional(),
   maxRegistrations: z.number().int().positive('מספר רשומים מקסימלי חייב להיות מספר חיובי').optional(),
   isPublic: z.boolean().optional(),

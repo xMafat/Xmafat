@@ -62,15 +62,23 @@ export async function PATCH(
 
     const data = validationResult.data;
 
+    const endDateValue =
+      data.endDate && typeof data.endDate === 'string' && data.endDate.length > 0
+        ? new Date(data.endDate)
+        : null;
+
+    const maxRegistrationsValue =
+      typeof data.maxRegistrations === 'number' ? data.maxRegistrations : null;
+
     const event = await prisma.event.update({
-      where: { id: params.id },
+      where: { id },
       data: {
         title: data.title,
         description: data.description || null,
         startDate: new Date(data.startDate),
-        endDate: data.endDate ? new Date(data.endDate) : null,
+        endDate: endDateValue,
         location: data.location || null,
-        maxRegistrations: data.maxRegistrations || null,
+        maxRegistrations: maxRegistrationsValue,
         isPublic: data.isPublic !== undefined ? data.isPublic : true,
         imageUrl: data.imageUrl || null,
       },
