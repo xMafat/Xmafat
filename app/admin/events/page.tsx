@@ -58,13 +58,13 @@ export default async function AdminEventsPage() {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                     <div className="flex items-center gap-4">
-                      <Link
-                        href={`/admin/events/${event.id}`}
+                    <Link
+                      href={`/admin/events/${event.id}`}
                         className="text-blue-600 hover:text-blue-900"
-                      >
-                        עריכה
-                      </Link>
-                      <DeleteEventButton eventId={event.id} />
+                    >
+                      עריכה
+                    </Link>
+                    <DeleteEventButton eventId={event.id} />
                     </div>
                   </td>
                 </tr>

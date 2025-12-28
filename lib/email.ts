@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { prisma } from './prisma'; 
+import { prisma } from './prisma';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -67,7 +67,7 @@ export async function sendEmail(
     }
 
     console.log('[EMAIL] Email sent successfully:', { messageId: data?.id, to });
-    
+
     await prisma.emailLog.update({
       where: { id: emailLog.id },
       data: {
