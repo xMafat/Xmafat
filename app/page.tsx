@@ -7,17 +7,31 @@ import { Card } from '@/components/ui/card';
 export const dynamic = 'force-dynamic';
 
 export default async function Home() {
-  const recentEvents = await prisma.event.findMany({
-    where: { startDate: { gte: new Date() } },
-    orderBy: { startDate: 'asc' },
-    take: 3,
-  });
+  // Fetch data with error handling
+  let recentEvents: any[] = [];
+  let recentPosts: any[] = [];
 
-  const recentPosts = await prisma.post.findMany({
-    where: { isPublished: true },
-    orderBy: { publishedAt: 'desc' },
-    take: 3,
-  });
+  try {
+    recentEvents = await prisma.event.findMany({
+      where: { startDate: { gte: new Date() } },
+      orderBy: { startDate: 'asc' },
+      take: 3,
+    });
+  } catch (error) {
+    console.error('Error fetching events:', error);
+    // Continue with empty array
+  }
+
+  try {
+    recentPosts = await prisma.post.findMany({
+      where: { isPublished: true },
+      orderBy: { publishedAt: 'desc' },
+      take: 3,
+    });
+  } catch (error) {
+    console.error('Error fetching posts:', error);
+    // Continue with empty array
+  }
 
   return (
     <div className="min-h-screen bg-slate-black text-white" dir="rtl">
