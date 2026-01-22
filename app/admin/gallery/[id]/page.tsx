@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { GalleryForm } from '@/components/admin/gallery-form';
 import { GalleryImageManager } from '@/components/admin/gallery-image-manager';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EditGalleryPage({
   params,
 }: {

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { EventForm } from '@/components/admin/event-form';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EditEventPage({
   params,
 }: {

@@ -4,6 +4,8 @@ import { prisma } from '@/lib/prisma';
 import { ProfileForm } from '@/components/forms/profile-form';
 import { Card } from '@/components/ui/card';
 
+export const dynamic = 'force-dynamic';
+
 export default async function MemberProfilePage() {
   const session = await getServerSession(authOptions);
 
@@ -77,4 +79,3 @@ export default async function MemberProfilePage() {
     </div>
   );
 }
-

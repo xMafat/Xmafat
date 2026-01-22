@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 
+export const dynamic = 'force-dynamic';
+
 export default async function GalleryAlbumPage({ params }: { params: Promise<{ albumId: string }> }) {
   const { albumId } = await params;
   const gallery = await prisma.gallery.findUnique({
@@ -51,4 +53,3 @@ export default async function GalleryAlbumPage({ params }: { params: Promise<{ a
     </div>
   );
 }
-

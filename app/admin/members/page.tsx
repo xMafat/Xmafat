@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { MemberSearchClient } from '@/components/admin/member-search-client';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminMembersPage({
   searchParams,
 }: {
@@ -49,4 +51,3 @@ export default async function AdminMembersPage({
     </div>
   );
 }
-

@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { DeleteGalleryButton } from '@/components/admin/delete-gallery-button';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminGalleryPage() {
   const galleries = await prisma.gallery.findMany({
     include: {
@@ -56,4 +58,3 @@ export default async function AdminGalleryPage() {
     </div>
   );
 }
-

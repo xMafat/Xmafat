@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { PostForm } from '@/components/admin/post-form';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EditPostPage({
   params,
 }: {

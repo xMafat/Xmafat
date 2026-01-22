@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { MemberStatusActions } from '@/components/admin/member-status-actions';
 import { PasswordResetButton } from '@/components/admin/password-reset-button';
 
+export const dynamic = 'force-dynamic';
+
 export default async function MemberDetailPage({
   params,
 }: {

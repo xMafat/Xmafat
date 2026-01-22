@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { DeletePostButton } from '@/components/admin/delete-post-button';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminNewsPage() {
   const posts = await prisma.post.findMany({
     orderBy: {
@@ -78,4 +80,3 @@ export default async function AdminNewsPage() {
     </div>
   );
 }
-

@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/prisma';
 import { SupportProcessButton } from '@/components/admin/support-process-button';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminSupportPage({
   searchParams,
 }: {
@@ -144,4 +146,3 @@ export default async function AdminSupportPage({
     </div>
   );
 }
-

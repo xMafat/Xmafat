@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { DeleteEventButton } from '@/components/admin/delete-event-button';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminEventsPage() {
   const events = await prisma.event.findMany({
     orderBy: {
@@ -76,4 +78,3 @@ export default async function AdminEventsPage() {
     </div>
   );
 }
-

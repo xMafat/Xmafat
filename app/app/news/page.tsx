@@ -2,6 +2,8 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 
+export const dynamic = 'force-dynamic';
+
 export default async function MemberNewsPage() {
   const posts = await prisma.post.findMany({
     where: {
@@ -42,4 +44,3 @@ export default async function MemberNewsPage() {
     </div>
   );
 }
-
