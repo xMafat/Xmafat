@@ -7,11 +7,11 @@ const globalForPrisma = globalThis as unknown as {
 
 const connectionString = process.env.DATABASE_URL;
 
-if (!connectionString) {
-  throw new Error('DATABASE_URL environment variable is not set');
-}
+// Use placeholder during build if DATABASE_URL is not available
+// This allows the build to complete; runtime will use the actual connection
+const effectiveConnectionString = connectionString || 'postgresql://placeholder@localhost:5432/placeholder';
 
-const adapter = new PrismaPg({ connectionString });
+const adapter = new PrismaPg({ connectionString: effectiveConnectionString });
 
 export const prisma =
   globalForPrisma.prisma ??
