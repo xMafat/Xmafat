@@ -51,8 +51,9 @@ export default async function Home() {
             <Card>
               <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">קהילה וחיבור אנושי</h3>
               <p className="text-silver-gray text-body-mobile">
-                יצירת רשת קהילתית חיה ומשמעותית של בוגרים, המשמרת קשרים, מזמנת מפגשים ומקדמת שיתופי פעולה
-                מקצועיים ואישיים.
+              יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא"ת לדורותיהם.
+               יצירת קהילות פעילות של בוגרי מפא"ת וסיוע לביצוע מיזמים משותפים בתחום העסקי והחברתי (כגון: יזמות, הייטק, רפואה, משפט, חינוך, ממשל, פיננסים, כלכלת בית, נדל"ן וכו')
+              . שימור הקשר והזיקה למפא"ת, למורשתה ולערכיה, והנחלתם לדורות הבאים של הבוגרים.
               </p>
             </Card>
             <Card>
@@ -65,8 +66,9 @@ export default async function Home() {
             <Card>
               <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">תמיכה ותרומה לחברה</h3>
               <p className="text-silver-gray text-body-mobile">
-                עידוד פעילות חברתית, הרצאות ומפגשים, ליווי בוגרים במסלולי צמיחה חדשים, ויצירת ערך לקהילה ולחברה
-                הישראלית.
+              סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים - חיפוש משרות, חיפוש עובדים, שיתופי פעולה, מיזמים טכנולוגיים וכדומה.
+               מתן במה וחשיפה להישגים, לחדשנות וליזמות של בוגרי מפא"ת.
+                טיפוח ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות אצל הבוגרים ובמדינת ישראל.
               </p>
             </Card>
           </div>
@@ -126,6 +128,18 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      {/* Vision Section */}
+      <section className="py-section bg-white text-slate-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-4">
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold">חזון העמותה</h2>
+            <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
+              להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא"ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה והעצמת צמיחתו של המשק הישראלי.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Contact Section */}
       <section className="py-section bg-gradient-to-r from-deep-navy to-slate-black text-white">

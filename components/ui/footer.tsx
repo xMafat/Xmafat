@@ -28,6 +28,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/takanon" className="text-silver-gray hover:text-white transition-colors duration-200">
+                  תקנון
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="text-silver-gray hover:text-white transition-colors duration-200">
                   צור קשר
                 </Link>
