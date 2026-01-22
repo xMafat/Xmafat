@@ -1,9 +1,27 @@
 import { Resend } from 'resend';
 import { prisma } from './prisma';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Lazy initialization of Resend to avoid errors during build
+let resendInstance: Resend | null = null;
 
-// Validate email configuration
+function getResend(): Resend | null {
+  if (resendInstance) {
+    return resendInstance;
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  
+  // During build, RESEND_API_KEY might not be available
+  // Return null and handle it in sendEmail function
+  if (!apiKey) {
+    return null;
+  }
+
+  resendInstance = new Resend(apiKey);
+  return resendInstance;
+}
+
+// Validate email configuration (only warn, don't throw)
 if (!process.env.RESEND_API_KEY) {
   console.warn('WARNING: RESEND_API_KEY is not set. Email sending will fail.');
 }
@@ -20,6 +38,13 @@ export async function sendEmail(
     // Check if API key is configured
     if (!process.env.RESEND_API_KEY) {
       const errorMsg = 'RESEND_API_KEY is not configured';
+      console.error('[EMAIL]', errorMsg);
+      return { success: false, error: errorMsg };
+    }
+
+    const resend = getResend();
+    if (!resend) {
+      const errorMsg = 'Failed to initialize Resend client';
       console.error('[EMAIL]', errorMsg);
       return { success: false, error: errorMsg };
     }
@@ -171,4 +196,3 @@ export async function sendEventConfirmationEmail(
 
   return sendEmail(email, `הרשמה לאירוע: ${eventTitle}`, html);
 }
-
