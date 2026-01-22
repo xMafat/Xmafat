@@ -13,9 +13,10 @@ const imageSchema = z.object({
 
 export async function POST(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const { id } = await params;
     const session = await getServerSession(authOptions);
 
     if (!session || session.user.role !== 'ADMIN') {
@@ -36,7 +37,7 @@ export async function POST(
 
     // Get current max order
     const existingImages = await prisma.galleryImage.findMany({
-      where: { galleryId: params.id },
+      where: { galleryId: id },
       orderBy: { order: 'desc' },
       take: 1,
     });
@@ -45,7 +46,7 @@ export async function POST(
 
     const image = await prisma.galleryImage.create({
       data: {
-        galleryId: params.id,
+        galleryId: id,
         url: data.url,
         alt: data.alt || null,
         caption: data.caption || null,
@@ -62,7 +63,7 @@ export async function POST(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
