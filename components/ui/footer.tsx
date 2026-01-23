@@ -11,7 +11,7 @@ export function Footer() {
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-white">עמותת Xmafat</h3>
             <p className="text-sm text-silver-gray">
-              עמותת בוגרי מפא״ת - מנהלת המחקר, הפיתוח והאמל״ח של משרד הביטחון
+              עמותת בוגרי מפא״ת - המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון
             </p>
           </div>
           <div className="space-y-3">

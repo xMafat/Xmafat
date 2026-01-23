@@ -37,7 +37,7 @@ export default async function Home() {
     <div className="min-h-screen bg-slate-black text-white" dir="rtl">
       <Hero
         title="עמותת Xmafat"
-        subtitle="בית לבוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח. קהילה מקצועית, חדשנית ומחברת."
+        subtitle="בית לבוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. קהילה מקצועית, חדשנית ומחברת."
         primaryCta={{ label: 'הצטרף אלינו', href: '/membership' }}
         secondaryCta={{ label: 'תמוך בעמותה', href: '/support' }}
       />
@@ -48,7 +48,7 @@ export default async function Home() {
           <div className="text-center space-y-4">
             <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אודות העמותה</h2>
             <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
-              Xmafat היא עמותת בוגרי מפא״ת – מנהלת המחקר, הפיתוח והאמל״ח של משרד הביטחון, שנוסדה כדי לאחד,
+              Xmafat היא עמותת בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון, שנוסדה כדי לאחד,
               לחזק ולטפח את קהילת הדורות השונים של אנשי מערך הפיתוח הביטחוני בישראל.
             </p>
           </div>
