@@ -1,8 +1,10 @@
 import { PrismaClient } from '.prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from 'pg';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
+  pgPool: Pool | undefined;
 };
 
 const connectionString = process.env.DATABASE_URL;
@@ -25,7 +27,19 @@ if (process.env.NODE_ENV === 'production') {
 // This allows the build to complete; runtime will use the actual connection
 const effectiveConnectionString = connectionString || 'postgresql://placeholder@localhost:5432/placeholder';
 
-const adapter = new PrismaPg({ connectionString: effectiveConnectionString });
+// Create a connection pool for Prisma adapter
+const pool = globalForPrisma.pgPool ?? new Pool({
+  connectionString: effectiveConnectionString,
+  max: 10, // Maximum number of connections in the pool
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+});
+
+if (process.env.NODE_ENV !== 'production') {
+  globalForPrisma.pgPool = pool;
+}
+
+const adapter = new PrismaPg(pool);
 
 // Enhanced logging configuration
 // In production, log errors and warnings for debugging
