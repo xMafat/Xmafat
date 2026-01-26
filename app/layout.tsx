@@ -7,6 +7,10 @@ import { Providers } from '@/components/providers';
 export const metadata: Metadata = {
   title: 'Xmafat Foundation',
   description: 'Official digital platform for MAFAT veterans and active alumni',
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({
