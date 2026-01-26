@@ -18,20 +18,13 @@ const effectiveConnectionString = connectionString || 'postgresql://placeholder@
 
 const adapter = new PrismaPg({ connectionString: effectiveConnectionString });
 
-// Enhanced logging for production
-const prismaLogConfig = process.env.NODE_ENV === 'development' 
-  ? ['query', 'error', 'warn']
-  : [
-      'error',
-      {
-        emit: 'event',
-        level: 'error',
-      },
-      {
-        emit: 'event',
-        level: 'warn',
-      },
-    ];
+// Enhanced logging configuration
+// In production, log errors and warnings for debugging
+// In development, also log queries for detailed debugging
+const prismaLogConfig: Array<'query' | 'info' | 'warn' | 'error'> = 
+  process.env.NODE_ENV === 'development' 
+    ? ['query', 'error', 'warn']
+    : ['error', 'warn'];
 
 export const prisma =
   globalForPrisma.prisma ??
@@ -39,24 +32,5 @@ export const prisma =
     adapter,
     log: prismaLogConfig,
   });
-
-// Add event listeners for production error logging
-if (process.env.NODE_ENV === 'production') {
-  prisma.$on('error' as never, (e: any) => {
-    console.error('[PRISMA] Database error:', {
-      message: e.message,
-      target: e.target,
-      timestamp: new Date().toISOString(),
-    });
-  });
-
-  prisma.$on('warn' as never, (e: any) => {
-    console.warn('[PRISMA] Database warning:', {
-      message: e.message,
-      target: e.target,
-      timestamp: new Date().toISOString(),
-    });
-  });
-}
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
