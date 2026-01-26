@@ -7,9 +7,18 @@ const globalForPrisma = globalThis as unknown as {
 
 const connectionString = process.env.DATABASE_URL;
 
-// At runtime, DATABASE_URL must be set
-if (!connectionString && process.env.NODE_ENV !== 'production') {
-  console.warn('⚠️ DATABASE_URL is not set. Using placeholder for development.');
+// Validate DATABASE_URL in production
+if (process.env.NODE_ENV === 'production') {
+  if (!connectionString) {
+    console.error('❌ [PRISMA] DATABASE_URL is not set in production! Database operations will fail.');
+  } else if (connectionString.includes('localhost') || connectionString.includes('127.0.0.1')) {
+    console.error('❌ [PRISMA] DATABASE_URL points to localhost in production! This will not work on Vercel.');
+    console.error('❌ [PRISMA] DATABASE_URL should point to a remote database (e.g., Vercel Postgres, Supabase, etc.)');
+  } else {
+    console.log('✅ [PRISMA] DATABASE_URL is set and appears valid');
+  }
+} else if (!connectionString) {
+  console.warn('⚠️ [PRISMA] DATABASE_URL is not set. Using placeholder for development.');
 }
 
 // Use placeholder during build if DATABASE_URL is not available

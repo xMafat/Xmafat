@@ -5,8 +5,22 @@ import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { prisma } from './prisma';
 import bcrypt from 'bcryptjs';
 
+// Only use PrismaAdapter if DATABASE_URL is valid (not localhost/placeholder)
+// Since we're using JWT strategy, the adapter is mainly for EmailProvider magic links
+const isDatabaseAvailable = () => {
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) return false;
+  // Check if it's not the placeholder or localhost
+  if (dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1') || dbUrl.includes('placeholder')) {
+    return false;
+  }
+  return true;
+};
+
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma),
+  // Only use adapter if database is available
+  // Without adapter, EmailProvider won't work, but CredentialsProvider with JWT will
+  ...(isDatabaseAvailable() ? { adapter: PrismaAdapter(prisma) } : {}),
   providers: [
     CredentialsProvider({
       name: 'Credentials',
@@ -18,6 +32,12 @@ export const authOptions: NextAuthOptions = {
         try {
           if (!credentials?.email || !credentials?.password) {
             console.log('[Auth] Missing credentials');
+            return null;
+          }
+
+          // Check database availability before querying
+          if (!isDatabaseAvailable()) {
+            console.error('[Auth] Database not available - DATABASE_URL is missing or invalid');
             return null;
           }
 
