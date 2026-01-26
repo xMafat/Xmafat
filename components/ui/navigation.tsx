@@ -69,19 +69,21 @@ export function Navigation() {
                 className="px-4 py-2 rounded-button text-sm font-semibold bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-transform duration-300"
               >
                 אזור אישי
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className={`px-4 py-2 rounded-button text-sm font-semibold transition-all duration-300 ${
-                  isActive('/login')
-                    ? 'bg-electric-blue/90 text-white shadow-glow'
-                    : 'bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105'
-                }`}
-              >
-                התחברות
-              </Link>
-            )}
+//              </Link>
+// Take back when button is added
+//            ) : (
+//             <Link
+//                href="/login"
+//                className={`px-4 py-2 rounded-button text-sm font-semibold transition-all duration-300 ${
+//                  isActive('/login')
+//                    ? 'bg-electric-blue/90 text-white shadow-glow'
+//                    : 'bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105'
+//                }`}
+//              >
+//</div>                התחברות
+//              </Link>
+//            )}
+            ) : null}
           </div>
           <div className="flex items-center">
             <Link
