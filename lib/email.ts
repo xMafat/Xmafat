@@ -196,3 +196,66 @@ export async function sendEventConfirmationEmail(
 
   return sendEmail(email, `הרשמה לאירוע: ${eventTitle}`, html);
 }
+
+export async function sendContactFormNotification(
+  name: string,
+  email: string,
+  subject: string | null,
+  message: string
+) {
+  const adminEmail = process.env.CONTACT_EMAIL || 'info@xmafat.org';
+  const subjectLine = subject 
+    ? `הודעה חדשה מצור קשר: ${subject}`
+    : 'הודעה חדשה מצור קשר';
+  
+  const html = `
+    <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
+      <div style="background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h1 style="color: #0d59f2; margin-bottom: 20px; font-size: 24px;">הודעה חדשה מצור קשר</h1>
+        
+        <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-right: 4px solid #0d59f2; border-radius: 4px;">
+          <p style="margin: 0; color: #666; font-size: 14px; margin-bottom: 5px;"><strong>שם:</strong></p>
+          <p style="margin: 0; color: #333; font-size: 16px;">${name}</p>
+        </div>
+        
+        <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-right: 4px solid #0d59f2; border-radius: 4px;">
+          <p style="margin: 0; color: #666; font-size: 14px; margin-bottom: 5px;"><strong>אימייל:</strong></p>
+          <p style="margin: 0; color: #333; font-size: 16px;"><a href="mailto:${email}" style="color: #0d59f2; text-decoration: none;">${email}</a></p>
+        </div>
+        
+        ${subject ? `
+        <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-right: 4px solid #0d59f2; border-radius: 4px;">
+          <p style="margin: 0; color: #666; font-size: 14px; margin-bottom: 5px;"><strong>נושא:</strong></p>
+          <p style="margin: 0; color: #333; font-size: 16px;">${subject}</p>
+        </div>
+        ` : ''}
+        
+        <div style="margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-right: 4px solid #0d59f2; border-radius: 4px;">
+          <p style="margin: 0; color: #666; font-size: 14px; margin-bottom: 10px;"><strong>הודעה:</strong></p>
+          <p style="margin: 0; color: #333; font-size: 16px; white-space: pre-wrap; line-height: 1.6;">${message}</p>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+          <p style="margin: 0; color: #999; font-size: 12px;">
+            הודעה זו נשלחה דרך טופס צור קשר באתר Xmafat Foundation
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const text = `
+הודעה חדשה מצור קשר
+
+שם: ${name}
+אימייל: ${email}
+${subject ? `נושא: ${subject}\n` : ''}
+הודעה:
+${message}
+
+---
+הודעה זו נשלחה דרך טופס צור קשר באתר Xmafat Foundation
+  `.trim();
+
+  return sendEmail(adminEmail, subjectLine, html, text);
+}

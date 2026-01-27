@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import { contactSchema } from '@/lib/validation';
 import { prisma } from '@/lib/prisma';
+import { sendContactFormNotification } from '@/lib/email';
 
 export async function POST(req: NextRequest) {
   const startTime = Date.now();
@@ -118,10 +119,23 @@ export async function POST(req: NextRequest) {
       throw error; // Re-throw to be caught by outer catch
     }
 
+    // Send email notification to admin (non-blocking - don't fail if email fails)
+    console.log(`[CONTACT] [${requestId}] Attempting to send email notification to admin...`);
+    try {
+      const emailResult = await sendContactFormNotification(name, email, subject || null, message);
+      if (emailResult.success) {
+        console.log(`[CONTACT] [${requestId}] Email notification sent successfully - Log ID: ${emailResult.logId}`);
+      } else {
+        console.warn(`[CONTACT] [${requestId}] Email notification failed (non-critical): ${emailResult.error}`);
+      }
+    } catch (emailError) {
+      // Log but don't fail the request - form submission was successful
+      const emailErrorMsg = emailError instanceof Error ? emailError.message : String(emailError);
+      console.error(`[CONTACT] [${requestId}] Exception while sending email notification (non-critical):`, emailErrorMsg);
+    }
+
     const duration = Date.now() - startTime;
     console.log(`[CONTACT] [${requestId}] Request completed successfully in ${duration}ms`);
-
-    // TODO: Send email notification to admin
 
     return NextResponse.json(
       { message: 'ההודעה נשלחה בהצלחה' },
