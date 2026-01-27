@@ -17,11 +17,39 @@ const isDatabaseAvailable = () => {
   return true;
 };
 
-export const authOptions: NextAuthOptions = {
-  // Only use adapter if database is available
-  // Without adapter, EmailProvider won't work, but CredentialsProvider with JWT will
-  ...(isDatabaseAvailable() ? { adapter: PrismaAdapter(prisma) } : {}),
-  providers: [
+// Validate NextAuth configuration
+const validateNextAuthConfig = () => {
+  const issues: string[] = [];
+  
+  if (!process.env.NEXTAUTH_SECRET) {
+    issues.push('NEXTAUTH_SECRET is not set');
+  }
+  
+  if (!process.env.NEXTAUTH_URL) {
+    issues.push('NEXTAUTH_URL is not set');
+  }
+  
+  if (issues.length > 0) {
+    console.error('[NextAuth] Configuration issues:', issues.join(', '));
+    if (process.env.NODE_ENV === 'production') {
+      console.error('[NextAuth] These are required for NextAuth to work in production!');
+    }
+  } else {
+    console.log('[NextAuth] Configuration validated:', {
+      hasSecret: !!process.env.NEXTAUTH_SECRET,
+      url: process.env.NEXTAUTH_URL,
+      hasDatabase: isDatabaseAvailable(),
+    });
+  }
+};
+
+// Validate on module load
+validateNextAuthConfig();
+
+// Build providers array conditionally
+// EmailProvider requires an adapter, so only include it when database is available
+const buildProviders = () => {
+  const providers: any[] = [
     CredentialsProvider({
       name: 'Credentials',
       credentials: {
@@ -95,18 +123,35 @@ export const authOptions: NextAuthOptions = {
         }
       },
     }),
-    EmailProvider({
-      server: {
-        host: process.env.EMAIL_SERVER_HOST,
-        port: process.env.EMAIL_SERVER_PORT,
-        auth: {
-          user: process.env.EMAIL_SERVER_USER,
-          pass: process.env.EMAIL_SERVER_PASSWORD,
+  ];
+
+  // Only add EmailProvider if database/adapter is available
+  if (isDatabaseAvailable()) {
+    providers.push(
+      EmailProvider({
+        server: {
+          host: process.env.EMAIL_SERVER_HOST,
+          port: process.env.EMAIL_SERVER_PORT,
+          auth: {
+            user: process.env.EMAIL_SERVER_USER,
+            pass: process.env.EMAIL_SERVER_PASSWORD,
+          },
         },
-      },
-      from: process.env.EMAIL_FROM,
-    }),
-  ],
+        from: process.env.EMAIL_FROM,
+      })
+    );
+  } else {
+    console.log('[Auth] EmailProvider disabled - database adapter not available');
+  }
+
+  return providers;
+};
+
+export const authOptions: NextAuthOptions = {
+  // Only use adapter if database is available
+  // Without adapter, EmailProvider won't work, but CredentialsProvider with JWT will
+  ...(isDatabaseAvailable() ? { adapter: PrismaAdapter(prisma) } : {}),
+  providers: buildProviders(),
   session: {
     strategy: 'jwt',
   },
@@ -130,5 +175,8 @@ export const authOptions: NextAuthOptions = {
     signIn: '/login',
   },
   secret: process.env.NEXTAUTH_SECRET,
+  debug: process.env.NODE_ENV === 'development',
+  // Ensure proper URL handling
+  useSecureCookies: process.env.NEXTAUTH_URL?.startsWith('https://') ?? false,
 };
 
