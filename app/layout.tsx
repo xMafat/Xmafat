@@ -7,6 +7,7 @@ import { Providers } from '@/components/providers';
 export const metadata: Metadata = {
   title: 'Xmafat Foundation',
   description: 'Official digital platform for MAFAT veterans and active alumni',
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
@@ -19,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="he" dir="rtl">
-      <body className="min-h-screen flex flex-col">
+    <html lang="he" dir="rtl" className="overflow-x-hidden">
+      <body className="min-h-screen flex flex-col overflow-x-hidden">
         <Providers>
           <Navigation />
           <main className="flex-grow">{children}</main>

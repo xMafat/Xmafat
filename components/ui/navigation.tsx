@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { useState } from 'react';
 
 export function Navigation() {
   const pathname = usePathname();
   const { data: session } = useSession();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const isActive = (path: string) => {
     if (path === '/') {
@@ -15,6 +17,13 @@ export function Navigation() {
     return pathname.startsWith(path);
   };
 
+  const navLinks = [
+    { href: '/', label: 'בית' },
+    { href: '/membership', label: 'הצטרפות' },
+    { href: '/support', label: 'תמיכה' },
+    { href: '/contact', label: 'צור קשר' },
+  ];
+
   return (
     <nav
       className="sticky top-0 z-50 bg-deep-navy/80 backdrop-blur-glass border-b border-silver-gray/10 shadow-glass"
@@ -22,69 +31,7 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
-          <div className="flex items-center space-x-3 space-x-reverse">
-            <Link
-              href="/"
-              className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
-                isActive('/')
-                  ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                  : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
-              }`}
-            >
-              בית
-            </Link>
-            <Link
-              href="/membership"
-              className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
-                isActive('/membership')
-                  ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                  : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
-              }`}
-            >
-              הצטרפות
-            </Link>
-            <Link
-              href="/support"
-              className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
-                isActive('/support')
-                  ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                  : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
-              }`}
-            >
-              תמיכה
-            </Link>
-            <Link
-              href="/contact"
-              className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
-                isActive('/contact')
-                  ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                  : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
-              }`}
-            >
-              צור קשר
-            </Link>
-            {session ? (
-              <Link
-                href={session.user.role === 'ADMIN' ? '/admin/dashboard' : '/app/home'}
-                className="px-4 py-2 rounded-button text-sm font-semibold bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-transform duration-300"
-              >
-                אזור אישי
-//              </Link>
-// Take back when button is added
-//            ) : (
-//             <Link
-//                href="/login"
-//                className={`px-4 py-2 rounded-button text-sm font-semibold transition-all duration-300 ${
-//                  isActive('/login')
-//                    ? 'bg-electric-blue/90 text-white shadow-glow'
-//                    : 'bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105'
-//                }`}
-//              >
-//</div>                התחברות
-//              </Link>
-//            )}
-            ) : null}
-          </div>
+          {/* Logo - Left side (right in RTL) */}
           <div className="flex items-center">
             <Link
               href="/"
@@ -93,7 +40,87 @@ export function Navigation() {
               Xmafat Foundation
             </Link>
           </div>
+
+          {/* Desktop Navigation - Right side (left in RTL) */}
+          <div className="hidden md:flex items-center space-x-3 space-x-reverse">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
+                  isActive(link.href)
+                    ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
+                    : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {session ? (
+              <Link
+                href={session.user.role === 'ADMIN' ? '/admin/dashboard' : '/app/home'}
+                className="px-4 py-2 rounded-button text-sm font-semibold bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-transform duration-300"
+              >
+                אזור אישי
+              </Link>
+            ) : null}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="md:hidden p-3 rounded-button text-white hover:bg-electric-blue/10 transition-colors duration-300 touch-manipulation"
+            aria-label="תפריט"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              {isMobileMenuOpen ? (
+                <path d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
         </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden border-t border-silver-gray/10 py-4 animate-fade-in">
+            <div className="flex flex-col space-y-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`px-4 py-3 rounded-button text-base font-medium transition-all duration-300 border ${
+                    isActive(link.href)
+                      ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
+                      : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              {session ? (
+                <Link
+                  href={session.user.role === 'ADMIN' ? '/admin/dashboard' : '/app/home'}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="px-4 py-3 rounded-button text-base font-semibold bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow transition-all duration-300"
+                >
+                  אזור אישי
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        )}
       </div>
     </nav>
   );
