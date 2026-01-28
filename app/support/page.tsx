@@ -50,7 +50,7 @@ export default function SupportPage() {
     <div className="min-h-screen bg-slate-black text-white py-section" dir="rtl">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center space-y-4 animate-fade-in">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תמיכה בעמותה</h1>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תמיכה ושיתופי פעולה</h1>
           <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">
             העמותה מתקיימת בזכות תמיכתכם. כל תרומה מסייעת לנו להמשיך ולפעול למען קהילת בוגרי מפא״ת.
           </p>
@@ -71,10 +71,6 @@ export default function SupportPage() {
             <ul className="space-y-3 text-silver-gray text-body-mobile">
               <li className="flex items-start gap-2">
                 <span className="text-electric-blue mt-1">•</span>
-                <span>תרומה חד-פעמית או חודשית</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-electric-blue mt-1">•</span>
                 <span>חסויות לאירועים ויוזמות קהילתיות</span>
               </li>
               <li className="flex items-start gap-2">
@@ -84,6 +80,10 @@ export default function SupportPage() {
               <li className="flex items-start gap-2">
                 <span className="text-electric-blue mt-1">•</span>
                 <span>התנדבות ותרומת זמן מומחים</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-electric-blue mt-1">•</span>
+                <span>תרומה חד-פעמית או חודשית (<span className="text-red-500">יתאפשר בקרוב</span>)</span>
               </li>
             </ul>
             <p className="mt-6 pt-4 border-t border-white/10 text-silver-gray text-sm">

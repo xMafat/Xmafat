@@ -100,9 +100,9 @@ export default function MembershipPage() {
     <div className="min-h-screen bg-slate-black text-white py-section" dir="rtl">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center space-y-3 animate-fade-in">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">הצטרפות לעמותה</h1>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">הצטרפו אלינו </h1>
           <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
-            הצטרף לקהילה המקצועית של בוגרי מפא״ת. מלא את הפרטים ונחזור אליך עם אישור חברות.
+          הצטרפו לקהילת בוגרי מפא״ת! מלאו את הפרטים ונחזור אליכם בהקדם עם אישור ההצטרפות והזמנה לקהילה.
           </p>
         </div>
 
@@ -117,8 +117,7 @@ export default function MembershipPage() {
               <div>
                 <p className="text-white font-semibold mb-2">זכאות להצטרפות:</p>
                 <p className="text-silver-gray text-body-mobile">
-                  זכאים להצטרף לעמותה כל מי ששירת/ה ושוחרר/ה או פרש/ה ממסגרת מפא״ת לרבות אזרחים ששירתו במפא״ת למעלה
-                  מ־3 שנים.
+                שירות במפא"ת במשך שנה אחת לפחות, שירות חובה או שירות קבע או שירות לאומי או עובד/ת משרד הביטחון אשר סיימו את השירות/עבודה במפא"ת.
                 </p>
               </div>
             </div>
@@ -216,8 +215,8 @@ export default function MembershipPage() {
                   className="mt-1 h-5 w-5 text-electric-blue focus:ring-electric-blue/50 border-white/30 rounded bg-white/5 checked:bg-electric-blue checked:border-electric-blue"
                 />
                 <span className="text-sm text-white">
-                  אני מאשר/ת כי שירתתי/שירתתי במפא״ת ושוחררתי/פרשתי ממסגרת מפא״ת, או ששירתתי במפא״ת למעלה מ-3 שנים
-                  כאזרח <span className="text-red-400">*</span>
+                  אני מאשר/ת כי אני מאשר/ת שאני עומד/ת בתנאי הזכאות להצטרפות 
+                  <span className="text-red-400">*</span>
                 </span>
               </label>
               {errors.selfDeclarationConfirmed && (

@@ -37,7 +37,7 @@ export function Navigation() {
               href="/"
               className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
             >
-              Xmafat Foundation
+              XMAFAT - DDR&D (MAFAT) Alumni Organization
             </Link>
           </div>
 

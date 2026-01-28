@@ -36,10 +36,10 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-slate-black text-white" dir="rtl">
       <Hero
-        title="עמותת Xmafat"
-        subtitle="בית לבוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. קהילה מקצועית, חדשנית ומחברת."
-        primaryCta={{ label: 'הצטרף אלינו', href: '/membership' }}
-        secondaryCta={{ label: 'תמוך בעמותה', href: '/support' }}
+        title="עמותת XMAFAT"
+        subtitle="בית לבוגרי ובוגרות מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. קהילה מקצועית, חדשנית ומחברת."
+        primaryCta={{ label: 'הצטרפו אלינו', href: '/membership' }}
+        secondaryCta={{ label: 'תמכו בעמותה', href: '/support' }}
       />
 
       {/* About Section */}
@@ -48,8 +48,7 @@ export default async function Home() {
           <div className="text-center space-y-4">
             <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אודות העמותה</h2>
             <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
-              Xmafat היא עמותת בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון, שנוסדה כדי לאחד,
-              לחזק ולטפח את קהילת הדורות השונים של אנשי מערך הפיתוח הביטחוני בישראל.
+            XMAFAT היא עמותה רשומה בישראל אשר נוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון, 
             </p>
           </div>
         </div>
@@ -163,7 +162,7 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 animate-slide-up">
           <h2 className="text-h2-mobile md:text-h2 font-display font-bold">רוצה ליצור קשר?</h2>
           <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
-            אנחנו כאן לעזור ולענות על כל שאלה. נשמח לשמוע ממך.
+          אנחנו כאן בשבילכם ונשמח לשמוע מכם.
           </p>
           <Link
             href="/contact"

@@ -55,9 +55,6 @@ export default function ContactPage() {
           <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">
             אנחנו כאן לכל שאלה
           </h1>
-          <p className="text-silver-gray text-body-mobile md:text-body">
-            צוות התמיכה שלנו זמין עבורך ונשמח לעזור בכל פנייה.
-          </p>
         </div>
 
         {/* Info Cards Grid */}
