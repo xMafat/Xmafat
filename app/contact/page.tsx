@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema, type ContactFormData } from '@/lib/validation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import Link from 'next/link';
+import { SocialLinks } from '@/components/ui/social-links';
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -249,6 +249,10 @@ export default function ContactPage() {
             </Button>
           </form>
         </Card>
+
+        <div className="flex flex-col items-center gap-3 pt-4 animate-fade-in">
+          <SocialLinks />
+        </div>
       </div>
     </div>
   );

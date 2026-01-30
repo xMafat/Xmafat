@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SocialLinks } from '@/components/ui/social-links';
 
 export function Footer() {
   return (
@@ -46,8 +47,9 @@ export function Footer() {
             </p>
           </div>
         </div>
-        <div className="pt-6 border-t border-white/10 text-center text-sm text-silver-gray">
-          <p>© {new Date().getFullYear()} Xmafat Foundation. כל הזכויות שמורות.</p>
+        <div className="pt-6 border-t border-white/10 space-y-4 text-center">
+          <SocialLinks className="justify-center" />
+          <p className="text-sm text-silver-gray">© {new Date().getFullYear()} Xmafat Foundation. כל הזכויות שמורות.</p>
         </div>
       </div>
     </footer>
