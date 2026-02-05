@@ -4,6 +4,7 @@ Official digital platform for MAFAT veterans and active alumni.
 
 ## Tech Stack
 
+- **Production hosting**: Vercel
 - Next.js 16+ with App Router
 - React 19
 - TypeScript
