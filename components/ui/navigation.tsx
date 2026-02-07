@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useState } from 'react';
@@ -64,6 +65,15 @@ export function Navigation() {
                 אזור אישי
               </Link>
             ) : null}
+            <Link href="/" className="flex items-center shrink-0" aria-label="XMAFAT - דף הבית">
+              <Image
+                src="/Logo-color-dark.png"
+                alt="XMAFAT"
+                width={40}
+                height={40}
+                className="h-10 w-auto"
+              />
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
