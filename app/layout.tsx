@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: 'Official digital platform for MAFAT veterans and active alumni',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: '/Logo-color-dark.png',
+    apple: '/Logo-color-dark.png',
   },
 };
 
