@@ -190,12 +190,14 @@ export default async function Home() {
           <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
           אנחנו כאן בשבילכם ונשמח לשמוע מכם.
           </p>
-          <Link
-            href="/contact"
-            className="inline-block px-8 py-3 rounded-button bg-electric-blue text-white font-semibold hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"
-          >
-            צור קשר
-          </Link>
+          <span className="inline-block rounded-button p-[3px] shadow-[0_0_8px_rgba(239,68,68,0.9),0_0_24px_rgba(239,68,68,0.55),0_0_40px_rgba(239,68,68,0.25)] ring-2 ring-red-500">
+            <Link
+              href="/contact"
+              className="inline-block px-8 py-3 rounded-button bg-electric-blue text-white font-semibold hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"
+            >
+              צור קשר
+            </Link>
+          </span>
         </div>
       </section>
     </div>
