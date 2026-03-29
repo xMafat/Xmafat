@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import { SocialLinks } from '@/components/ui/social-links';
 import { FooterCommitteeModal } from '@/components/ui/footer-committee-modal';
+import { TermsModalTrigger } from '@/components/ui/terms-modal';
+import { PrivacyModalTrigger } from '@/components/ui/privacy-modal';
+import { TakanonModalTrigger } from '@/components/ui/takanon-modal';
 
 export function Footer() {
   return (
@@ -18,19 +21,13 @@ export function Footer() {
             <h3 className="text-lg font-display font-bold text-white">קישורים</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/privacy" className="text-silver-gray hover:text-white transition-colors duration-200">
-                  מדיניות פרטיות
-                </Link>
+                <PrivacyModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
               </li>
               <li>
-                <Link href="/terms" className="text-silver-gray hover:text-white transition-colors duration-200">
-                  תנאי שימוש
-                </Link>
+                <TermsModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
               </li>
               <li>
-                <Link href="/takanon" className="text-silver-gray hover:text-white transition-colors duration-200">
-                תקנון עמותה
-                </Link>
+                <TakanonModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
               </li>
               <li>
                 <Link href="/contact" className="text-silver-gray hover:text-white transition-colors duration-200">
