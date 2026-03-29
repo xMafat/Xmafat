@@ -157,6 +157,26 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Association programs */}
+      <section className="py-section-mobile md:py-section bg-slate-black">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="text-center space-y-4">
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תוכניות העמותה</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 animate-fade-in justify-items-stretch">
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">Xcelerate</h3>
+            </Card>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">XAi</h3>
+            </Card>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">Xperiance</h3>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Contact Section */}
       <section className="py-section-mobile md:py-section bg-gradient-to-r from-deep-navy to-slate-black text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 animate-slide-up">

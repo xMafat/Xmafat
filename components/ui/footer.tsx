@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SocialLinks } from '@/components/ui/social-links';
+import { FooterCommitteeModal } from '@/components/ui/footer-committee-modal';
 
 export function Footer() {
   return (
@@ -11,9 +12,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-white">עמותת Xmafat</h3>
-            <p className="text-sm text-silver-gray">
-              עמותת בוגרי מפא״ת - המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון
-            </p>
+            <FooterCommitteeModal />
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-white">קישורים</h3>
@@ -30,7 +29,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/takanon" className="text-silver-gray hover:text-white transition-colors duration-200">
-                  תקנון
+                תקנון עמותה
                 </Link>
               </li>
               <li>
