@@ -19,7 +19,6 @@ function CommitteeList() {
         <li>עדו דרופיבסקי - חבר ועד מנהל</li>
         <li>טל דוד - חבר ועדת ביקורת</li>
         <li>חיים כהן - חבר ועדת ביקורת, מנהל שיווק</li>
-        <li>אילנה אברקין - מנכ&quot;לית</li>
       </ul>
       <h3 className="text-base font-display font-bold text-white text-right">מובילי תוכניות</h3>
       <ul className="space-y-2 text-body-mobile text-silver-gray leading-relaxed list-none">
@@ -113,7 +112,9 @@ export function FooterCommitteeModal() {
                 className="relative z-10 my-auto w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-xl border border-white/10 bg-deep-navy shadow-glass p-6 text-right"
                 dir="rtl"
               >
-                <div className="flex items-start justify-between gap-4 mb-4">
+                <div className="mb-4">
+                  <p className="text-body-mobile text-silver-gray mb-3">אילנה אברקין - מנכ&quot;לית</p>
+                  <div className="flex items-start justify-between gap-4">
                   <h2 id={titleId} className="text-lg font-display font-bold text-white pt-1">
                     ועד מנהל
                   </h2>
@@ -140,6 +141,7 @@ export function FooterCommitteeModal() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                       </svg>
                     </button>
+                  </div>
                   </div>
                 </div>
                 {COMMITTEE_BODY}
