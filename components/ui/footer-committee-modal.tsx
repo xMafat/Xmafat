@@ -11,36 +11,36 @@ function CommitteeList() {
   return (
     <div className="space-y-4">
       <ul className="space-y-2 text-body-mobile text-silver-gray leading-relaxed list-none">
-        <li>איתי ורקוביצקי יו&quot;ר ועד מנהל</li>
-        <li>אלון בן יהודה חבר ועד מנהל, יועץ משפטי</li>
-        <li>שרון גיל חיימוב חברת ועד מנהל, גזברית</li>
-        <li>גאורגי שפירא חבר ועד מנהל</li>
-        <li>שרון ארליכמן, חבר ועד מנהל</li>
-        <li>עדו דרופיבסקי, חבר ועד מנהל</li>
-        <li>טל דוד חבר ועדת ביקורת</li>
-        <li>חיים כהן חבר ועדת ביקורת, מנהל שיווק</li>
-        <li>אילנה אברקין מנכ&quot;לית</li>
+        <li>איתי ורקוביצקי - יו&quot;ר ועד מנהל</li>
+        <li>אלון בן יהודה - חבר ועד מנהל, יועץ משפטי</li>
+        <li>שרון גיל חיימוב - חברת ועד מנהל, גזברית</li>
+        <li>גאורגי שפירא - חבר ועד מנהל</li>
+        <li>שרון ארליכמן - חבר ועד מנהל</li>
+        <li>עדו דרופיבסקי - חבר ועד מנהל</li>
+        <li>טל דוד - חבר ועדת ביקורת</li>
+        <li>חיים כהן - חבר ועדת ביקורת, מנהל שיווק</li>
+        <li>אילנה אברקין - מנכ&quot;לית</li>
       </ul>
       <h3 className="text-base font-display font-bold text-white text-right">מובילי תוכניות</h3>
       <ul className="space-y-2 text-body-mobile text-silver-gray leading-relaxed list-none">
         <li>
-        רועי שיקלר{' '}
-        <a href="mailto:xcelerate@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
-          xcelerate@xmafat.org
-        </a>
-      </li>
-      <li>
-        יואב כביר{' '}
-        <a href="mailto:xperiance@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
-          xperiance@xmafat.org
-        </a>
-      </li>
-      <li>
-        עדי כהן{' '}
-        <a href="mailto:ai@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
-          ai@xmafat.org
-        </a>
-      </li>
+          רועי שיקלר - מוביל תכנית יזמות{' '}
+          <a href="mailto:xcelerate@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
+            xcelerate@xmafat.org
+          </a>
+        </li>
+        <li>
+          יואב כביר - מוביל תכנית &apos;איתן&apos; (מנטורינג){' '}
+          <a href="mailto:xperiance@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
+            xperiance@xmafat.org
+          </a>
+        </li>
+        <li>
+          עדי כהן - מוביל תכנית בינה מלאכותית{' '}
+          <a href="mailto:ai@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
+            ai@xmafat.org
+          </a>
+        </li>
       </ul>
     </div>
   );

@@ -165,13 +165,19 @@ export default async function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-6 animate-fade-in justify-items-stretch">
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">Xcelerate</h3>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <span className="text-red-500">X</span>celerate
+              </h3>
             </Card>
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">XAi</h3>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <span className="text-red-500">X</span>Ai
+              </h3>
             </Card>
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">Xperiance</h3>
+              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <span className="text-red-500">X</span>periance
+              </h3>
             </Card>
           </div>
         </div>
