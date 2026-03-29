@@ -4,6 +4,7 @@ import { FooterCommitteeModal } from '@/components/ui/footer-committee-modal';
 import { TermsModalTrigger } from '@/components/ui/terms-modal';
 import { PrivacyModalTrigger } from '@/components/ui/privacy-modal';
 import { TakanonModalTrigger } from '@/components/ui/takanon-modal';
+import { AccessibilityModalTrigger } from '@/components/ui/accessibility-modal';
 
 export function Footer() {
   return (
@@ -28,6 +29,9 @@ export function Footer() {
               </li>
               <li>
                 <TakanonModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
+              </li>
+              <li>
+                <AccessibilityModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
               </li>
               <li>
                 <Link href="/contact" className="text-silver-gray hover:text-white transition-colors duration-200">

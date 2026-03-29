@@ -62,9 +62,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - **Authentication**: NextAuth.js with email and credentials providers
 - **Design System**: Modern dark theme with glassmorphism effects
 - **Responsive Design**: Mobile-first approach with RTL support
+- **Accessibility statement**: The footer links to a Hebrew voluntary accessibility statement (`/accessibility` and modal). It describes goals and ongoing work toward ת״י 5568 and WCAG 2.1 AA—it is **not** a formal certification or guarantee of full compliance. When changing UI, preserve semantic HTML, associated form labels, and visible keyboard focus where possible.
 
 ## Recent Updates
 
+- Accessibility statement wording aligned with actual practices (goals and ongoing work, not formal AA certification); see footer / README accessibility note
 - Modernized contact, support, and membership pages with dark theme and icons
 - Fixed navigation active state highlighting
 - Improved form UX with visible borders and validation feedback
