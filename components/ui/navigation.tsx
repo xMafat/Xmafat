@@ -42,6 +42,19 @@ export function Navigation() {
             </Link>
           </div>
 
+          {/* Mobile logo */}
+          <div className="md:hidden flex items-center">
+            <Link href="/" className="flex items-center shrink-0" aria-label="XMAFAT - דף הבית">
+              <Image
+                src="/Logo-color-dark.png"
+                alt="XMAFAT"
+                width={32}
+                height={32}
+                className="h-8 w-auto"
+              />
+            </Link>
+          </div>
+
           {/* Desktop Navigation - Right side (left in RTL) */}
           <div className="hidden md:flex items-center space-x-3 space-x-reverse">
             {navLinks.map((link) => (
