@@ -35,6 +35,29 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-slate-black text-white" dir="rtl">
+      {/* Yom Hazikaron Icon */}
+      <section className="pt-8 pb-2 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex justify-center">
+          <div className="flex flex-col items-center gap-3">
+            <div
+              className="relative w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden shadow-2xl border-4 border-blue-600"
+              style={{
+                backgroundImage:
+                  "url('https://images.unsplash.com/photo-1711615745585-59213ecfec47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsaXQlMjBjYW5kbGUlMjBtZW1vcmlhbHxlbnwxfHx8fDE3NzY3MDAxOTF8MA&ixlib=rb-4.1.0&q=80&w=1080')",
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
+            </div>
+            <div className="text-center space-y-1">
+              <p className="text-white text-lg md:text-xl font-semibold">יום הזיכרון</p>
+              <p className="text-blue-300 text-xs md:text-sm">לחללי מערכות ישראל ונפגעי פעולות האיבה</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Hero
         title="עמותת XMAFAT"
         subtitle="בית לבוגרי ובוגרות מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. קהילה מקצועית, חדשנית ומחברת."
