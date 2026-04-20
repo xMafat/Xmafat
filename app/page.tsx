@@ -163,21 +163,65 @@ export default async function Home() {
           <div className="text-center space-y-4">
             <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תוכניות העמותה</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 animate-fade-in justify-items-stretch">
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
-                <span className="text-red-500">X</span>celerate
-              </h3>
+          <div className="grid md:grid-cols-5 gap-6 animate-fade-in justify-items-stretch">
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
+              <div className="space-y-3 text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                  <span className="text-red-500">X</span>celerate
+                </h3>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  קהילת בוגרי מפא"ת הכוללת יזמים, מנהלי קרנות הון סיכון ומי שמעוניין להקים סטאטרטאפ או להצטרף לצוות מייסדים. הקהילה נפגשת לאירועים סגורים כדי לייצר הזדמנויות ייחודיות לבוגרי מפא"ת בשת"פ עם שותפים אסטרטגים
+                </p>
+              </div>
             </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
-                <span className="text-red-500">X</span>Ai
-              </h3>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
+              <div className="space-y-3 text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                  <span className="text-red-500">X</span>Ai
+                </h3>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  קהילת בוגרי מפא"ת בתחום הבינה המלאכותית לקידום שיתופי פעולה, פיתוח פתרונות חדשניים והאצת אימוץ טכנולוגיות AI בתעשייה.
+                </p>
+              </div>
             </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-center justify-center">
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
-                <span className="text-red-500">X</span>periance
-              </h3>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
+              <div className="space-y-3 text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                  <span className="text-red-500">X</span>periance
+                </h3>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  מנטורינג אישי-מקצועי של בכירים לבכירים ושל בכירים לצעירים, כולם בוגרי מפא"ת
+                </p>
+              </div>
+            </Card>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
+              <div className="space-y-3 text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                  <span className="text-red-500">X</span>pend
+                </h3>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  תכנית לפיתוח מנהיגות לבוגרי מפא"ת מובילים במימון מלא של XMAFAT (מילגה)
+                </p>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  תכנית דירקטורים בשת"פ עם אוניברסיטת בר אילן
+                </p>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  הזדמנויות קריירה ייחודיות של בוגרי מפא"ת שמגייסים בוגרי מפא"ת
+                </p>
+              </div>
+            </Card>
+            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
+              <div className="space-y-3 text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                  <span className="text-red-500">X</span>SEED
+                </h3>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  XSEED QUANTUM: תכנית להכשרה ולהנבטת מיזמים בתחום קוונטום בשת"פ עם רשות החדשנות ושותפים אסטרטגים
+                </p>
+                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                  XSEED COMPUTING: תכנית להכשרה ולהנבטת מיזמים בצ'יפים בשת"פ עם רשות החדשנות ושותפים אסטרטגים
+                </p>
+              </div>
             </Card>
           </div>
         </div>
