@@ -66,14 +66,28 @@ export default async function Home() {
       />
 
       {/* About Section */}
-      <section className="py-section-mobile md:py-section bg-white text-slate-black">
+      <section className="py-section-mobile md:py-section bg-slate-black text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 animate-slide-up">
           <div className="text-center space-y-4">
             <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אודות העמותה</h2>
-            <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
-            XMAFAT היא עמותה רשומה בישראל אשר נוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון, 
+            <p className="text-body-mobile md:text-body text-silver-gray max-w-4xl mx-auto">
+            XMAFAT היא עמותה רשומה בישראל אשר נוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. 
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Vision Section */}
+      <section className="py-section-mobile md:py-section bg-slate-black text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow">
+            <div className="text-center space-y-4">
+              <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">חזון העמותה</h2>
+              <p className="text-body-mobile md:text-body text-silver-gray max-w-4xl mx-auto">
+                להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא"ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה והעצמת צמיחתו של המשק הישראלי.
+              </p>
+            </div>
+          </Card>
         </div>
       </section>
 
@@ -116,11 +130,11 @@ export default async function Home() {
 
       {/* Recent Events Preview */}
       {recentEvents.length > 0 && (
-        <section className="py-section-mobile md:py-section bg-white text-slate-black">
+        <section className="py-section-mobile md:py-section bg-slate-black text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-4">
               <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אירועים קרובים</h2>
-              <p className="text-body-mobile md:text-body text-gray-700">
+              <p className="text-body-mobile md:text-body text-silver-gray">
                 הצטרפו לאירועים הקרובים שלנו והישארו מעודכנים.
               </p>
             </div>
@@ -167,18 +181,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      {/* Vision Section */}
-      <section className="py-section-mobile md:py-section bg-white text-slate-black">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-4">
-            <h2 className="text-h2-mobile md:text-h2 font-display font-bold">חזון העמותה</h2>
-            <p className="text-body-mobile md:text-body text-gray-700 max-w-4xl mx-auto">
-              להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא"ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה והעצמת צמיחתו של המשק הישראלי.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Association programs */}
       <section className="py-section-mobile md:py-section bg-slate-black">
