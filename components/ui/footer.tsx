@@ -33,11 +33,6 @@ export function Footer() {
               <li>
                 <AccessibilityModalTrigger className="text-silver-gray hover:text-white transition-colors duration-200" />
               </li>
-              <li>
-                <Link href="/contact" className="text-silver-gray hover:text-white transition-colors duration-200">
-                  צור קשר
-                </Link>
-              </li>
             </ul>
           </div>
           <div className="space-y-3">

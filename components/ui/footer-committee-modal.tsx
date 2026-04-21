@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 const DESCRIPTION =
-  'ועד מנהל - הגוף המוסמך והאחראי על ניהול ענייני העמותה';
+  'ועד מנהל וצוות העמותה';
 
 function CommitteeList() {
   return (
