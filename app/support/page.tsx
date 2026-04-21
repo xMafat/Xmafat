@@ -87,7 +87,7 @@ export default function SupportPage() {
               </li>
             </ul>
             <p className="mt-6 pt-4 border-t border-white/10 text-silver-gray text-sm">
-              כל תמיכה מקדמת את העמותה ומסייעת ליצירת ערך לבוגרים ולחברה.
+              כל תמיכה מקדמת את העמותה ומסייעת ליצירת ערך לבוגרים ולחברה הישראלית.
             </p>
           </Card>
 
