@@ -79,19 +79,6 @@ export default function ContactPage() {
             </div>
           </Card>
 
-          <Card className="bg-white/5 border-white/10">
-            <div className="flex flex-col gap-3">
-              <div className="w-10 h-10 rounded-full bg-electric-blue/20 flex items-center justify-center text-electric-blue">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-silver-gray mb-1">שעות פעילות</p>
-                <p className="text-sm font-semibold text-white">א&apos;-ה&apos; 09:00-17:00</p>
-              </div>
-            </div>
-          </Card>
         </div>
 
         {/* Contact Form Card */}

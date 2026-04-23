@@ -3,12 +3,13 @@ import Link from 'next/link';
 interface HeroProps {
   title: string;
   subtitle?: string;
+  subtitle2?: string;
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   children?: React.ReactNode;
 }
 
-export function Hero({ title, subtitle, primaryCta, secondaryCta, children }: HeroProps) {
+export function Hero({ title, subtitle, subtitle2, primaryCta, secondaryCta, children }: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-deep-navy text-white py-20 md:py-28" dir="rtl">
       <div className="absolute inset-0 bg-gradient-to-r from-deep-navy via-slate-black to-deep-navy opacity-70" aria-hidden />
@@ -18,6 +19,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta, children }: He
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6 text-center animate-fade-in">
         <h1 className="text-h1-mobile md:text-h1 font-display font-bold leading-tight">{title}</h1>
         {subtitle && <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">{subtitle}</p>}
+        {subtitle2 && <p className="text-body-mobile md:text-body text-silver-gray max-w-4xl mx-auto">{subtitle2}</p>}
 
         {(primaryCta || secondaryCta) && (
           <div className="flex justify-center gap-4 mt-6 flex-wrap">
