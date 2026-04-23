@@ -35,29 +35,6 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-slate-black text-white" dir="rtl">
-      {/* Yom Hazikaron Icon */}
-      <section className="pt-8 pb-2 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex justify-center">
-          <div className="flex flex-col items-center gap-3">
-            <div
-              className="relative w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden shadow-2xl border-4 border-blue-600"
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1711615745585-59213ecfec47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsaXQlMjBjYW5kbGUlMjBtZW1vcmlhbHxlbnwxfHx8fDE3NzY3MDAxOTF8MA&ixlib=rb-4.1.0&q=80&w=1080')",
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent" />
-            </div>
-            <div className="text-center space-y-1">
-              <p className="text-white text-lg md:text-xl font-semibold">יום הזיכרון</p>
-              <p className="text-blue-300 text-xs md:text-sm">לחללי מערכות ישראל ונפגעי פעולות האיבה</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Hero
         title="עמותת XMAFAT"
         subtitle="בית לבוגרי ובוגרות מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון. קהילה מקצועית, חדשנית ומחברת."
@@ -100,29 +77,22 @@ export default async function Home() {
               חיזוק הקהילה, שימור הידע והרחבת התרומה לחברה.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
+          <div className="animate-fade-in">
             <Card>
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">קהילה וחיבור אנושי</h3>
-              <p className="text-silver-gray text-body-mobile">
-              יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא"ת לדורותיהם.
-               יצירת קהילות פעילות של בוגרי מפא"ת וסיוע לביצוע מיזמים משותפים בתחום העסקי והחברתי (כגון: יזמות, הייטק, רפואה, משפט, חינוך, ממשל, פיננסים, כלכלת בית, נדל"ן וכו')
-              . שימור הקשר והזיקה למפא"ת, למורשתה ולערכיה, והנחלתם לדורות הבאים של הבוגרים.
-              </p>
-            </Card>
-            <Card>
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">ידע, חדשנות ומורשת</h3>
-              <p className="text-silver-gray text-body-mobile">
-                העברת הידע והניסיון שנצברו במפא״ת לאורך השנים, חשיפת עדכונים מהעולם הטכנולוגי-ביטחוני, ושימור
-                תרבות הפיתוח.
-              </p>
-            </Card>
-            <Card>
-              <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-3">תמיכה ותרומה לחברה</h3>
-              <p className="text-silver-gray text-body-mobile">
-              סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים - חיפוש משרות, חיפוש עובדים, שיתופי פעולה, מיזמים טכנולוגיים וכדומה.
-               מתן במה וחשיפה להישגים, לחדשנות וליזמות של בוגרי מפא"ת.
-                טיפוח ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות אצל הבוגרים ובמדינת ישראל.
-              </p>
+              <ul className="list-disc list-inside text-silver-gray text-body-mobile md:text-body leading-relaxed space-y-2">
+                <li>יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא"ת לדורותיהם.</li>
+                <li>
+                  סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים - חיפוש משרות, חיפוש עובדים, שיתופי פעולה, מיזמים
+                  טכנולוגיים וכדומה.
+                </li>
+                <li>
+                  מתן במה וחשיפה להישגים, לחדשנות וליזמות של בוגרי מפא"ת. (כגון: יזמות, הייטק, רפואה, משפט, חינוך,
+                  ממשל, פיננסים, כלכלת בית, נדל"ן וכו').
+                </li>
+                <li>יצירת קהילות פעילות של בוגרי מפא"ת וסיוע לביצוע מיזמים משותפים בתחום העסקי והחברתי.</li>
+                <li>שימור הקשר והזיקה למפא"ת, למורשתה ולערכיה, והנחלתם לדורות הבאים של הבוגרים.</li>
+                <li>טיפוח ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות אצל הבוגרים ובמדינת ישראל.</li>
+              </ul>
             </Card>
           </div>
         </div>
