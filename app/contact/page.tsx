@@ -58,7 +58,7 @@ export default function ContactPage() {
         </div>
 
         {/* Info Cards Grid */}
-        <div className="grid grid-cols-2 gap-4 animate-slide-up">
+        <div className="animate-slide-up">
           <Card className="bg-white/5 border-white/10">
             <div className="flex flex-col gap-3">
               <div className="w-10 h-10 rounded-full bg-electric-blue/20 flex items-center justify-center text-electric-blue">
@@ -78,7 +78,6 @@ export default function ContactPage() {
               </div>
             </div>
           </Card>
-
         </div>
 
         {/* Contact Form Card */}
