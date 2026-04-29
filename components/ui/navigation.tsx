@@ -21,7 +21,7 @@ export function Navigation() {
   const navLinks = [
     { href: '/', label: 'בית' },
     { href: '/membership', label: 'הצטרפות' },
-    { href: '/support', label: 'תמיכה' },
+    { href: '/support', label: 'תמיכה ושיתופי פעולה' },
     { href: '/contact', label: 'צור קשר' },
   ];
 
