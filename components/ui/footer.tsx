@@ -15,7 +15,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
-            <h3 className="text-lg font-display font-bold text-white">עמותת Xmafat</h3>
+            <h3 className="text-lg font-display font-bold text-white">עמותת XMAFAT</h3>
             <FooterCommitteeModal />
           </div>
           <div className="space-y-3">
@@ -44,7 +44,7 @@ export function Footer() {
         </div>
         <div className="pt-6 border-t border-white/10 space-y-4 text-center">
           <SocialLinks className="justify-center" />
-          <p className="text-sm text-silver-gray">© {new Date().getFullYear()} Xmafat Foundation. כל הזכויות שמורות.</p>
+          <p className="text-sm text-silver-gray">© {new Date().getFullYear()} XMAFAT Foundation. כל הזכויות שמורות.</p>
         </div>
       </div>
     </footer>

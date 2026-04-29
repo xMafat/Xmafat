@@ -5,7 +5,7 @@ import { Footer } from '@/components/ui/footer';
 import { Providers } from '@/components/providers';
 
 export const metadata: Metadata = {
-  title: 'Xmafat Foundation',
+  title: 'XMAFAT',
   description: 'Official digital platform for MAFAT veterans and active alumni',
   viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
   icons: {

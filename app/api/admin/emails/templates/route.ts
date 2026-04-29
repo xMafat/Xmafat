@@ -7,13 +7,13 @@ const TEMPLATES = {
   welcome: {
     id: 'welcome',
     name: 'ברוך הבא',
-    subject: 'ברוך הבא לעמותת Xmafat',
+    subject: 'ברוך הבא לעמותת XMAFAT',
     html: `
       <div dir="rtl">
-        <h1>ברוך הבא לעמותת Xmafat!</h1>
+        <h1>ברוך הבא לעמותת XMAFAT!</h1>
         <p>שלום {{name}},</p>
         <p>אנו שמחים לקבל אותך כחבר בעמותה.</p>
-        <p>בברכה,<br/>צוות Xmafat</p>
+        <p>בברכה,<br/>צוות XMAFAT</p>
       </div>
     `,
   },
@@ -26,20 +26,20 @@ const TEMPLATES = {
         <h1>תזכורת אירוע</h1>
         <p>שלום {{name}},</p>
         <p>זה תזכורת לאירוע הקרוב.</p>
-        <p>בברכה,<br/>צוות Xmafat</p>
+        <p>בברכה,<br/>צוות XMAFAT</p>
       </div>
     `,
   },
   newsletter: {
     id: 'newsletter',
     name: 'עדכון חדשות',
-    subject: 'עדכון חדשות מ-Xmafat',
+    subject: 'עדכון חדשות מ-XMAFAT',
     html: `
       <div dir="rtl">
         <h1>עדכון חדשות</h1>
         <p>שלום {{name}},</p>
         <p>עדכון חדשות מהעמותה.</p>
-        <p>בברכה,<br/>צוות Xmafat</p>
+        <p>בברכה,<br/>צוות XMAFAT</p>
       </div>
     `,
   },

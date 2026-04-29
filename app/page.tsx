@@ -151,7 +151,7 @@ export default async function Home() {
           <div className="text-center space-y-4">
             <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תוכניות העמותה</h2>
           </div>
-          <div className="grid md:grid-cols-5 gap-6 animate-fade-in justify-items-stretch">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in justify-items-stretch">
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
               <div className="space-y-3 text-center">
                 <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
@@ -159,16 +159,6 @@ export default async function Home() {
                 </h3>
                 <p className="text-silver-gray text-body-mobile leading-relaxed">
                   קהילת בוגרי מפא"ת הכוללת יזמים, מנהלי קרנות הון סיכון ומי שמעוניין להקים סטאטרטאפ או להצטרף לצוות מייסדים. הקהילה נפגשת לאירועים סגורים כדי לייצר הזדמנויות ייחודיות לבוגרי מפא"ת בשת"פ עם שותפים אסטרטגים
-                </p>
-              </div>
-            </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
-              <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
-                  <span className="text-red-500">X</span>Ai
-                </h3>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
-                  קהילת בוגרי מפא"ת בתחום הבינה המלאכותית לקידום שיתופי פעולה, פיתוח פתרונות חדשניים והאצת אימוץ טכנולוגיות AI בתעשייה.
                 </p>
               </div>
             </Card>
