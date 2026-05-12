@@ -37,7 +37,7 @@ export default async function EditEventPage({
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">עריכת אירוע: {event.title}</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">עריכת אירוע: {event.title}</h1>
         <Link
           href="/admin/events"
           className="text-blue-600 hover:text-blue-900"
@@ -68,7 +68,7 @@ export default async function EditEventPage({
           <h2 className="text-2xl font-bold">רשימת משתתפים ({event.registrations.length})</h2>
           <Link
             href={`/api/admin/events/${event.id}/participants`}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+            className="bg-blue-600 text-app-fg px-4 py-2 rounded-lg hover:bg-blue-700"
           >
             ייצא ל-CSV
           </Link>

@@ -82,8 +82,8 @@ function SetupPasswordForm() {
 
   if (success) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-black py-section px-4" dir="rtl">
-        <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 text-center space-y-6 animate-fade-in">
+      <div className="min-h-screen flex items-center justify-center bg-app-bg py-section px-4" dir="rtl">
+        <Card className="max-w-md w-full bg-app-glass border-app-border p-8 text-center space-y-6 animate-fade-in">
           <div className="mb-4">
             <div className="mx-auto w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center">
               <svg
@@ -101,8 +101,8 @@ function SetupPasswordForm() {
               </svg>
             </div>
           </div>
-          <h2 className="text-2xl font-display font-bold text-white">סיסמה הוגדרה בהצלחה!</h2>
-          <p className="text-silver-gray text-body-mobile">
+          <h2 className="text-2xl font-display font-bold text-app-fg">סיסמה הוגדרה בהצלחה!</h2>
+          <p className="text-app-muted text-body-mobile">
             אתה מועבר לעמוד ההתחברות...
           </p>
         </Card>
@@ -111,11 +111,11 @@ function SetupPasswordForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-black py-section px-4" dir="rtl">
-      <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 space-y-6 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center bg-app-bg py-section px-4" dir="rtl">
+      <Card className="max-w-md w-full bg-app-glass border-app-border p-8 space-y-6 animate-fade-in">
         <div className="text-center space-y-2">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">הגדר סיסמה</h1>
-          <p className="text-body-mobile text-silver-gray">
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">הגדר סיסמה</h1>
+          <p className="text-body-mobile text-app-muted">
             בקשתך לחברות אושרה! אנא הגדר את הסיסמה שלך כדי להתחיל.
           </p>
         </div>
@@ -131,7 +131,7 @@ function SetupPasswordForm() {
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
+            <label htmlFor="email" className="text-sm font-semibold text-app-fg flex items-center gap-1">
               כתובת אימייל
             </label>
             <input
@@ -140,12 +140,12 @@ function SetupPasswordForm() {
               value={email}
               readOnly
               dir="ltr"
-              className="w-full h-14 px-4 rounded-xl border border-white/20 bg-white/5 text-white/70 cursor-not-allowed"
+              className="w-full h-14 px-4 rounded-xl border border-app-field-border bg-app-glass text-app-muted/70 cursor-not-allowed"
             />
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="password" className="text-sm font-semibold text-white flex items-center gap-1">
+            <label htmlFor="password" className="text-sm font-semibold text-app-fg flex items-center gap-1">
               סיסמה חדשה <span className="text-red-400">*</span>
             </label>
             <div className="relative">
@@ -156,21 +156,21 @@ function SetupPasswordForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 dir="rtl"
-                className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                 placeholder="לפחות 8 תווים"
                 minLength={8}
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               </span>
             </div>
-            <p className="text-xs text-silver-gray">סיסמה חייבת להכיל לפחות 8 תווים</p>
+            <p className="text-xs text-app-muted">סיסמה חייבת להכיל לפחות 8 תווים</p>
           </div>
 
           <div className="space-y-2">
-            <label htmlFor="confirmPassword" className="text-sm font-semibold text-white flex items-center gap-1">
+            <label htmlFor="confirmPassword" className="text-sm font-semibold text-app-fg flex items-center gap-1">
               אימות סיסמה <span className="text-red-400">*</span>
             </label>
             <div className="relative">
@@ -181,11 +181,11 @@ function SetupPasswordForm() {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 dir="rtl"
-                className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                 placeholder="הזן שוב את הסיסמה"
                 minLength={8}
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -217,7 +217,7 @@ function SetupPasswordForm() {
           </Button>
         </form>
 
-        <div className="text-center text-sm text-silver-gray">
+        <div className="text-center text-sm text-app-muted">
           <p>הקישור תקף ל-24 שעות בלבד.</p>
           <p className="mt-2">
             בעיות? <Link href="/contact" className="text-electric-blue hover:underline font-medium">צור קשר</Link>
@@ -231,9 +231,9 @@ function SetupPasswordForm() {
 export default function SetupPasswordPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-slate-black py-section px-4" dir="rtl">
-        <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 text-center">
-          <p className="text-silver-gray">טוען...</p>
+      <div className="min-h-screen flex items-center justify-center bg-app-bg py-section px-4" dir="rtl">
+        <Card className="max-w-md w-full bg-app-glass border-app-border p-8 text-center">
+          <p className="text-app-muted">טוען...</p>
         </Card>
       </div>
     }>

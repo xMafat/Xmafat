@@ -26,7 +26,7 @@ function TakanonModalContent() {
       <iframe
         src="/takanon.pdf"
         title="תקנון עמותה"
-        className="w-full h-[70vh] rounded-lg border border-white/10 bg-white"
+        className="w-full h-[70vh] rounded-lg border border-app-border bg-white"
       />
     </div>
   );
@@ -63,7 +63,7 @@ export function TakanonModalTrigger({ className }: TakanonModalTriggerProps) {
         onClick={() => setOpen(true)}
         className={
           className ??
-          'bg-transparent border-0 p-0 font-inherit cursor-pointer text-right text-silver-gray hover:text-white transition-colors duration-200 text-sm'
+          'bg-transparent border-0 p-0 font-inherit cursor-pointer text-right text-app-muted hover:text-app-fg transition-colors duration-200 text-sm'
         }
       >
         תקנון עמותה

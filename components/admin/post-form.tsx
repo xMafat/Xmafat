@@ -134,7 +134,7 @@ export function PostForm({ initialData }: PostFormProps) {
       )}
 
       <div>
-        <label htmlFor="title" className="block text-sm font-medium text-silver-gray mb-2">
+        <label htmlFor="title" className="block text-sm font-medium text-app-muted mb-2">
           כותרת <span className="text-red-400">*</span>
         </label>
         <input

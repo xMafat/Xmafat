@@ -121,7 +121,7 @@ export default function SendEmailPage() {
   return (
     <div className="space-y-8" dir="rtl">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">שלח אימייל</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">שלח אימייל</h1>
         <Link
           href="/admin/emails"
           className="text-blue-600 hover:text-blue-900"
@@ -277,7 +277,7 @@ export default function SendEmailPage() {
             <button
               type="submit"
               disabled={isSending}
-              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+              className="bg-blue-600 text-app-fg px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
             >
               {isSending ? 'שולח...' : 'שלח אימייל'}
             </button>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { useState } from 'react';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 export function Navigation() {
   const pathname = usePathname();
@@ -27,22 +28,23 @@ export function Navigation() {
 
   return (
     <nav
-      className="sticky top-0 z-50 bg-deep-navy/80 backdrop-blur-glass border-b border-silver-gray/10 shadow-glass"
+      className="sticky top-0 z-50 bg-app-nav backdrop-blur-glass border-b border-app-border shadow-glass"
       dir="rtl"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          {/* Logo - Left side (right in RTL) */}
-          <div className="flex items-center">
+        <div className="flex justify-between h-16 items-center gap-2">
+          {/* Physical right in RTL: theme + site title */}
+          <div className="flex items-center gap-2 min-w-0 shrink-0">
+            <ThemeToggle />
             <Link
               href="/"
-              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
+              className="flex items-center px-2 py-2 text-xl font-display font-bold text-app-fg hover:text-electric-blue transition-colors duration-300 truncate max-w-[min(100%,14rem)] sm:max-w-none"
             >
               XMAFAT - DDR&D (MAFAT) Alumni Organization
             </Link>
           </div>
 
-          {/* Mobile logo */}
+          {/* Mobile logo (center-ish on small screens) */}
           <div className="md:hidden flex items-center">
             <Link href="/" className="flex items-center shrink-0" aria-label="XMAFAT - דף הבית">
               <Image
@@ -63,8 +65,8 @@ export function Navigation() {
                 href={link.href}
                 className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
                   isActive(link.href)
-                    ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                    : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                    ? 'bg-electric-blue/20 text-electric-blue border-electric-blue/40 shadow-glow'
+                    : 'text-app-muted border-transparent hover:bg-electric-blue/10 hover:text-electric-blue hover:border-electric-blue/30'
                 }`}
               >
                 {link.label}
@@ -92,7 +94,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-3 rounded-button text-white hover:bg-electric-blue/10 transition-colors duration-300 touch-manipulation"
+            className="md:hidden p-3 rounded-button text-app-fg hover:bg-electric-blue/10 transition-colors duration-300 touch-manipulation"
             aria-label="תפריט"
             aria-expanded={isMobileMenuOpen}
           >
@@ -116,8 +118,8 @@ export function Navigation() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-silver-gray/10 py-4 animate-fade-in">
-            <div className="flex flex-col space-y-2">
+          <div className="md:hidden border-t border-app-border py-4 animate-fade-in">
+            <div className="flex flex-col space-y-2 px-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
@@ -125,8 +127,8 @@ export function Navigation() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-3 rounded-button text-base font-medium transition-all duration-300 border ${
                     isActive(link.href)
-                      ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                      : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                      ? 'bg-electric-blue/20 text-electric-blue border-electric-blue/40 shadow-glow'
+                      : 'text-app-muted border-transparent hover:bg-electric-blue/10 hover:text-electric-blue hover:border-electric-blue/30'
                   }`}
                 >
                   {link.label}

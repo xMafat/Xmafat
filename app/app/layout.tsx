@@ -27,7 +27,7 @@ export default async function MemberLayout({
   }
 
   return (
-    <div className="min-h-screen bg-slate-black text-white" dir="rtl">
+    <div className="min-h-screen bg-app-bg text-app-fg" dir="rtl">
       <MemberNavigation />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">{children}</main>
     </div>

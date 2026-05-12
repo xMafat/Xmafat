@@ -36,7 +36,7 @@ function getSocialConfig() {
 }
 
 const LINK_CLASS =
-  'flex items-center justify-center w-10 h-10 text-silver-gray hover:text-electric-blue transition-colors duration-200 rounded-button focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:ring-offset-2 focus:ring-offset-deep-navy';
+  'flex items-center justify-center w-10 h-10 text-app-muted hover:text-electric-blue transition-colors duration-200 rounded-button focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:ring-offset-2 focus:ring-offset-app-bg';
 
 interface SocialLinksProps {
   className?: string;

@@ -61,13 +61,13 @@ export default async function MemberEventsPage() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">אירועים</h1>
-        <p className="text-silver-gray text-body-mobile">צפה באירועים קרובים ועברו ותכנן את ההשתתפות שלך.</p>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">אירועים</h1>
+        <p className="text-app-muted text-body-mobile">צפה באירועים קרובים ועברו ותכנן את ההשתתפות שלך.</p>
       </div>
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-h3-mobile md:text-h3 font-bold text-white">אירועים קרובים</h2>
+          <h2 className="text-h3-mobile md:text-h3 font-bold text-app-fg">אירועים קרובים</h2>
         </div>
         {upcomingEvents.length > 0 ? (
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -75,13 +75,13 @@ export default async function MemberEventsPage() {
               const isRegistered = event.registrations.length > 0;
               return (
                 <Card key={event.id} className="flex flex-col gap-3">
-                  <h3 className="text-lg font-semibold text-white">{event.title}</h3>
+                  <h3 className="text-lg font-semibold text-app-fg">{event.title}</h3>
                   {event.description && (
-                    <p className="text-silver-gray text-sm line-clamp-3">{event.description}</p>
+                    <p className="text-app-muted text-sm line-clamp-3">{event.description}</p>
                   )}
-                  <div className="space-y-1 text-sm text-silver-gray">
+                  <div className="space-y-1 text-sm text-app-muted">
                     <p>
-                      <strong className="text-white">תאריך:</strong>{' '}
+                      <strong className="text-app-fg">תאריך:</strong>{' '}
                       {new Date(event.startDate).toLocaleDateString('he-IL', {
                         year: 'numeric',
                         month: 'long',
@@ -92,12 +92,12 @@ export default async function MemberEventsPage() {
                     </p>
                     {event.location && (
                       <p>
-                        <strong className="text-white">מיקום:</strong> {event.location}
+                        <strong className="text-app-fg">מיקום:</strong> {event.location}
                       </p>
                     )}
                     {event.maxRegistrations && (
                       <p>
-                        <strong className="text-white">מקומות זמינים:</strong> {event.maxRegistrations}
+                        <strong className="text-app-fg">מקומות זמינים:</strong> {event.maxRegistrations}
                       </p>
                     )}
                   </div>
@@ -105,7 +105,7 @@ export default async function MemberEventsPage() {
                     href={`/app/events/${event.id}`}
                     className={`inline-block mt-auto px-4 py-2 rounded-button text-sm font-semibold transition-all duration-300 ${
                       isRegistered
-                        ? 'bg-green-500 text-white hover:bg-green-600'
+                        ? 'bg-green-500 text-app-fg hover:bg-green-600'
                         : 'bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow'
                     }`}
                   >
@@ -116,18 +116,18 @@ export default async function MemberEventsPage() {
             })}
           </div>
         ) : (
-          <p className="text-silver-gray">אין אירועים קרובים</p>
+          <p className="text-app-muted">אין אירועים קרובים</p>
         )}
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-h3-mobile md:text-h3 font-bold text-white">אירועים קודמים</h2>
+        <h2 className="text-h3-mobile md:text-h3 font-bold text-app-fg">אירועים קודמים</h2>
         {pastEvents.length > 0 ? (
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
             {pastEvents.map((event) => (
-              <Card key={event.id} className="bg-white/5 text-white">
+              <Card key={event.id} className="bg-app-glass text-app-fg">
                 <h3 className="text-lg font-semibold mb-2">{event.title}</h3>
-                <p className="text-sm text-silver-gray mb-3">
+                <p className="text-sm text-app-muted mb-3">
                   {new Date(event.startDate).toLocaleDateString('he-IL')}
                 </p>
                 <Link href={`/app/events/${event.id}`} className="text-electric-blue hover:underline text-sm">
@@ -137,7 +137,7 @@ export default async function MemberEventsPage() {
             ))}
           </div>
         ) : (
-          <p className="text-silver-gray">אין אירועים קודמים</p>
+          <p className="text-app-muted">אין אירועים קודמים</p>
         )}
       </section>
     </div>

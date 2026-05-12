@@ -61,18 +61,18 @@ export function LegalModalBase({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className={`relative z-10 my-auto w-full ${maxWidthClassName} max-h-[85vh] overflow-y-auto rounded-xl border border-white/10 bg-deep-navy shadow-glass p-6 md:p-8 text-right`}
+          className={`relative z-10 my-auto w-full ${maxWidthClassName} max-h-[85vh] overflow-y-auto rounded-xl border border-app-border bg-app-modal shadow-glass p-6 md:p-8 text-right`}
           dir="rtl"
         >
           <div className="flex items-start justify-between gap-4 mb-6">
-            <h2 id={titleId} className="text-h3-mobile md:text-h3 font-display font-bold text-white">
+            <h2 id={titleId} className="text-h3-mobile md:text-h3 font-display font-bold text-app-fg">
               {title}
             </h2>
             <button
               ref={closeBtnRef}
               type="button"
               onClick={close}
-              className="p-2 rounded-button text-silver-gray hover:text-white hover:bg-white/10 transition-colors shrink-0"
+              className="p-2 rounded-button text-app-muted hover:text-app-fg hover:bg-app-glass transition-colors shrink-0"
               aria-label="סגור"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

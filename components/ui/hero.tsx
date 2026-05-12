@@ -11,15 +11,18 @@ interface HeroProps {
 
 export function Hero({ title, subtitle, subtitle2, primaryCta, secondaryCta, children }: HeroProps) {
   return (
-    <section className="relative overflow-hidden bg-deep-navy text-white py-20 md:py-28" dir="rtl">
-      <div className="absolute inset-0 bg-gradient-to-r from-deep-navy via-slate-black to-deep-navy opacity-70" aria-hidden />
+    <section className="relative overflow-hidden bg-app-hero text-app-fg py-20 md:py-28" dir="rtl">
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-app-hero via-app-hero-via to-app-hero opacity-70"
+        aria-hidden
+      />
       <div className="absolute -top-20 -right-16 w-96 h-96 bg-electric-blue/10 blur-3xl rounded-full" aria-hidden />
       <div className="absolute -bottom-24 -left-24 w-[30rem] h-[30rem] bg-electric-blue/10 blur-3xl rounded-full" aria-hidden />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-6 text-center animate-fade-in">
         <h1 className="text-h1-mobile md:text-h1 font-display font-bold leading-tight">{title}</h1>
-        {subtitle && <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">{subtitle}</p>}
-        {subtitle2 && <p className="text-body-mobile md:text-body text-silver-gray max-w-4xl mx-auto">{subtitle2}</p>}
+        {subtitle && <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">{subtitle}</p>}
+        {subtitle2 && <p className="text-body-mobile md:text-body text-app-muted max-w-4xl mx-auto">{subtitle2}</p>}
 
         {(primaryCta || secondaryCta) && (
           <div className="flex justify-center gap-4 mt-6 flex-wrap">

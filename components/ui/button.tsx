@@ -13,7 +13,7 @@ export function Button({ variant = 'primary', href, children, className = '', ..
   const variants = {
     primary: 'bg-electric-blue text-white hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105',
     secondary: 'bg-transparent border-2 border-electric-blue text-electric-blue hover:bg-electric-blue/10 hover:border-electric-blue/80 hover:scale-105',
-    danger: 'bg-red-600 text-white hover:bg-red-700 hover:shadow-lg hover:scale-105',
+    danger: 'bg-red-600 text-app-fg hover:bg-red-700 hover:shadow-lg hover:scale-105',
   };
 
   const combinedClassName = `${baseStyles} ${variants[variant]} ${className}`;

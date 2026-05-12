@@ -34,7 +34,7 @@ export default async function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-black text-white" dir="rtl">
+    <div className="min-h-screen bg-app-bg text-app-fg" dir="rtl">
       <Hero
         title="עמותת XMAFAT"
         subtitle="בית לבוגרי ובוגרות מפא״ת - קהילה מקצועית, חדשנית ומחברת."
@@ -46,14 +46,14 @@ export default async function Home() {
       />
 
       {/* Vision Section */}
-      <section className="py-section-mobile md:py-section bg-slate-black text-white">
+      <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-4">
-          <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">חזון העמותה</h2>
+          <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">חזון העמותה</h2>
           </div>
           <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow">
             <div className="text-center space-y-4">
-              <p className="text-body-mobile md:text-body text-silver-gray max-w-4xl mx-auto">
+              <p className="text-body-mobile md:text-body text-app-muted max-w-4xl mx-auto">
                 להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא"ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה והעצמת צמיחתו של המשק הישראלי.
               </p>
             </div>
@@ -62,17 +62,17 @@ export default async function Home() {
       </section>
 
       {/* Goals Section */}
-      <section className="py-section-mobile md:py-section bg-slate-black">
+      <section className="py-section-mobile md:py-section bg-app-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-4">
-            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">מטרות העמותה</h2>
-            <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">מטרות העמותה</h2>
+            <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">
               חיזוק הקהילה, שימור הידע והרחבת התרומה לחברה.
             </p>
           </div>
           <div className="animate-fade-in">
             <Card>
-              <ul className="list-disc list-inside text-silver-gray text-body-mobile md:text-body leading-relaxed space-y-2">
+              <ul className="list-disc list-inside text-app-muted text-body-mobile md:text-body leading-relaxed space-y-2">
                 <li>יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא"ת לדורותיהם.</li>
                 <li>
                   סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים - חיפוש משרות, חיפוש עובדים, שיתופי פעולה, מיזמים
@@ -93,11 +93,11 @@ export default async function Home() {
 
       {/* Recent Events Preview */}
       {recentEvents.length > 0 && (
-        <section className="py-section-mobile md:py-section bg-slate-black text-white">
+        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-4">
               <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אירועים קרובים</h2>
-              <p className="text-body-mobile md:text-body text-silver-gray">
+              <p className="text-body-mobile md:text-body text-app-muted">
                 הצטרפו לאירועים הקרובים שלנו והישארו מעודכנים.
               </p>
             </div>
@@ -120,21 +120,21 @@ export default async function Home() {
 
       {/* Recent News Preview */}
       {recentPosts.length > 0 && (
-        <section className="py-section-mobile md:py-section bg-slate-black text-white">
+        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center space-y-4">
               <h2 className="text-h2-mobile md:text-h2 font-display font-bold">חדשות ועדכונים</h2>
-              <p className="text-body-mobile md:text-body text-silver-gray">התעדכנו במאמרים והודעות אחרונות.</p>
+              <p className="text-body-mobile md:text-body text-app-muted">התעדכנו במאמרים והודעות אחרונות.</p>
             </div>
             <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
               {recentPosts.map((post) => (
                 <Card key={post.id}>
-                  <h3 className="text-h3-mobile md:text-h3 font-bold text-white mb-2">{post.title}</h3>
+                  <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg mb-2">{post.title}</h3>
                   {post.excerpt && (
-                    <p className="text-silver-gray text-body-mobile mb-3 line-clamp-3">{post.excerpt}</p>
+                    <p className="text-app-muted text-body-mobile mb-3 line-clamp-3">{post.excerpt}</p>
                   )}
                   {post.publishedAt && (
-                    <p className="text-sm text-silver-gray/80">
+                    <p className="text-sm text-app-muted/80">
                       {new Date(post.publishedAt).toLocaleDateString('he-IL')}
                     </p>
                   )}
@@ -146,57 +146,57 @@ export default async function Home() {
       )}
 
       {/* Association programs */}
-      <section className="py-section-mobile md:py-section bg-slate-black">
+      <section className="py-section-mobile md:py-section bg-app-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-4">
-            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תוכניות העמותה</h2>
+            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">תוכניות העמותה</h2>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in justify-items-stretch">
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
               <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
                   <span className="text-red-500">X</span>celerate
                 </h3>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   קהילת בוגרי מפא"ת הכוללת יזמים, מנהלי קרנות הון סיכון ומי שמעוניין להקים סטאטרטאפ או להצטרף לצוות מייסדים. הקהילה נפגשת לאירועים סגורים כדי לייצר הזדמנויות ייחודיות לבוגרי מפא"ת בשת"פ עם שותפים אסטרטגים
                 </p>
               </div>
             </Card>
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
               <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
                   <span className="text-red-500">X</span>periance
                 </h3>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   מנטורינג אישי-מקצועי של בכירים לבכירים ושל בכירים לצעירים, כולם בוגרי מפא"ת
                 </p>
               </div>
             </Card>
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
               <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
                   <span className="text-red-500">X</span>pend
                 </h3>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   תכנית לפיתוח מנהיגות לבוגרי מפא"ת מובילים במימון מלא של XMAFAT (מילגה)
                 </p>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   תכנית דירקטורים בשת"פ עם אוניברסיטת בר אילן
                 </p>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   הזדמנויות קריירה ייחודיות של בוגרי מפא"ת שמגייסים בוגרי מפא"ת
                 </p>
               </div>
             </Card>
             <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
               <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-white text-center">
+                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
                   <span className="text-red-500">X</span>SEED
                 </h3>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   XSEED QUANTUM: תכנית להכשרה ולהנבטת מיזמים בתחום קוונטום בשת"פ עם רשות החדשנות ושותפים אסטרטגים
                 </p>
-                <p className="text-silver-gray text-body-mobile leading-relaxed">
+                <p className="text-app-muted text-body-mobile leading-relaxed">
                   XSEED COMPUTING: תכנית להכשרה ולהנבטת מיזמים בצ'יפים בשת"פ עם רשות החדשנות ושותפים אסטרטגים
                 </p>
               </div>
@@ -206,10 +206,10 @@ export default async function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="py-section-mobile md:py-section bg-gradient-to-r from-deep-navy to-slate-black text-white">
+      <section className="py-section-mobile md:py-section bg-gradient-to-r from-app-hero to-app-bg text-app-fg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 animate-slide-up">
           <h2 className="text-h2-mobile md:text-h2 font-display font-bold">רוצה ליצור קשר?</h2>
-          <p className="text-body-mobile md:text-body text-silver-gray max-w-2xl mx-auto">
+          <p className="text-body-mobile md:text-body text-app-muted max-w-2xl mx-auto">
           אנחנו כאן בשבילכם ונשמח לשמוע מכם.
           </p>
           <span className="inline-block rounded-button p-[3px] shadow-[0_0_8px_rgba(239,68,68,0.9),0_0_24px_rgba(239,68,68,0.55),0_0_40px_rgba(239,68,68,0.25)] ring-2 ring-red-500">

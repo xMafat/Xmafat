@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 export function MemberNavigation() {
   const pathname = usePathname();
@@ -11,12 +12,13 @@ export function MemberNavigation() {
 
   return (
     <nav
-      className="sticky top-0 z-40 bg-deep-navy/80 backdrop-blur-glass border-b border-white/10 shadow-glass"
+      className="sticky top-0 z-40 bg-app-nav backdrop-blur-glass border-b border-app-border shadow-glass"
       dir="rtl"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center space-x-3 space-x-reverse">
+            <ThemeToggle />
             {[
               { href: '/app/home', label: 'בית' },
               { href: '/app/events', label: 'אירועים' },
@@ -29,8 +31,8 @@ export function MemberNavigation() {
                 href={item.href}
                 className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 border ${
                   isActive(item.href)
-                    ? 'bg-electric-blue/20 text-white border-electric-blue/40 shadow-glow'
-                    : 'text-silver-gray border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30'
+                    ? 'bg-electric-blue/20 text-electric-blue border-electric-blue/40 shadow-glow'
+                    : 'text-app-muted border-transparent hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/30'
                 }`}
               >
                 {item.label}
@@ -38,7 +40,7 @@ export function MemberNavigation() {
             ))}
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="px-3 py-2 rounded-button text-sm font-medium text-silver-gray border border-transparent hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/30 transition-all duration-300"
+              className="px-3 py-2 rounded-button text-sm font-medium text-app-muted border border-transparent hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/30 transition-all duration-300"
             >
               התנתק
             </button>
@@ -46,7 +48,7 @@ export function MemberNavigation() {
           <div className="flex">
             <Link
               href="/app/home"
-              className="flex items-center px-2 py-2 text-xl font-display font-bold text-white hover:text-electric-blue transition-colors duration-300"
+              className="flex items-center px-2 py-2 text-xl font-display font-bold text-app-fg hover:text-electric-blue transition-colors duration-300"
             >
               Xmafat
             </Link>

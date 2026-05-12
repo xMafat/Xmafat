@@ -138,14 +138,14 @@ export function GalleryImageManager({ galleryId, initialImages }: GalleryImageMa
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleSetCover(image.url)}
-                      className="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700"
+                      className="bg-blue-600 text-app-fg px-3 py-1 rounded text-sm hover:bg-blue-700"
                       title="הגדר כתמונת כריכה"
                     >
                       כריכה
                     </button>
                     <button
                       onClick={() => handleDeleteImage(image.id)}
-                      className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
+                      className="bg-red-600 text-app-fg px-3 py-1 rounded text-sm hover:bg-red-700"
                     >
                       מחק
                     </button>

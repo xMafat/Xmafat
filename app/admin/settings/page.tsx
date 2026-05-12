@@ -1,7 +1,7 @@
 export default function AdminSettingsPage() {
   return (
     <div className="space-y-8">
-      <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">הגדרות</h1>
+      <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">הגדרות</h1>
 
       <div className="bg-white rounded-lg shadow-md p-8">
         <h2 className="text-2xl font-bold mb-6">הגדרות עמותה</h2>

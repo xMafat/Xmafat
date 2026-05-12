@@ -8,9 +8,43 @@
 @layer base {
   html {
     overflow-x: hidden;
+    color-scheme: light;
+    --app-bg: #f3f4f6;
+    --app-fg: #0f172a;
+    --app-muted: #64748b;
+    --app-nav-bg: rgba(255, 255, 255, 0.9);
+    --app-modal-bg: #f8fafc;
+    --app-hero-bg: #e2e8f0;
+    --app-hero-via: #cbd5e1;
+    --app-card-bg: #ffffff;
+    --app-border: rgba(15, 23, 42, 0.12);
+    --app-option-bg: #f1f5f9;
+    --app-overlay-bg: rgba(248, 250, 252, 0.96);
+    --app-field-bg: #ffffff;
+    --app-field-border: rgba(15, 23, 42, 0.18);
+    --app-glass-bg: rgba(15, 23, 42, 0.04);
   }
+
+  html.dark {
+    color-scheme: dark;
+    --app-bg: #111827;
+    --app-fg: #ffffff;
+    --app-muted: #d1d5db;
+    --app-nav-bg: rgba(10, 15, 31, 0.88);
+    --app-modal-bg: #0a0f1f;
+    --app-hero-bg: #0a0f1f;
+    --app-hero-via: #111827;
+    --app-card-bg: rgba(255, 255, 255, 0.05);
+    --app-border: rgba(255, 255, 255, 0.1);
+    --app-option-bg: #111827;
+    --app-overlay-bg: rgba(10, 15, 31, 0.95);
+    --app-field-bg: rgba(255, 255, 255, 0.05);
+    --app-field-border: rgba(255, 255, 255, 0.2);
+    --app-glass-bg: rgba(255, 255, 255, 0.06);
+  }
+
   body {
-    @apply font-sans antialiased;
+    @apply font-sans antialiased bg-app-bg text-app-fg;
     overflow-x: hidden;
   }
   

@@ -8,7 +8,7 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <div className="min-h-[30vh] bg-slate-black" aria-hidden />
+      <div className="min-h-[30vh] bg-app-bg" aria-hidden />
       <PrivacyModal open onClose={() => router.push('/')} />
     </>
   );

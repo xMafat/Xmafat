@@ -8,7 +8,7 @@ export default function TermsPage() {
 
   return (
     <>
-      <div className="min-h-[30vh] bg-slate-black" aria-hidden />
+      <div className="min-h-[30vh] bg-app-bg" aria-hidden />
       <TermsModal open onClose={() => router.push('/')} />
     </>
   );

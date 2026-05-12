@@ -38,7 +38,7 @@ export default async function AdminMembersPage({
   return (
     <div className="space-y-8 animate-fade-in">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">ניהול חברים</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">ניהול חברים</h1>
         <Link
           href="/api/admin/members/export"
           className="bg-electric-blue text-white px-4 py-2 rounded-button hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"

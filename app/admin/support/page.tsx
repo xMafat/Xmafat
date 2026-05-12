@@ -25,13 +25,13 @@ export default async function AdminSupportPage({
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">ניהול תמיכה</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">ניהול תמיכה</h1>
         <div className="flex gap-2">
           <a
             href="/admin/support"
             className={`px-3 py-1 rounded text-sm ${
               !typeFilter
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-app-fg'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
@@ -41,7 +41,7 @@ export default async function AdminSupportPage({
             href="/admin/support?type=donation"
             className={`px-3 py-1 rounded text-sm ${
               typeFilter === 'donation'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-app-fg'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
@@ -51,7 +51,7 @@ export default async function AdminSupportPage({
             href="/admin/support?type=sponsorship"
             className={`px-3 py-1 rounded text-sm ${
               typeFilter === 'sponsorship'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-app-fg'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >
@@ -61,7 +61,7 @@ export default async function AdminSupportPage({
             href="/admin/support?type=collaboration"
             className={`px-3 py-1 rounded text-sm ${
               typeFilter === 'collaboration'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-blue-600 text-app-fg'
                 : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
             }`}
           >

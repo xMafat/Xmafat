@@ -41,7 +41,7 @@ export function EventRegistrationForm({ eventId }: { eventId: string }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        className="bg-blue-600 text-app-fg px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
       >
         {isSubmitting ? 'נרשם...' : 'הירשם לאירוע'}
       </button>

@@ -23,13 +23,13 @@ export default function Error({
         <div className="flex gap-4 justify-center">
           <button
             onClick={reset}
-            className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+            className="bg-blue-600 text-app-fg px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
           >
             נסה שוב
           </button>
           <Link
             href="/"
-            className="bg-gray-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition inline-block"
+            className="bg-gray-600 text-app-fg px-6 py-3 rounded-lg font-semibold hover:bg-gray-700 transition inline-block"
           >
             חזרה לעמוד הבית
           </Link>

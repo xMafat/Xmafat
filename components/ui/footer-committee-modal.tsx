@@ -10,7 +10,7 @@ const DESCRIPTION =
 function CommitteeList() {
   return (
     <div className="space-y-4">
-      <ul className="space-y-2 text-body-mobile text-silver-gray leading-relaxed list-none">
+      <ul className="space-y-2 text-body-mobile text-app-muted leading-relaxed list-none">
         <li>איתי ורקוביצקי - יו&quot;ר ועד מנהל</li>
         <li>אלון בן יהודה - חבר ועד מנהל, יועץ משפטי</li>
         <li>שרון גיל חיימוב - חברת ועד מנהל, גזברית</li>
@@ -20,8 +20,8 @@ function CommitteeList() {
         <li>טל דוד - חבר ועדת ביקורת</li>
         <li>חיים כהן - חבר ועדת ביקורת, מנהל שיווק</li>
       </ul>
-      <h3 className="text-base font-display font-bold text-white text-right">מובילי תוכניות</h3>
-      <ul className="space-y-2 text-body-mobile text-silver-gray leading-relaxed list-none">
+      <h3 className="text-base font-display font-bold text-app-fg text-right">מובילי תוכניות</h3>
+      <ul className="space-y-2 text-body-mobile text-app-muted leading-relaxed list-none">
         <li>
           רועי שיקלר - מוביל תכנית יזמות{' '}
           <a href="mailto:xcelerate@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
@@ -77,12 +77,12 @@ export function FooterCommitteeModal() {
 
   return (
     <>
-      <p className="text-sm text-silver-gray">
+      <p className="text-sm text-app-muted">
         <button
           ref={openBtnRef}
           type="button"
           onClick={open}
-          className="text-right w-full text-silver-gray hover:text-white underline-offset-2 hover:underline transition-colors duration-200"
+          className="text-right w-full text-app-muted hover:text-app-fg underline-offset-2 hover:underline transition-colors duration-200"
         >
           {DESCRIPTION}
         </button>
@@ -103,20 +103,20 @@ export function FooterCommitteeModal() {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
-                className="relative z-10 my-auto w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-xl border border-white/10 bg-deep-navy shadow-glass p-6 text-right"
+                className="relative z-10 my-auto w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-xl border border-app-border bg-app-modal shadow-glass p-6 text-right"
                 dir="rtl"
               >
                 <div className="mb-4">
-                  <p className="text-body-mobile text-silver-gray mb-3">אילנה אברקין - מנכ&quot;לית</p>
+                  <p className="text-body-mobile text-app-muted mb-3">אילנה אברקין - מנכ&quot;לית</p>
                   <div className="flex items-start justify-between gap-4">
-                  <h2 id={titleId} className="text-lg font-display font-bold text-white pt-1">
+                  <h2 id={titleId} className="text-lg font-display font-bold text-app-fg pt-1">
                     ועד מנהל
                   </h2>
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
                       onClick={minimize}
-                      className="p-2 rounded-button text-silver-gray hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-button text-app-muted hover:text-app-fg hover:bg-app-glass transition-colors"
                       aria-label="מזער"
                       title="מזער"
                     >
@@ -128,7 +128,7 @@ export function FooterCommitteeModal() {
                       ref={closeBtnRef}
                       type="button"
                       onClick={close}
-                      className="p-2 rounded-button text-silver-gray hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-button text-app-muted hover:text-app-fg hover:bg-app-glass transition-colors"
                       aria-label="סגור"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export function FooterCommitteeModal() {
                   </div>
                 </div>
                 {COMMITTEE_BODY}
-                <div className="flex justify-center pt-6 mt-4 border-t border-white/10">
+                <div className="flex justify-center pt-6 mt-4 border-t border-app-border">
                   <Image
                     src="/Logo-color-dark.png"
                     alt="XMAFAT"
@@ -158,17 +158,17 @@ export function FooterCommitteeModal() {
         mode === 'minimized' &&
         createPortal(
           <div
-            className="fixed bottom-4 left-4 right-4 z-[200] sm:left-auto sm:right-4 sm:w-auto max-w-md sm:max-w-lg ml-auto sm:ml-0 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-deep-navy/95 backdrop-blur-glass shadow-glass px-4 py-3"
+            className="fixed bottom-4 left-4 right-4 z-[200] sm:left-auto sm:right-4 sm:w-auto max-w-md sm:max-w-lg ml-auto sm:ml-0 flex items-center justify-between gap-3 rounded-xl border border-app-border bg-app-overlay backdrop-blur-glass shadow-glass px-4 py-3"
             dir="rtl"
             role="region"
             aria-label="ועד מנהל - מצב מזער"
           >
-            <span className="text-sm text-white font-medium truncate">ועד מנהל – פרטי הנהלה</span>
+            <span className="text-sm text-app-fg font-medium truncate">ועד מנהל – פרטי הנהלה</span>
             <div className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={open}
-                className="p-2 rounded-button text-silver-gray hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-button text-app-muted hover:text-app-fg hover:bg-app-glass transition-colors"
                 aria-label="הרחב"
                 title="הרחב"
               >
@@ -179,7 +179,7 @@ export function FooterCommitteeModal() {
               <button
                 type="button"
                 onClick={close}
-                className="p-2 rounded-button text-silver-gray hover:text-white hover:bg-white/10 transition-colors"
+                className="p-2 rounded-button text-app-muted hover:text-app-fg hover:bg-app-glass transition-colors"
                 aria-label="סגור"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

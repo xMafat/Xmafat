@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
 
 export function AdminNavigation() {
   const pathname = usePathname();
@@ -10,7 +11,7 @@ export function AdminNavigation() {
   const isActive = (path: string) => pathname.startsWith(path);
 
   return (
-    <nav className="sticky top-0 z-50 bg-deep-navy/80 backdrop-blur-glass border-b border-silver-gray/10 text-white shadow-glass" dir="rtl">
+    <nav className="sticky top-0 z-50 bg-app-nav backdrop-blur-glass border-b border-app-border text-app-fg shadow-glass" dir="rtl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex">
@@ -19,12 +20,13 @@ export function AdminNavigation() {
             </Link>
           </div>
           <div className="flex items-center space-x-4 space-x-reverse">
+            <ThemeToggle />
             <Link
               href="/admin/dashboard"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/dashboard')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               דשבורד
@@ -33,8 +35,8 @@ export function AdminNavigation() {
               href="/admin/members"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/members')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               חברים
@@ -43,8 +45,8 @@ export function AdminNavigation() {
               href="/admin/events"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/events')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               אירועים
@@ -53,8 +55,8 @@ export function AdminNavigation() {
               href="/admin/news"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/news')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               חדשות
@@ -63,8 +65,8 @@ export function AdminNavigation() {
               href="/admin/gallery"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/gallery')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               גלריה
@@ -73,8 +75,8 @@ export function AdminNavigation() {
               href="/admin/emails"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/emails')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               אימיילים
@@ -83,8 +85,8 @@ export function AdminNavigation() {
               href="/admin/support"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/support')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               תמיכה
@@ -93,15 +95,15 @@ export function AdminNavigation() {
               href="/admin/settings"
               className={`px-3 py-2 rounded-button text-sm font-medium transition-all duration-300 ${
                 isActive('/admin/settings')
-                  ? 'bg-electric-blue/20 text-white border border-electric-blue/30'
-                  : 'text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent'
+                  ? 'bg-electric-blue/20 text-electric-blue border border-electric-blue/30'
+                  : 'text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent'
               }`}
             >
               הגדרות
             </Link>
             <button
               onClick={() => signOut({ callbackUrl: '/' })}
-              className="px-3 py-2 rounded-button text-sm font-medium text-silver-gray hover:bg-electric-blue/10 hover:text-white hover:border-electric-blue/20 border border-transparent transition-all duration-300"
+              className="px-3 py-2 rounded-button text-sm font-medium text-app-muted hover:bg-electric-blue/10 hover:text-app-fg hover:border-electric-blue/20 border border-transparent transition-all duration-300"
             >
               התנתק
             </button>

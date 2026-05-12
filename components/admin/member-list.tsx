@@ -12,42 +12,42 @@ interface MemberListProps {
 export function MemberList({ members }: MemberListProps) {
   if (members.length === 0) {
     return (
-      <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 p-8 text-center">
-        <p className="text-silver-gray">לא נמצאו חברים</p>
+      <div className="bg-app-glass backdrop-blur-glass rounded-lg shadow-glass border border-app-border p-8 text-center">
+        <p className="text-app-muted">לא נמצאו חברים</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-white/5 backdrop-blur-glass rounded-lg shadow-glass border border-white/10 overflow-hidden">
+    <div className="bg-app-glass backdrop-blur-glass rounded-lg shadow-glass border border-app-border overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-white/10">
+        <table className="min-w-full divide-y divide-app-border">
           <thead>
             <tr>
-              <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
+              <th className="px-6 py-3 text-right text-xs font-medium text-app-muted uppercase tracking-wider">
                 שם
               </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
+              <th className="px-6 py-3 text-right text-xs font-medium text-app-muted uppercase tracking-wider">
                 אימייל
               </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
+              <th className="px-6 py-3 text-right text-xs font-medium text-app-muted uppercase tracking-wider">
                 סטטוס
               </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
+              <th className="px-6 py-3 text-right text-xs font-medium text-app-muted uppercase tracking-wider">
                 תאריך הרשמה
               </th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-silver-gray uppercase tracking-wider">
+              <th className="px-6 py-3 text-right text-xs font-medium text-app-muted uppercase tracking-wider">
                 פעולות
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/10">
+          <tbody className="divide-y divide-app-border">
             {members.map((member) => (
-              <tr key={member.id} className="hover:bg-white/5 transition-colors duration-200">
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+              <tr key={member.id} className="hover:bg-app-glass transition-colors duration-200">
+                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-app-fg">
                   {member.fullName}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-silver-gray">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-app-muted">
                   {member.email}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -67,7 +67,7 @@ export function MemberList({ members }: MemberListProps) {
                       : 'נדחה'}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-silver-gray">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-app-muted">
                   {new Date(member.createdAt).toLocaleDateString('he-IL')}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">

@@ -37,7 +37,7 @@ export function MemberSearchFilter({
           placeholder="חפש לפי שם או אימייל..."
           value={search}
           onChange={handleSearchChange}
-          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
+          className="w-full px-4 py-2 bg-app-glass border border-app-field-border rounded-lg text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
           dir="rtl"
         />
       </div>
@@ -45,13 +45,13 @@ export function MemberSearchFilter({
         <select
           value={statusFilter}
           onChange={handleStatusChange}
-          className="w-full px-4 py-2 bg-white/5 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
+          className="w-full px-4 py-2 bg-app-glass border border-app-field-border rounded-lg text-app-fg focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all duration-300"
           dir="rtl"
         >
-          <option value="ALL" className="bg-slate-black">כל הסטטוסים</option>
-          <option value="PENDING" className="bg-slate-black">ממתין</option>
-          <option value="APPROVED" className="bg-slate-black">מאושר</option>
-          <option value="REJECTED" className="bg-slate-black">נדחה</option>
+          <option value="ALL" className="bg-app-option">כל הסטטוסים</option>
+          <option value="PENDING" className="bg-app-option">ממתין</option>
+          <option value="APPROVED" className="bg-app-option">מאושר</option>
+          <option value="REJECTED" className="bg-app-option">נדחה</option>
         </select>
       </div>
     </div>

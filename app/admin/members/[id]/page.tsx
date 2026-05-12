@@ -45,7 +45,7 @@ export default async function MemberDetailPage({
 
       <div className="bg-white rounded-lg shadow-md p-8">
         <div className="flex justify-between items-start mb-6">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">פרטי חבר: {member.fullName}</h1>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">פרטי חבר: {member.fullName}</h1>
           <MemberStatusActions memberId={member.id} currentStatus={member.status} />
         </div>
 

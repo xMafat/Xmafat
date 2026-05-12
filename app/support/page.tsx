@@ -47,17 +47,17 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-black text-white py-section" dir="rtl">
+    <div className="min-h-screen bg-app-bg text-app-fg py-section" dir="rtl">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center space-y-4 animate-fade-in">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תמיכה ושיתופי פעולה</h1>
-          <p className="text-body-mobile md:text-body text-silver-gray max-w-3xl mx-auto">
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">תמיכה ושיתופי פעולה</h1>
+          <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">
             העמותה מתקיימת בזכות תמיכתכם. כל תרומה מסייעת לנו להמשיך ולפעול למען קהילת בוגרי מפא״ת.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 animate-slide-up">
-          <Card className="bg-white/5 border-white/10 text-white h-full">
+          <Card className="bg-app-glass border-app-border text-app-fg h-full">
             <div className="flex items-start gap-4 mb-4">
               <div className="w-12 h-12 rounded-full bg-electric-blue/20 flex items-center justify-center text-electric-blue flex-shrink-0">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,7 +68,7 @@ export default function SupportPage() {
                 <h2 className="text-h3-mobile md:text-h3 font-display font-bold mb-3">איך אפשר לעזור?</h2>
               </div>
             </div>
-            <ul className="space-y-3 text-silver-gray text-body-mobile">
+            <ul className="space-y-3 text-app-muted text-body-mobile">
               <li className="flex items-start gap-2">
                 <span className="text-electric-blue mt-1">•</span>
                 <span>חסויות לאירועים ויוזמות קהילתיות</span>
@@ -86,12 +86,12 @@ export default function SupportPage() {
                 <span>תרומה חד-פעמית או חודשית (<span className="text-red-500">יתאפשר בקרוב</span>)</span>
               </li>
             </ul>
-            <p className="mt-6 pt-4 border-t border-white/10 text-silver-gray text-sm">
+            <p className="mt-6 pt-4 border-t border-app-border text-app-muted text-sm">
               כל תמיכה מקדמת את העמותה ומסייעת ליצירת ערך לבוגרים ולחברה הישראלית.
             </p>
           </Card>
 
-          <Card className="bg-white/5 border-white/10 text-white h-full">
+          <Card className="bg-app-glass border-app-border text-app-fg h-full">
             <h2 className="text-h3-mobile md:text-h3 font-display font-bold mb-6">טופס פנייה</h2>
 
             {submitStatus === 'success' && (
@@ -114,7 +114,7 @@ export default function SupportPage() {
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-semibold text-white flex items-center gap-1">
+                <label htmlFor="name" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                   שם מלא <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
@@ -123,10 +123,10 @@ export default function SupportPage() {
                     type="text"
                     dir="rtl"
                     {...register('name')}
-                    className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                    className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                     placeholder="הכנס שם מלא"
                   />
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
@@ -143,7 +143,7 @@ export default function SupportPage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
+                <label htmlFor="email" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                   כתובת אימייל <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
@@ -152,10 +152,10 @@ export default function SupportPage() {
                     type="email"
                     dir="ltr"
                     {...register('email')}
-                    className="w-full h-14 px-4 pl-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                    className="w-full h-14 px-4 pl-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                     placeholder="your@email.com"
                   />
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -172,20 +172,20 @@ export default function SupportPage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="type" className="text-sm font-semibold text-white flex items-center gap-1">
+                <label htmlFor="type" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                   סוג פנייה <span className="text-red-400">*</span>
                 </label>
                 <div className="relative">
                   <select
                     id="type"
                     {...register('type')}
-                    className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all appearance-none cursor-pointer"
+                    className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all appearance-none cursor-pointer"
                   >
-                    <option value="donation" className="bg-slate-black">תרומה</option>
-                    <option value="sponsorship" className="bg-slate-black">חסות</option>
-                    <option value="collaboration" className="bg-slate-black">שיתוף פעולה</option>
+                    <option value="donation" className="bg-app-option">תרומה</option>
+                    <option value="sponsorship" className="bg-app-option">חסות</option>
+                    <option value="collaboration" className="bg-app-option">שיתוף פעולה</option>
                   </select>
-                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                  <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
@@ -202,15 +202,15 @@ export default function SupportPage() {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="message" className="text-sm font-semibold text-white">
-                  הודעה <span className="text-silver-gray font-normal">(אופציונלי)</span>
+                <label htmlFor="message" className="text-sm font-semibold text-app-fg">
+                  הודעה <span className="text-app-muted font-normal">(אופציונלי)</span>
                 </label>
                 <textarea
                   id="message"
                   rows={4}
                   dir="rtl"
                   {...register('message')}
-                  className="w-full min-h-[100px] px-4 py-4 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all resize-none"
+                  className="w-full min-h-[100px] px-4 py-4 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all resize-none"
                   placeholder="כתוב את ההודעה שלך כאן..."
                 />
                 {errors.message && (

@@ -48,18 +48,18 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-black text-white py-section" dir="rtl">
+    <div className="min-h-screen bg-app-bg text-app-fg py-section" dir="rtl">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Section */}
         <div className="space-y-3 animate-fade-in">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">
             אנחנו כאן לכל שאלה
           </h1>
         </div>
 
         {/* Info Cards Grid */}
         <div className="animate-slide-up">
-          <Card className="bg-white/5 border-white/10">
+          <Card className="bg-app-glass border-app-border">
             <div className="flex flex-col gap-3">
               <div className="w-10 h-10 rounded-full bg-electric-blue/20 flex items-center justify-center text-electric-blue">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,10 +67,10 @@ export default function ContactPage() {
                 </svg>
               </div>
               <div>
-                <p className="text-xs font-medium text-silver-gray mb-1">אימייל</p>
+                <p className="text-xs font-medium text-app-muted mb-1">אימייל</p>
                 <a
                   href="mailto:info@xmafat.org"
-                  className="text-sm font-semibold text-white hover:text-electric-blue transition-colors truncate block"
+                  className="text-sm font-semibold text-app-fg hover:text-electric-blue transition-colors truncate block"
                   dir="ltr"
                 >
                   info@xmafat.org
@@ -81,8 +81,8 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form Card */}
-        <Card className="bg-white/5 border-white/10 animate-slide-up">
-          <h2 className="text-h3-mobile md:text-h3 font-display font-bold mb-6 text-white">
+        <Card className="bg-app-glass border-app-border animate-slide-up">
+          <h2 className="text-h3-mobile md:text-h3 font-display font-bold mb-6 text-app-fg">
             שלחו לנו הודעה
           </h2>
 
@@ -107,7 +107,7 @@ export default function ContactPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             {/* Name Field */}
             <div className="space-y-2">
-              <label htmlFor="name" className="text-sm font-semibold text-white flex items-center gap-1">
+              <label htmlFor="name" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                 שם מלא <span className="text-red-400">*</span>
               </label>
               <div className="relative">
@@ -116,10 +116,10 @@ export default function ContactPage() {
                   type="text"
                   dir="rtl"
                   {...register('name')}
-                  className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                  className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                   placeholder="הכנס שם מלא"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -137,7 +137,7 @@ export default function ContactPage() {
 
             {/* Email Field */}
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
+              <label htmlFor="email" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                 אימייל <span className="text-red-400">*</span>
               </label>
               <div className="relative">
@@ -146,10 +146,10 @@ export default function ContactPage() {
                   type="email"
                   dir="ltr"
                   {...register('email')}
-                  className="w-full h-14 px-4 pl-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                  className="w-full h-14 px-4 pl-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                   placeholder="your@email.com"
                 />
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
@@ -167,15 +167,15 @@ export default function ContactPage() {
 
             {/* Subject Field */}
             <div className="space-y-2">
-              <label htmlFor="subject" className="text-sm font-semibold text-white">
-                נושא <span className="text-silver-gray font-normal">(אופציונלי)</span>
+              <label htmlFor="subject" className="text-sm font-semibold text-app-fg">
+                נושא <span className="text-app-muted font-normal">(אופציונלי)</span>
               </label>
               <input
                 id="subject"
                 type="text"
                 dir="rtl"
                 {...register('subject')}
-                className="w-full h-14 px-4 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                className="w-full h-14 px-4 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                 placeholder="במה נוכל לעזור?"
               />
               {errors.subject && (
@@ -190,7 +190,7 @@ export default function ContactPage() {
 
             {/* Message Field */}
             <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-semibold text-white flex items-center gap-1">
+              <label htmlFor="message" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                 הודעה <span className="text-red-400">*</span>
               </label>
               <textarea
@@ -198,7 +198,7 @@ export default function ContactPage() {
                 rows={6}
                 dir="rtl"
                 {...register('message')}
-                className="w-full min-h-[140px] px-4 py-4 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all resize-none"
+                className="w-full min-h-[140px] px-4 py-4 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all resize-none"
                 placeholder="כתוב את ההודעה שלך כאן..."
               />
               {errors.message && (

@@ -14,7 +14,7 @@ export default async function EmailTemplatesPage() {
   return (
     <div className="space-y-8" dir="rtl">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תבניות אימייל</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">תבניות אימייל</h1>
         <Link
           href="/admin/emails"
           className="text-blue-600 hover:text-blue-900"
@@ -39,7 +39,7 @@ export default async function EmailTemplatesPage() {
                   </div>
                   <Link
                     href={`/admin/emails/send?template=${template.id}`}
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm"
+                    className="bg-blue-600 text-app-fg px-4 py-2 rounded-lg hover:bg-blue-700 text-sm"
                   >
                     השתמש בתבנית
                   </Link>

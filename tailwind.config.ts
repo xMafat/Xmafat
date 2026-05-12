@@ -1,6 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -14,6 +15,20 @@ const config: Config = {
         'silver-gray': '#D1D5DB',
         'electric-blue': '#3B82F6',
         'gold-accent': '#EAB308',
+        'app-bg': 'var(--app-bg)',
+        'app-fg': 'var(--app-fg)',
+        'app-muted': 'var(--app-muted)',
+        'app-nav': 'var(--app-nav-bg)',
+        'app-modal': 'var(--app-modal-bg)',
+        'app-hero': 'var(--app-hero-bg)',
+        'app-hero-via': 'var(--app-hero-via)',
+        'app-card': 'var(--app-card-bg)',
+        'app-border': 'var(--app-border)',
+        'app-option': 'var(--app-option-bg)',
+        'app-overlay': 'var(--app-overlay-bg)',
+        'app-field': 'var(--app-field-bg)',
+        'app-field-border': 'var(--app-field-border)',
+        'app-glass': 'var(--app-glass-bg)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

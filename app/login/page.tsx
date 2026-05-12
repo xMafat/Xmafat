@@ -73,16 +73,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-black py-section px-4" dir="rtl">
-      <Card className="max-w-md w-full bg-white/5 border-white/10 p-8 space-y-6 animate-fade-in">
+    <div className="min-h-screen flex items-center justify-center bg-app-bg py-section px-4" dir="rtl">
+      <Card className="max-w-md w-full bg-app-glass border-app-border p-8 space-y-6 animate-fade-in">
         <div className="text-center space-y-2">
-          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">התחברות</h1>
-          <p className="text-body-mobile text-silver-gray">היכנס לאזור האישי שלך</p>
+          <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">התחברות</h1>
+          <p className="text-body-mobile text-app-muted">היכנס לאזור האישי שלך</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-semibold text-white flex items-center gap-1">
+            <label htmlFor="email" className="text-sm font-semibold text-app-fg flex items-center gap-1">
               כתובת אימייל
             </label>
             <div className="relative">
@@ -93,10 +93,10 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 dir="ltr"
-                className="w-full h-14 px-4 pl-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                className="w-full h-14 px-4 pl-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                 placeholder="your@email.com"
               />
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -106,7 +106,7 @@ export default function LoginPage() {
 
           {!useMagicLink && (
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-semibold text-white flex items-center gap-1">
+              <label htmlFor="password" className="text-sm font-semibold text-app-fg flex items-center gap-1">
                 סיסמה
               </label>
               <div className="relative">
@@ -117,10 +117,10 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   dir="rtl"
-                  className="w-full h-14 px-4 pr-12 rounded-xl border border-white/20 bg-white/5 text-white placeholder-silver-gray/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
+                  className="w-full h-14 px-4 pr-12 rounded-xl border border-app-field-border bg-app-glass text-app-fg placeholder:text-app-muted/50 focus:outline-none focus:ring-2 focus:ring-electric-blue/50 focus:border-electric-blue transition-all"
                   placeholder="הכנס סיסמה"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-silver-gray pointer-events-none">
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-app-muted pointer-events-none">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
@@ -138,9 +138,9 @@ export default function LoginPage() {
               id="magicLink"
               checked={useMagicLink}
               onChange={(e) => setUseMagicLink(e.target.checked)}
-              className="h-5 w-5 text-electric-blue focus:ring-electric-blue/50 border-white/30 rounded bg-white/5 checked:bg-electric-blue checked:border-electric-blue cursor-pointer"
+              className="h-5 w-5 text-electric-blue focus:ring-electric-blue/50 border-app-field-border rounded bg-app-glass checked:bg-electric-blue checked:border-electric-blue cursor-pointer"
             />
-            <label htmlFor="magicLink" className="text-sm text-white cursor-pointer">
+            <label htmlFor="magicLink" className="text-sm text-app-fg cursor-pointer">
               התחברות באמצעות קישור במייל
             </label>
           </div>
@@ -178,7 +178,7 @@ export default function LoginPage() {
           </Button>
         </form>
 
-        <div className="text-center text-sm text-silver-gray">
+        <div className="text-center text-sm text-app-muted">
           עדיין לא רשום?{' '}
           <Link href="/membership" className="text-electric-blue hover:underline font-medium">
             הירשם כאן

@@ -21,10 +21,10 @@ export default async function EmailDashboardPage() {
   return (
     <div className="space-y-8">
       <div className="flex justify-between items-center">
-        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-white">תקשורת אימייל</h1>
+        <h1 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">תקשורת אימייל</h1>
         <Link
           href="/admin/emails/send"
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"
+          className="bg-blue-600 text-app-fg px-4 py-2 rounded-lg hover:bg-blue-700"
         >
           שלח אימייל חדש
         </Link>

@@ -43,7 +43,7 @@ export function PasswordResetButton({ memberId }: { memberId: string }) {
       <button
         onClick={handleReset}
         disabled={isResetting}
-        className="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        className="bg-yellow-600 text-app-fg px-4 py-2 rounded-lg hover:bg-yellow-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
       >
         {isResetting ? 'מאפס...' : 'אפס סיסמה'}
       </button>

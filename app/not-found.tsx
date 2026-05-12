@@ -9,7 +9,7 @@ export default function NotFound() {
         <p className="text-gray-600 mb-8">הדף שחיפשת לא קיים או הועבר.</p>
         <Link
           href="/"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition inline-block"
+          className="bg-blue-600 text-app-fg px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition inline-block"
         >
           חזרה לעמוד הבית
         </Link>
