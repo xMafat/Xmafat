@@ -34,12 +34,6 @@ function CommitteeList() {
             xperiance@xmafat.org
           </a>
         </li>
-        <li>
-          עדי כהן - מוביל תכנית בינה מלאכותית{' '}
-          <a href="mailto:ai@xmafat.org" className="text-electric-blue hover:underline" dir="ltr">
-            ai@xmafat.org
-          </a>
-        </li>
       </ul>
     </div>
   );
