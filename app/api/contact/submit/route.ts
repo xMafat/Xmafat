@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import { contactSchema } from '@/lib/validation';
 import { prisma } from '@/lib/prisma';
-import { sendContactFormNotification } from '@/lib/email';
+import { sendContactFormNotification, sendContactFormAutoReply } from '@/lib/email';
 
 export async function POST(req: NextRequest) {
   const startTime = Date.now();
@@ -132,6 +132,20 @@ export async function POST(req: NextRequest) {
       // Log but don't fail the request - form submission was successful
       const emailErrorMsg = emailError instanceof Error ? emailError.message : String(emailError);
       console.error(`[CONTACT] [${requestId}] Exception while sending email notification (non-critical):`, emailErrorMsg);
+    }
+
+    // Auto-reply to submitter (non-blocking)
+    console.log(`[CONTACT] [${requestId}] Attempting to send auto-reply to submitter...`);
+    try {
+      const autoReplyResult = await sendContactFormAutoReply(email, name);
+      if (autoReplyResult.success) {
+        console.log(`[CONTACT] [${requestId}] Auto-reply sent successfully - Log ID: ${autoReplyResult.logId}`);
+      } else {
+        console.warn(`[CONTACT] [${requestId}] Auto-reply failed (non-critical): ${autoReplyResult.error}`);
+      }
+    } catch (autoReplyError) {
+      const autoReplyErrorMsg = autoReplyError instanceof Error ? autoReplyError.message : String(autoReplyError);
+      console.error(`[CONTACT] [${requestId}] Exception while sending auto-reply (non-critical):`, autoReplyErrorMsg);
     }
 
     const duration = Date.now() - startTime;

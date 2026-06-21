@@ -259,3 +259,41 @@ ${message}
 
   return sendEmail(adminEmail, subjectLine, html, text);
 }
+
+export async function sendContactFormAutoReply(email: string, name: string) {
+  const html = `
+    <div dir="rtl" style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f5f5f5;">
+      <div style="background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+        <h1 style="color: #0d59f2; margin-bottom: 20px; font-size: 24px;">תודה שפנית אלינו</h1>
+        <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">שלום ${name},</p>
+        <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">
+          קיבלנו את פנייתך דרך טופס צור קשר באתר עמותת XMAFAT. ההודעה שלך הגיעה אלינו ונחזור אליך בהקדם האפשרי.
+        </p>
+        <p style="color: #333; font-size: 16px; line-height: 1.6; margin-bottom: 16px;">
+          אין צורך להשיב למייל זה — זהו דוא&quot;ל אוטומטי מכתובת שאינה מקבלת תשובות.
+        </p>
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+          <p style="margin: 0; color: #999; font-size: 12px;">
+            בברכה,<br />
+            צוות עמותת XMAFAT
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const text = `
+תודה שפנית אלינו
+
+שלום ${name},
+
+קיבלנו את פנייתך דרך טופס צור קשר באתר עמותת XMAFAT. ההודעה שלך הגיעה אלינו ונחזור אליך בהקדם האפשרי.
+
+אין צורך להשיב למייל זה — זהו דוא"ל אוטומטי מכתובת שאינה מקבלת תשובות.
+
+בברכה,
+צוות עמותת XMAFAT
+  `.trim();
+
+  return sendEmail(email, 'קיבלנו את פנייתך - XMAFAT', html, text);
+}
