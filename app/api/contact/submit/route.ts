@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { rateLimit } from '@/lib/rate-limit';
 import { contactSchema } from '@/lib/validation';
+import { verifyRecaptcha } from '@/lib/recaptcha';
 import { prisma } from '@/lib/prisma';
 import { sendContactFormNotification, sendContactFormAutoReply } from '@/lib/email';
 
@@ -52,7 +53,23 @@ export async function POST(req: NextRequest) {
     }
     console.log(`[CONTACT] [${requestId}] Validation passed`);
 
-    const { name, email, subject, message } = validationResult.data;
+    const { name, email, subject, message, captchaToken } = validationResult.data;
+
+    // Verify reCAPTCHA (skipped automatically if RECAPTCHA_SECRET_KEY is unset)
+    console.log(`[CONTACT] [${requestId}] Verifying reCAPTCHA...`);
+    const captchaResult = await verifyRecaptcha(captchaToken, 'contact');
+    if (!captchaResult.success) {
+      console.warn(
+        `[CONTACT] [${requestId}] reCAPTCHA verification failed: ${captchaResult.error} (score: ${captchaResult.score ?? 'n/a'})`
+      );
+      return NextResponse.json(
+        { error: 'אימות reCAPTCHA נכשל. אנא נסה שוב.' },
+        { status: 400 }
+      );
+    }
+    console.log(
+      `[CONTACT] [${requestId}] reCAPTCHA passed${captchaResult.skipped ? ' (skipped — no secret key)' : ` (score: ${captchaResult.score ?? 'n/a'})`}`
+    );
     console.log(`[CONTACT] [${requestId}] Form data - name: ${name}, email: ${email}, subject: ${subject || 'none'}, message length: ${message.length}`);
 
     // Check database connection before attempting write

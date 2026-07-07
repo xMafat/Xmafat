@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { contactSchema, type ContactFormData } from '@/lib/validation';
+import { executeRecaptcha } from '@/lib/recaptcha-client';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { SocialLinks } from '@/components/ui/social-links';
@@ -26,12 +27,21 @@ export default function ContactPage() {
     setSubmitStatus('idle');
 
     try {
+      let captchaToken: string | null = null;
+      try {
+        captchaToken = await executeRecaptcha('contact');
+      } catch {
+        // reCAPTCHA failed to load/execute (e.g. blocked); submit without a token
+        // and let the server decide whether to enforce.
+        captchaToken = null;
+      }
+
       const response = await fetch('/api/contact/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, captchaToken }),
       });
 
       if (!response.ok) {
@@ -233,6 +243,28 @@ export default function ContactPage() {
                 </>
               )}
             </Button>
+
+            <p className="text-xs text-app-muted text-center leading-relaxed">
+              אתר זה מוגן על ידי reCAPTCHA ומדיניות ה
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-electric-blue hover:underline mx-1"
+              >
+                פרטיות
+              </a>
+              ו
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-electric-blue hover:underline mx-1"
+              >
+                תנאי השימוש
+              </a>
+              של Google חלים.
+            </p>
           </form>
         </Card>
 
