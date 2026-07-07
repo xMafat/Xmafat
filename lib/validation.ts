@@ -19,6 +19,8 @@ export const contactSchema = z.object({
   email: z.string().email('כתובת אימייל לא תקינה'),
   subject: z.string().max(200, 'נושא לא יכול להיות יותר מ-200 תווים').optional(),
   message: z.string().min(10, 'הודעה חייבת להכיל לפחות 10 תווים').max(2000, 'הודעה לא יכולה להיות יותר מ-2000 תווים'),
+  // Populated at submit time via reCAPTCHA v3, not a visible field.
+  captchaToken: z.string().optional(),
 });
 
 export type ContactFormData = z.infer<typeof contactSchema>;
