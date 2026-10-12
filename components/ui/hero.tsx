@@ -1,15 +1,25 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 interface HeroProps {
   title: string;
-  subtitle?: string;
-  subtitle2?: string;
+  subtitle?: ReactNode;
+  subtitle2?: ReactNode;
+  affiliation?: { label: string; href: string; hint?: string };
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
-  children?: React.ReactNode;
+  children?: ReactNode;
 }
 
-export function Hero({ title, subtitle, subtitle2, primaryCta, secondaryCta, children }: HeroProps) {
+export function Hero({
+  title,
+  subtitle,
+  subtitle2,
+  affiliation,
+  primaryCta,
+  secondaryCta,
+  children,
+}: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-app-hero text-app-fg py-20 md:py-28" dir="rtl">
       <div
@@ -23,6 +33,23 @@ export function Hero({ title, subtitle, subtitle2, primaryCta, secondaryCta, chi
         <h1 className="text-h1-mobile md:text-h1 font-display font-bold leading-tight">{title}</h1>
         {subtitle && <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">{subtitle}</p>}
         {subtitle2 && <p className="text-body-mobile md:text-body text-app-muted max-w-4xl mx-auto">{subtitle2}</p>}
+
+        {affiliation && (
+          <p className="text-body-mobile md:text-body text-app-fg max-w-3xl mx-auto">
+            {affiliation.hint ? <span className="text-app-muted">{affiliation.hint} </span> : null}
+            <a
+              href={affiliation.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-semibold text-electric-blue hover:underline underline-offset-4"
+            >
+              {affiliation.label}
+              <span aria-hidden className="text-sm">
+                ↗
+              </span>
+            </a>
+          </p>
+        )}
 
         {(primaryCta || secondaryCta) && (
           <div className="flex justify-center gap-4 mt-6 flex-wrap">
