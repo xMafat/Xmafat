@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { SocialLinks } from '@/components/ui/social-links';
-import { FooterCommitteeModal } from '@/components/ui/footer-committee-modal';
 import { TermsModalTrigger } from '@/components/ui/terms-modal';
 import { PrivacyModalTrigger } from '@/components/ui/privacy-modal';
 import { TakanonModalTrigger } from '@/components/ui/takanon-modal';
@@ -16,7 +15,14 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-app-fg">עמותת XMAFAT</h3>
-            <FooterCommitteeModal />
+            <p className="text-sm text-app-muted">
+              <Link
+                href="/about"
+                className="text-app-muted hover:text-app-fg underline-offset-2 hover:underline transition-colors duration-200"
+              >
+                ועד מנהל וצוות העמותה
+              </Link>
+            </p>
           </div>
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-app-fg">קישורים</h3>

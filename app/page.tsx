@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { Hero } from '@/components/ui/hero';
 import { Card } from '@/components/ui/card';
+import { Sponsors } from '@/components/ui/sponsors';
 
 // Force dynamic rendering to avoid database connection during build
 export const dynamic = 'force-dynamic';
@@ -222,6 +223,8 @@ export default async function Home() {
           </span>
         </div>
       </section>
+
+      <Sponsors />
     </div>
   );
 }
