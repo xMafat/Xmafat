@@ -87,6 +87,50 @@ export default function AboutPage() {
               </div>
             </section>
           ))}
+
+          <section
+            aria-labelledby="vision-goals-heading"
+            className="border-t border-app-border pt-10 md:pt-12 space-y-6 max-w-4xl mx-auto"
+          >
+            <h2
+              id="vision-goals-heading"
+              className="text-xl md:text-2xl font-display font-bold text-center"
+            >
+              חזון ומטרות
+            </h2>
+
+            <div className="rounded-lg border border-electric-blue/40 bg-app-card/60 p-4 md:p-5 space-y-2">
+              <h3 className="text-sm font-semibold text-electric-blue">חזון העמותה</h3>
+              <p className="text-sm md:text-body-mobile text-app-muted leading-relaxed">
+                להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא״ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי
+                הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה
+                והעצמת צמיחתו של המשק הישראלי.
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-app-border bg-app-card/60 p-4 md:p-5 space-y-3">
+              <div className="space-y-1">
+                <h3 className="text-sm font-semibold text-electric-blue">מטרות העמותה</h3>
+                <p className="text-xs text-app-muted">
+                  חיזוק הקהילה, שימור הידע והרחבת התרומה לחברה.
+                </p>
+              </div>
+              <ul className="list-disc list-inside text-sm text-app-muted leading-relaxed space-y-1.5">
+                <li>יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא״ת לדורותיהם.</li>
+                <li>
+                  סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים – חיפוש משרות, חיפוש עובדים, שיתופי פעולה,
+                  מיזמים טכנולוגיים וכדומה.
+                </li>
+                <li>
+                  מתן במה וחשיפה להישגים, לחדשנות וליזמות של בוגרי מפא״ת (יזמות, הייטק, רפואה, משפט,
+                  חינוך, ממשל, פיננסים ועוד).
+                </li>
+                <li>יצירת קהילות פעילות של בוגרי מפא״ת וסיוע לביצוע מיזמים משותפים בתחום העסקי והחברתי.</li>
+                <li>שימור הקשר והזיקה למפא״ת, למורשתה ולערכיה, והנחלתם לדורות הבאים של הבוגרים.</li>
+                <li>טיפוח ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות אצל הבוגרים ובמדינת ישראל.</li>
+              </ul>
+            </div>
+          </section>
         </div>
       </section>
     </div>

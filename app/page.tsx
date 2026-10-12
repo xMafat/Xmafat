@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { Hero } from '@/components/ui/hero';
 import { Card } from '@/components/ui/card';
 import { Sponsors } from '@/components/ui/sponsors';
+import { OurActivity } from '@/components/ui/our-activity';
 
 // Force dynamic rendering to avoid database connection during build
 export const dynamic = 'force-dynamic';
@@ -57,51 +58,7 @@ export default async function Home() {
         secondaryCta={{ label: 'תמכו בעמותה', href: '/support' }}
       />
 
-      {/* Vision Section */}
-      <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-4">
-          <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">חזון העמותה</h2>
-          </div>
-          <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow">
-            <div className="text-center space-y-4">
-              <p className="text-body-mobile md:text-body text-app-muted max-w-4xl mx-auto">
-                להוות פלטפורמה עבור כלל בוגרי ובוגרות מפא"ת לדורותיהם, לפעול עבור הבוגרים, לטפח את ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות, כל זאת בשילובה של תמיכה אזרחית בביטחון המדינה והעצמת צמיחתו של המשק הישראלי.
-              </p>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* Goals Section */}
-      <section className="py-section-mobile md:py-section bg-app-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-4">
-            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">מטרות העמותה</h2>
-            <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">
-              חיזוק הקהילה, שימור הידע והרחבת התרומה לחברה.
-            </p>
-          </div>
-          <div className="animate-fade-in">
-            <Card>
-              <ul className="list-disc list-inside text-app-muted text-body-mobile md:text-body leading-relaxed space-y-2">
-                <li>יצירת מארג קשרים וקהילה חברתית-מקצועית לבוגרי מפא"ת לדורותיהם.</li>
-                <li>
-                  סיוע הדדי לבוגרים בהיבטים מקצועיים וחברתיים - חיפוש משרות, חיפוש עובדים, שיתופי פעולה, מיזמים
-                  טכנולוגיים וכדומה.
-                </li>
-                <li>
-                  מתן במה וחשיפה להישגים, לחדשנות וליזמות של בוגרי מפא"ת. (כגון: יזמות, הייטק, רפואה, משפט, חינוך,
-                  ממשל, פיננסים, כלכלת בית, נדל"ן וכו').
-                </li>
-                <li>יצירת קהילות פעילות של בוגרי מפא"ת וסיוע לביצוע מיזמים משותפים בתחום העסקי והחברתי.</li>
-                <li>שימור הקשר והזיקה למפא"ת, למורשתה ולערכיה, והנחלתם לדורות הבאים של הבוגרים.</li>
-                <li>טיפוח ערכי הליבה של חדשנות טכנולוגית, יזמות ומנהיגות אצל הבוגרים ובמדינת ישראל.</li>
-              </ul>
-            </Card>
-          </div>
-        </div>
-      </section>
+      <OurActivity />
 
       {/* Recent Events Preview */}
       {recentEvents.length > 0 && (
