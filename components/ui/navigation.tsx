@@ -35,32 +35,30 @@ export function Navigation() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center gap-2">
-          {/* Physical right in RTL: theme + site title */}
-          <div className="flex items-center gap-2 min-w-0 shrink-0">
-            <ThemeToggle />
-            <Link
-              href="/"
-              className="flex items-center px-2 py-2 text-xl font-display font-bold text-app-fg hover:text-electric-blue transition-colors duration-300 truncate max-w-[min(100%,14rem)] sm:max-w-none"
-            >
-              XMAFAT - DDR&D (MAFAT) Alumni Organization
-            </Link>
-          </div>
+          {/* Brand (RTL start / right): logo + wordmark */}
+          <Link
+            href="/"
+            className="flex items-center gap-2 min-w-0 text-app-fg hover:text-electric-blue transition-colors duration-300"
+            aria-label="XMAFAT - דף הבית"
+          >
+            <Image
+              src="/Logo-color-dark.png"
+              alt="XMAFAT"
+              width={40}
+              height={40}
+              priority
+              className="h-8 w-8 md:h-9 md:w-9 shrink-0"
+            />
+            <span className="font-display font-bold truncate">
+              <span className="text-lg md:text-xl">XMAFAT</span>
+              <span className="hidden lg:inline text-sm font-medium text-app-muted">
+                {' '}· DDR&amp;D (MAFAT) Alumni
+              </span>
+            </span>
+          </Link>
 
-          {/* Mobile logo (center-ish on small screens) */}
-          <div className="md:hidden flex items-center">
-            <Link href="/" className="flex items-center shrink-0" aria-label="XMAFAT - דף הבית">
-              <Image
-                src="/Logo-color-dark.png"
-                alt="XMAFAT"
-                width={32}
-                height={32}
-                className="h-8 w-auto"
-              />
-            </Link>
-          </div>
-
-          {/* Desktop Navigation - Right side (left in RTL) */}
-          <div className="hidden md:flex items-center space-x-3 space-x-reverse">
+          {/* Desktop Navigation (RTL end / left) */}
+          <div className="hidden md:flex items-center gap-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -82,24 +80,18 @@ export function Navigation() {
                 אזור אישי
               </Link>
             ) : null}
-            <Link href="/" className="flex items-center shrink-0" aria-label="XMAFAT - דף הבית">
-              <Image
-                src="/Logo-color-dark.png"
-                alt="XMAFAT"
-                width={40}
-                height={40}
-                className="h-10 w-auto"
-              />
-            </Link>
+            <ThemeToggle />
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-3 rounded-button text-app-fg hover:bg-electric-blue/10 transition-colors duration-300 touch-manipulation"
-            aria-label="תפריט"
-            aria-expanded={isMobileMenuOpen}
-          >
+          {/* Mobile controls: theme + hamburger */}
+          <div className="flex items-center gap-1 md:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-3 rounded-button text-app-fg hover:bg-electric-blue/10 transition-colors duration-300 touch-manipulation"
+              aria-label="תפריט"
+              aria-expanded={isMobileMenuOpen}
+            >
             <svg
               className="w-6 h-6"
               fill="none"
@@ -115,7 +107,8 @@ export function Navigation() {
                 <path d="M4 6h16M4 12h16M4 18h16" />
               )}
             </svg>
-          </button>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}

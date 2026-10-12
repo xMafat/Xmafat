@@ -176,7 +176,10 @@ export default async function Home() {
                   aria-hidden
                 />
                 <span className="font-mono-tech text-xs text-app-muted">{program.index}</span>
-                <h3 className="mt-1 text-h3-mobile md:text-h3 font-display font-bold text-app-fg">
+                <h3
+                  dir="ltr"
+                  className="mt-1 text-right text-h3-mobile md:text-h3 font-display font-bold text-app-fg"
+                >
                   <span className="text-red-500">X</span>
                   {program.name.slice(1)}
                 </h3>
