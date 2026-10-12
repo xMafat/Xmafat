@@ -7,31 +7,39 @@ import { Sponsors } from '@/components/ui/sponsors';
 // Force dynamic rendering to avoid database connection during build
 export const dynamic = 'force-dynamic';
 
+function hasDatabaseUrl() {
+  const url = process.env.DATABASE_URL;
+  return Boolean(url && !url.includes('placeholder@localhost'));
+}
+
 export default async function Home() {
   // Fetch data with error handling
   let recentEvents: any[] = [];
   let recentPosts: any[] = [];
 
-  try {
-    recentEvents = await prisma.event.findMany({
-      where: { startDate: { gte: new Date() } },
-      orderBy: { startDate: 'asc' },
-      take: 3,
-    });
-  } catch (error) {
-    console.error('Error fetching events:', error);
-    // Continue with empty array
-  }
+  // Skip DB calls when DATABASE_URL is missing (local UI work without Postgres)
+  if (hasDatabaseUrl()) {
+    try {
+      recentEvents = await prisma.event.findMany({
+        where: { startDate: { gte: new Date() } },
+        orderBy: { startDate: 'asc' },
+        take: 3,
+      });
+    } catch (error) {
+      console.error('Error fetching events:', error);
+      // Continue with empty array
+    }
 
-  try {
-    recentPosts = await prisma.post.findMany({
-      where: { isPublished: true },
-      orderBy: { publishedAt: 'desc' },
-      take: 3,
-    });
-  } catch (error) {
-    console.error('Error fetching posts:', error);
-    // Continue with empty array
+    try {
+      recentPosts = await prisma.post.findMany({
+        where: { isPublished: true },
+        orderBy: { publishedAt: 'desc' },
+        take: 3,
+      });
+    } catch (error) {
+      console.error('Error fetching posts:', error);
+      // Continue with empty array
+    }
   }
 
   return (
