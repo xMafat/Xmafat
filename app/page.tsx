@@ -4,6 +4,41 @@ import { Hero } from '@/components/ui/hero';
 import { Card } from '@/components/ui/card';
 import { Sponsors } from '@/components/ui/sponsors';
 import { OurActivity } from '@/components/ui/our-activity';
+import { SectionHeading } from '@/components/ui/section-heading';
+
+const PROGRAMS = [
+  {
+    index: '01',
+    name: 'Xcelerate',
+    paragraphs: [
+      'קהילת בוגרי מפא״ת הכוללת יזמים, מנהלי קרנות הון סיכון ומי שמעוניין להקים סטארטאפ או להצטרף לצוות מייסדים. הקהילה נפגשת לאירועים סגורים כדי לייצר הזדמנויות ייחודיות לבוגרי מפא״ת בשיתוף שותפים אסטרטגיים.',
+    ],
+  },
+  {
+    index: '02',
+    name: 'Xperience',
+    paragraphs: [
+      'מנטורינג אישי-מקצועי של בכירים לבכירים ושל בכירים לצעירים – כולם בוגרי מפא״ת.',
+    ],
+  },
+  {
+    index: '03',
+    name: 'Xpend',
+    paragraphs: [
+      'תכנית לפיתוח מנהיגות לבוגרי מפא״ת מובילים במימון מלא של XMAFAT (מלגה).',
+      'תכנית דירקטורים בשיתוף אוניברסיטת בר אילן.',
+      'הזדמנויות קריירה ייחודיות של בוגרי מפא״ת שמגייסים בוגרי מפא״ת.',
+    ],
+  },
+  {
+    index: '04',
+    name: 'XSEED',
+    paragraphs: [
+      'XSEED QUANTUM: תכנית להכשרה ולהנבטת מיזמים בתחום הקוונטום בשיתוף רשות החדשנות ושותפים אסטרטגיים.',
+      'XSEED COMPUTING: תכנית להכשרה ולהנבטת מיזמים בצ׳יפים בשיתוף רשות החדשנות ושותפים אסטרטגיים.',
+    ],
+  },
+];
 
 // Force dynamic rendering to avoid database connection during build
 export const dynamic = 'force-dynamic';
@@ -46,9 +81,10 @@ export default async function Home() {
   return (
     <div className="min-h-screen bg-app-bg text-app-fg" dir="rtl">
       <Hero
-        title="עמותת XMAFAT"
-        subtitle="בית לבוגרי ובוגרות מפא״ת - קהילה מקצועית, חדשנית ומחברת."
-        subtitle2="XMAFAT היא עמותה רשומה בישראל אשר נוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון."
+        eyebrow="ארגון בוגרי מפא״ת · DDR&D ALUMNI"
+        title="הקהילה שממשיכה להוביל חדשנות וביטחון"
+        subtitle="בית לבוגרי ובוגרות מפא״ת – קהילה מקצועית, חדשנית ומחברת שממשיכה לפעול למען המדינה."
+        subtitle2="XMAFAT היא עמותה רשומה בישראל שנוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון."
         affiliation={{
           hint: 'הבוגרים והבוגרות מגיעים מ־',
           label: 'מפא״ת – משרד הביטחון',
@@ -62,23 +98,25 @@ export default async function Home() {
 
       {/* Recent Events Preview */}
       {recentEvents.length > 0 && (
-        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-h2-mobile md:text-h2 font-display font-bold">אירועים קרובים</h2>
-              <p className="text-body-mobile md:text-body text-app-muted">
-                הצטרפו לאירועים הקרובים שלנו והישארו מעודכנים.
-              </p>
-            </div>
+        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg" dir="rtl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <SectionHeading
+              eyebrow="לוח אירועים"
+              title="אירועים קרובים"
+              subtitle="הצטרפו לאירועים הקרובים שלנו והישארו מעודכנים."
+            />
             <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
               {recentEvents.map((event) => (
-                <Card key={event.id} className="bg-white text-slate-black hover:border-electric-blue/20">
-                  <h3 className="text-h3-mobile md:text-h3 font-bold mb-2">{event.title}</h3>
-                  <p className="text-sm text-gray-600 mb-3">
+                <Card
+                  key={event.id}
+                  className="hud-corners border-app-border hover:border-electric-blue/40 hover:shadow-glow"
+                >
+                  <h3 className="text-h3-mobile md:text-h3 font-bold mb-2 text-app-fg">{event.title}</h3>
+                  <p className="font-mono-tech text-xs text-electric-blue mb-3">
                     {new Date(event.startDate).toLocaleDateString('he-IL')}
                   </p>
                   {event.description && (
-                    <p className="text-gray-700 text-body-mobile line-clamp-3">{event.description}</p>
+                    <p className="text-app-muted text-body-mobile line-clamp-3">{event.description}</p>
                   )}
                 </Card>
               ))}
@@ -89,21 +127,25 @@ export default async function Home() {
 
       {/* Recent News Preview */}
       {recentPosts.length > 0 && (
-        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-h2-mobile md:text-h2 font-display font-bold">חדשות ועדכונים</h2>
-              <p className="text-body-mobile md:text-body text-app-muted">התעדכנו במאמרים והודעות אחרונות.</p>
-            </div>
+        <section className="py-section-mobile md:py-section bg-app-bg text-app-fg" dir="rtl">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <SectionHeading
+              eyebrow="עדכונים"
+              title="חדשות ועדכונים"
+              subtitle="התעדכנו במאמרים והודעות אחרונות."
+            />
             <div className="grid md:grid-cols-3 gap-6 animate-fade-in">
               {recentPosts.map((post) => (
-                <Card key={post.id}>
+                <Card
+                  key={post.id}
+                  className="hud-corners border-app-border hover:border-electric-blue/40 hover:shadow-glow"
+                >
                   <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg mb-2">{post.title}</h3>
                   {post.excerpt && (
                     <p className="text-app-muted text-body-mobile mb-3 line-clamp-3">{post.excerpt}</p>
                   )}
                   {post.publishedAt && (
-                    <p className="text-sm text-app-muted/80">
+                    <p className="font-mono-tech text-xs text-app-muted/80">
                       {new Date(post.publishedAt).toLocaleDateString('he-IL')}
                     </p>
                   )}
@@ -115,80 +157,66 @@ export default async function Home() {
       )}
 
       {/* Association programs */}
-      <section className="py-section-mobile md:py-section bg-app-bg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-4">
-            <h2 className="text-h2-mobile md:text-h2 font-display font-bold text-app-fg">תוכניות העמותה</h2>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 animate-fade-in justify-items-stretch">
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
-              <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
-                  <span className="text-red-500">X</span>celerate
+      <section className="relative overflow-hidden py-section-mobile md:py-section bg-app-bg" dir="rtl">
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" aria-hidden />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <SectionHeading
+            eyebrow="PROGRAMS · תוכניות הדגל"
+            title="תוכניות העמותה"
+            subtitle="מסלולים ייעודיים לבוגרי מפא״ת – מיזמים, מנהיגות ומנטורינג, בשיתוף שותפים אסטרטגיים."
+          />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4 animate-fade-in">
+            {PROGRAMS.map((program) => (
+              <article
+                key={program.name}
+                className="hud-corners group relative flex flex-col overflow-hidden rounded-lg border border-app-border bg-app-card p-6 pt-7 shadow-glass backdrop-blur-glass transition-all duration-300 hover:-translate-y-1 hover:border-electric-blue/50 hover:shadow-glow"
+              >
+                <span
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-electric-blue/70 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100"
+                  aria-hidden
+                />
+                <span className="font-mono-tech text-xs text-app-muted">{program.index}</span>
+                <h3 className="mt-1 text-h3-mobile md:text-h3 font-display font-bold text-app-fg">
+                  <span className="text-red-500">X</span>
+                  {program.name.slice(1)}
                 </h3>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  קהילת בוגרי מפא"ת הכוללת יזמים, מנהלי קרנות הון סיכון ומי שמעוניין להקים סטאטרטאפ או להצטרף לצוות מייסדים. הקהילה נפגשת לאירועים סגורים כדי לייצר הזדמנויות ייחודיות לבוגרי מפא"ת בשת"פ עם שותפים אסטרטגים
-                </p>
-              </div>
-            </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
-              <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
-                  <span className="text-red-500">X</span>periance
-                </h3>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  מנטורינג אישי-מקצועי של בכירים לבכירים ושל בכירים לצעירים, כולם בוגרי מפא"ת
-                </p>
-              </div>
-            </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
-              <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
-                  <span className="text-red-500">X</span>pend
-                </h3>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  תכנית לפיתוח מנהיגות לבוגרי מפא"ת מובילים במימון מלא של XMAFAT (מילגה)
-                </p>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  תכנית דירקטורים בשת"פ עם אוניברסיטת בר אילן
-                </p>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  הזדמנויות קריירה ייחודיות של בוגרי מפא"ת שמגייסים בוגרי מפא"ת
-                </p>
-              </div>
-            </Card>
-            <Card className="border-2 border-electric-blue/50 shadow-glow hover:border-electric-blue hover:shadow-glow flex min-h-[160px] md:min-h-[180px] items-start justify-start pt-6">
-              <div className="space-y-3 text-center">
-                <h3 className="text-h3-mobile md:text-h3 font-bold text-app-fg text-center">
-                  <span className="text-red-500">X</span>SEED
-                </h3>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  XSEED QUANTUM: תכנית להכשרה ולהנבטת מיזמים בתחום קוונטום בשת"פ עם רשות החדשנות ושותפים אסטרטגים
-                </p>
-                <p className="text-app-muted text-body-mobile leading-relaxed">
-                  XSEED COMPUTING: תכנית להכשרה ולהנבטת מיזמים בצ'יפים בשת"פ עם רשות החדשנות ושותפים אסטרטגים
-                </p>
-              </div>
-            </Card>
+                <div className="mt-3 space-y-2">
+                  {program.paragraphs.map((p, i) => (
+                    <p key={i} className="text-sm text-app-muted leading-relaxed">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section className="py-section-mobile md:py-section bg-gradient-to-r from-app-hero to-app-bg text-app-fg">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 animate-slide-up">
-          <h2 className="text-h2-mobile md:text-h2 font-display font-bold">רוצה ליצור קשר?</h2>
-          <p className="text-body-mobile md:text-body text-app-muted max-w-2xl mx-auto">
-          אנחנו כאן בשבילכם ונשמח לשמוע מכם.
+      <section
+        className="relative overflow-hidden bg-app-hero text-app-fg py-section-mobile md:py-section"
+        dir="rtl"
+      >
+        <div className="pointer-events-none absolute inset-0 bg-grid opacity-50" aria-hidden />
+        <div
+          className="pointer-events-none absolute -bottom-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-electric-blue/10 blur-[120px]"
+          aria-hidden
+        />
+        <div className="relative mx-auto flex max-w-3xl flex-col items-center gap-5 px-4 text-center sm:px-6 lg:px-8 animate-slide-up">
+          <span className="eyebrow text-electric-blue">צרו קשר</span>
+          <h2 className="text-h2-mobile md:text-h2 font-display font-bold">
+            רוצים להיות חלק מהקהילה?
+          </h2>
+          <p className="max-w-2xl text-body-mobile md:text-body text-app-muted">
+            אנחנו כאן בשבילכם ונשמח לשמוע מכם – שאלות, שיתופי פעולה או הצטרפות.
           </p>
-          <span className="inline-block rounded-button p-[3px] shadow-[0_0_8px_rgba(239,68,68,0.9),0_0_24px_rgba(239,68,68,0.55),0_0_40px_rgba(239,68,68,0.25)] ring-2 ring-red-500">
-            <Link
-              href="/contact"
-              className="inline-block px-8 py-3 rounded-button bg-electric-blue text-white font-semibold hover:bg-electric-blue/90 hover:shadow-glow hover:scale-105 transition-all duration-300"
-            >
-              צור קשר
-            </Link>
-          </span>
+          <Link
+            href="/contact"
+            className="mt-2 rounded-button bg-electric-blue px-8 py-3.5 font-semibold text-white shadow-glow transition-all duration-300 hover:bg-electric-blue/90 hover:scale-[1.03]"
+          >
+            צור קשר
+          </Link>
         </div>
       </section>
 

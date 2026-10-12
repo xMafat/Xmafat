@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { ACTIVITY_ITEMS, type ActivityItem } from '@/lib/activity';
+import { SectionHeading } from '@/components/ui/section-heading';
 
 function TagBadge({ tag }: { tag: ActivityItem['tag'] }) {
   if (tag === 'xcelerate') {
@@ -55,18 +56,12 @@ export function OurActivity() {
       dir="rtl"
       aria-labelledby="our-activity-heading"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8">
-        <div className="text-center space-y-3">
-          <h2
-            id="our-activity-heading"
-            className="text-h2-mobile md:text-h2 font-display font-bold"
-          >
-            העשייה שלנו
-          </h2>
-          <p className="text-body-mobile md:text-body text-app-muted max-w-3xl mx-auto">
-            מיטאפים, מפגשים, כנסים וקהילות – גללו להכיר את הפעילות האחרונה של העמותה.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 md:space-y-10">
+        <SectionHeading
+          eyebrow="ACTIVITY · על ציר הזמן"
+          title={<span id="our-activity-heading">העשייה שלנו</span>}
+          subtitle="מיטאפים, מפגשים, כנסים וקהילות – גללו להכיר את הפעילות האחרונה של העמותה."
+        />
 
         <div className="relative">
           <div
