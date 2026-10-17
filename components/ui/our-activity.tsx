@@ -5,11 +5,10 @@ import { SectionHeading } from '@/components/ui/section-heading';
 function TagBadge({ tag }: { tag: ActivityItem['tag'] }) {
   if (tag === 'xcelerate') {
     return (
-      <span
-        dir="ltr"
-        className="inline-flex items-center rounded-button bg-electric-blue/20 text-electric-blue border border-electric-blue/40 px-2.5 py-0.5 text-xs font-semibold"
-      >
-        <span className="text-red-500">X</span>celerate
+      <span className="inline-flex items-center rounded-button bg-electric-blue/20 text-electric-blue border border-electric-blue/40 px-2.5 py-0.5 text-xs font-semibold">
+        <bdi dir="ltr">
+          <span className="text-red-500">X</span>celerate
+        </bdi>
       </span>
     );
   }

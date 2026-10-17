@@ -58,7 +58,7 @@ function PrivacyModalContent() {
       <section>
         <h3 className="text-xl font-display font-bold text-app-fg mb-3">יצירת קשר</h3>
         <p className="text-app-muted text-body-mobile leading-relaxed">
-          לשאלות בנוגע למדיניות הפרטיות, אנא צרו קשר דרך{' '}
+          אנו זמינים עבורכם באמצעות{' '}
           <Link href="/contact" className="text-electric-blue hover:underline">
             עמוד צור קשר
           </Link>

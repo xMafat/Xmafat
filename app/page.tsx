@@ -86,7 +86,7 @@ export default async function Home() {
         subtitle="בית לבוגרי ובוגרות מפא״ת – קהילה מקצועית, חדשנית ומחברת שממשיכה לפעול למען המדינה."
         subtitle2="XMAFAT היא עמותה רשומה בישראל שנוסדה בשנת 2024 ומהווה את ארגון בוגרי מפא״ת – המנהל למחקר ופיתוח אמצעי לחימה ותשתית טכנולוגית במשרד הביטחון."
         affiliation={{
-          hint: 'הבוגרים והבוגרות מגיעים מ־',
+          hint: 'הבוגרים והבוגרות של',
           label: 'מפא״ת – משרד הביטחון',
           href: 'https://ddrd-mafat.mod.gov.il/he',
         }}
@@ -176,12 +176,11 @@ export default async function Home() {
                   aria-hidden
                 />
                 <span className="font-mono-tech text-xs text-app-muted">{program.index}</span>
-                <h3
-                  dir="ltr"
-                  className="mt-1 text-right text-h3-mobile md:text-h3 font-display font-bold text-app-fg"
-                >
-                  <span className="text-red-500">X</span>
-                  {program.name.slice(1)}
+                <h3 className="mt-1 text-h3-mobile md:text-h3 font-display font-bold text-app-fg">
+                  <bdi dir="ltr">
+                    <span className="text-red-500">X</span>
+                    {program.name.slice(1)}
+                  </bdi>
                 </h3>
                 <div className="mt-3 space-y-2">
                   {program.paragraphs.map((p, i) => (

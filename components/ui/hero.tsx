@@ -42,8 +42,7 @@ export function Hero({
 
       <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 px-4 text-center sm:px-6 lg:px-8 animate-fade-in">
         {eyebrow && (
-          <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-app-border bg-app-glass px-4 py-1.5 text-electric-blue">
-            <span className="h-1.5 w-1.5 rounded-full bg-electric-blue" aria-hidden />
+          <span className="eyebrow inline-flex items-center rounded-full border border-app-border bg-app-glass px-4 py-1.5 text-electric-blue">
             {eyebrow}
           </span>
         )}

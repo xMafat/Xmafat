@@ -44,7 +44,7 @@ export function Footer() {
           <div className="space-y-3">
             <h3 className="text-lg font-display font-bold text-app-fg">יצירת קשר</h3>
             <p className="text-sm text-app-muted">
-              לשאלות והצעות, אנא צרו קשר דרך עמוד{' '}
+              אנו זמינים עבורכם באמצעות עמוד{' '}
               <Link href="/contact" className="text-electric-blue hover:underline font-medium">
                 צור קשר
               </Link>
